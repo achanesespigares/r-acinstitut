@@ -1,7 +1,7 @@
 # Proyecto 1 · Machos y hembras
 
 Un análisis completo con R, de los datos crudos a un informe, del libro
-*Mirar y ver tu código pensar · Entendiendo R, desde dentro* (AC Institut).
+*Mirar y ver · R · cómo piensa tu código* (AC Institut).
 
 La pregunta: ¿pesan lo mismo los machos y las hembras de cada especie de pingüino?
 
