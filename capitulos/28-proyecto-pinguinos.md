@@ -41,7 +41,7 @@ Y se avanza en seis etapas, cada una con lo que aprendimos en un capítulo: **mi
 El archivo original no se edita nunca, ni a mano ni desde R. Toda la limpieza está escrita en código, que lee el crudo y escribe un archivo nuevo. Así cualquiera puede repetir el análisis desde el principio, comprobar cada decisión y, si aparece un error, corregirlo y volver a generarlo todo.
 :::
 
-La carpeta entera se puede descargar: [pinguinos.zip](https://achanesespigares.github.io/r-acinstitut/datos/proyectos/pinguinos.zip). Los programas de este capítulo se ejecutan desde ella.
+La carpeta entera se puede descargar: [pinguinos.zip](https://r.antonychanes.com/datos/proyectos/pinguinos.zip). Los programas de este capítulo se ejecutan desde ella.
 
 ## Construcción
 
