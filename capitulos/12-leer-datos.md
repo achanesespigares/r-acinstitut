@@ -16,7 +16,7 @@ Entre 2007 y 2009, la ecóloga Kristen Gorman y su equipo de la estación Palmer
 
 :::{admonition} Los datos de este capítulo
 :class: note
-Usamos el archivo [`pinguinos.csv`](https://achanesespigares.github.io/r-acinstitut/datos/pinguinos.csv): los datos de pingüinos de la estación Palmer (Horst, Hill y Gorman, paquete *palmerpenguins*), con los nombres de las columnas y de las categorías en español, como los publica el paquete *datos* de Riva Quiroga y colaboradores. Son de dominio público (licencia CC0). Descárgalo y guárdalo en una carpeta `datos` dentro de la carpeta donde trabajas con R. En el laboratorio del libro ya está disponible con ese mismo nombre.
+Usamos el archivo [`pinguinos.csv`](https://r.antonychanes.com/datos/pinguinos.csv): los datos de pingüinos de la estación Palmer (Horst, Hill y Gorman, paquete *palmerpenguins*), con los nombres de las columnas y de las categorías en español, como los publica el paquete *datos* de Riva Quiroga y colaboradores. Son de dominio público (licencia CC0). Descárgalo y guárdalo en una carpeta `datos` dentro de la carpeta donde trabajas con R. En el laboratorio del libro ya está disponible con ese mismo nombre.
 :::
 
 ## La pregunta
