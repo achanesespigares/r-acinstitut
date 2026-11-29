@@ -5,7 +5,7 @@ type: software
 authors:
   - family-names: "Chanes Espigares"
     given-names: "Antonio"
-license: CC-BY-NC-SA-4.0
+license: CC-BY-NC-ND-4.0
 url: "https://r.antonychanes.com/"
 repository-code: "https://github.com/achanesespigares/r-acinstitut"
 keywords: ["R", "programación", "estadística", "educación", "visualización de código", "Jupyter Book"]

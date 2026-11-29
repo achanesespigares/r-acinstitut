@@ -30,3 +30,7 @@ El libro está completo: cinco partes y dos proyectos. La parte I tiene cinco ca
 | IV · R por dentro | **Entornos** · **Programación funcional** · **Objetos** · **Metaprogramación** · **Rendimiento** |
 | V · Trabajar como profesional | **Errores y pruebas** · **Informes con Quarto** · **Paquetes** · **Shiny** |
 | Proyectos | **Machos y hembras** · **Una herramienta para el aula** |
+
+:::{note} Licencia
+Texto, diagramas, diseño y laboratorio: [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es) © Antonio Chanes Espigares. Además, los programas de ejemplo del libro y del laboratorio pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.
+:::

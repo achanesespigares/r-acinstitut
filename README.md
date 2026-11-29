@@ -56,7 +56,7 @@ Después, `npm run trazas`. Las claves de `config` están explicadas al principi
 
 ## Licencia
 
-Antonio Chanes Espigares · CC BY-NC-SA 4.0
+Antonio Chanes Espigares · [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es). Además, los programas de ejemplo del libro y del laboratorio pueden copiarse, modificarse y compartirse libremente para aprender o enseñar.
 
 ## Datos
 
