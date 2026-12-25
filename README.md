@@ -1,5 +1,7 @@
 # Mirar y ver · R · cómo piensa tu código
 
+[![DOI](https://zenodo.org/badge/github/1464664751.svg)](https://doi.org/10.5281/zenodo.25641574)
+
 Aprender R viendo cómo se ejecuta cada programa, línea a línea y con la memoria a la vista. Es el hermano del libro de Python de la colección. Está hecho con Jupyter Book 2 (motor MyST) y publicado en GitHub Pages.
 
 ## Las dos rutas
@@ -53,6 +55,12 @@ Detrás de una celda `{code-cell} r`, una directiva con su configuración:
 ````
 
 Después, `npm run trazas`. Las claves de `config` están explicadas al principio de `herramientas/trazar.R`.
+
+## Cómo citarlo
+
+Chanes Espigares, A. (2026). *Mirar y ver · R · cómo piensa tu código* (versión 0.1.0). AC Institut. <https://doi.org/10.5281/zenodo.25641575>
+
+Ese DOI lleva siempre a la 0.1.0. Para recomendar el libro en general, usa <https://doi.org/10.5281/zenodo.25641574>, que lleva a la última versión.
 
 ## Licencia
 
