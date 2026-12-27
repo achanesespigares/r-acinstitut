@@ -17,3 +17,7 @@ lab.md | texto | «una pista en español» → «a hint in plain words».
 13-dplyr.md | texto | El mensaje de carga de dplyr: se quita «en inglés».
 14-tidyr.md | texto | «Barcelona (Barcelonès)», «2024-T3» → «Barcelona (Spain)», «2024-Q3». INE y Eurostat se explican en unas palabras.
 15-ggplot2.md | texto | "azul" → "blue". Se quita que el mensaje de ggplot2 está en inglés.
+16-distributions.md | texto | «En Bachillerato» → «In high school»; «Bachillerato y PAU» → «high school and college entrance exams».
+17-simulation.md | cifras | La media de un vector lógico (TRUE cuenta como 1) está en el capítulo 2, no en el 3, como dice el original dos veces.
+18-models.md | cifras | Las tres rectas de color del capítulo 15 son las del pico, no las de la aleta y la masa: el apartado 6 y el ejercicio 7 comparan ahora con la recta ajustada solo con los barbijos.
+18-models.md | texto | Ley de Hooke: con el alargamiento frente al peso, la pendiente no es la constante del muelle, sino su inversa; en inglés, «dice lo rígido que es».
