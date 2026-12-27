@@ -14,7 +14,7 @@ OBRA = RAIZ / "en" / "_obra"
 ES = {p.name[:2]: p for p in (RAIZ / "capitulos").glob("[0-9]*.md")}
 EN = {p.name[:2]: p for p in (RAIZ / "en" / "chapters").glob("[0-9]*.md")}
 # los que cambian a propósito o por el azar de lo que se mide: (capítulo, bloque) → por qué
-ESPERADOS = {}
+ESPERADOS = {("14", 4): "en el original la segunda línea parte de «tabla», que no existe; en inglés, de lo que crea la primera"}
 elegidos = [a for a in sys.argv[1:] if a.isdigit()] or sorted(ES)
 
 

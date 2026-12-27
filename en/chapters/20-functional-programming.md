@@ -20,13 +20,13 @@ In the previous chapter, functions behaved like any other value: they were store
 
 ## The idea
 
-In R, functions are **first-class citizens**: values like numbers or texts. A function that receives or returns other functions is a **higher-order function**. With them you can write three patterns that replace most loops:
+In R, functions are **first-class citizens**: values like numbers or strings. A function that receives or returns other functions is a **higher-order function**. With them you can write three patterns that replace most loops:
 
 - **applying** a function to each element and collecting the results: `map()` from the purrr package, or `lapply()` and `sapply()` in base R;
 - **filtering**, keeping the elements that meet a condition: `Filter()`, or `keep()` and `discard()` in purrr;
-- **accumulating**, combining the elements two by two until only one is left: `Reduce()`, or `reduce()` in purrr.
+- **accumulating**, combining the elements two at a time until only one is left: `Reduce()`, or `reduce()` in purrr.
 
-Often, the function you pass is so short that it doesn't deserve a name. An **anonymous function** is written on the spot: `function(x) x + 10` or, since R 4.1, shorter, `\(x) x + 10`.
+Often, the function you pass is so short that it doesn't deserve a name. An **anonymous function** is written on the spot: `function(x) x + 10` or, since R 4.1, the shorter `\(x) x + 10`.
 
 :::{important} The loop, hidden
 A `for` loop that applies something to each element always repeats the same things: prepare a vector for the results, go through the indices, calculate and store. `map()` takes care of all that and leaves in sight only what changes from one program to another: **what** is done with each element.
@@ -45,7 +45,7 @@ is the same as `result <- map_dbl(numbers, square)`.
 
 ### 1 · Applying a function to each element
 
-This is the star program of the chapter. `map()` receives a list and a function, and calls the function with each element.
+This is the key program of the chapter. `map()` receives a list and a function, and calls the function with each element.
 
 :::{tip} Predict
 `map(numbers, square)` calls `square()` with each number. What do you think it returns: a vector of numbers or a list?
@@ -65,7 +65,7 @@ map_dbl(numbers, \(x) x + 10)
 ```
 
 - `map(numbers, square)` calls `square()` three times: with `x = 1`, with `x = 2` and with `x = 3`. Each call opens its frame, returns its result and disappears. `map()` collects them in a **list**: `map()` always returns a list, because each result could be of a different type.
-- `map_dbl()` does the same, but it promises that each result is a single number (*double*) and joins them in a **vector**: `1 4 9`. There is one version per type: `map_chr()` for texts, `map_lgl()` for logical values and `map_int()` for integers.
+- `map_dbl()` does the same, but it promises that each result is a single number (*double*) and joins them in a **vector**: `1 4 9`. There is one version per type: `map_chr()` for strings, `map_lgl()` for logical values and `map_int()` for integers.
 - `map_dbl(numbers, \(x) x + 10)` uses an **anonymous function**: it has no name, it is written where it is used and it disappears afterward. The viewer calls it *anonymous*. It gives `11 12 13`.
 
 Careful: to square a vector of numbers you don't need `map()`, because `x^2` already works with vectors (chapter 2). `map()` is for what doesn't work with vectors: lists, tables, models and functions that only know how to work with one element at a time.
@@ -84,7 +84,7 @@ map_dbl(measurements, mean)
 ```
 
 ```{anywidget} ../widgets/traza-r.mjs
-{"config":{"titulo":"Going through the columns","etiqueta":"map_chr · map_dbl","idea":"map_chr() applies class() to each column of penguins and joins the eight texts. map_dbl() applies mean() to each of the four measurements. The result has the names of the columns."},"archivo":"datos/trazas/20-functional-programming-2.json"}
+{"config":{"titulo":"Going through the columns","etiqueta":"map_chr · map_dbl","idea":"map_chr() applies class() to each column of penguins and joins the eight strings. map_dbl() applies mean() to each of the four measurements. The result has the names of the columns."},"archivo":"datos/trazas/20-functional-programming-2.json"}
 ```
 
 - `map_chr(penguins, class)` applies `class()` to each of the eight columns: `species`, `island` and `sex` are `"character"`; the bill measurements, `"numeric"`; the flipper, the mass and the year, `"integer"`. The result keeps the names of the columns.
@@ -109,7 +109,7 @@ Reduce(\(a, b) a + b, v, accumulate = TRUE)
 ```
 
 - `Filter(\(x) x >= 5, grades)` calls the anonymous function with each grade. The function answers `TRUE` or `FALSE`, and `Filter()` keeps the ones that say `TRUE`: `7 9.2 5`. A function that answers yes or no is called a **predicate**.
-- `Reduce(\(a, b) a + b, v)` combines the elements two by two. First it calls the function with the first two, `a = 3` and `b = -1`, which give 2; then, with that result and the next element, `a = 2` and `b = 4`, which give 6; and so on to the end: **10**. `a` carries what has been accumulated and `b` is the new element.
+- `Reduce(\(a, b) a + b, v)` combines the elements two at a time. First it calls the function with the first two, `a = 3` and `b = -1`, which give 2; then, with that result and the next element, `a = 2` and `b = 4`, which give 6; and so on to the end: **10**. `a` carries what has been accumulated and `b` is the new element.
 - With `accumulate = TRUE`, `Reduce()` also returns the steps in between: `3 2 6 5 10`. It is the cumulative sum, the one `cumsum()` calculates (chapter 17).
 
 Many operations that combine things can be written with `Reduce()`: `` Reduce(`*`, 1:5) `` is the factorial of 5, and `Reduce(intersect, list_of_vectors)` gives the elements that all the vectors have in common. Operators are functions, and in backticks they can be passed like any other: `` `+` ``, `` `*` ``.
@@ -167,7 +167,7 @@ slopes
 
 **More versions of `map()`.** `map2(x, y, f)` goes through two lists at once and calls `f(x[[i]], y[[i]])`: `map2_dbl(c(1, 2, 3), c(10, 20, 30), \(a, b) a * b)` gives `10 40 90`. `pmap()` goes through as many lists as you need, and `imap()` also passes the name or the position of each element. `walk()` is like `map()` for functions that don't return anything useful, such as the ones that write files or draw.
 
-**The problem with `sapply()`.** `sapply()` tries to simplify the result, and it can't always do it: it returns a vector, a matrix or a list depending on what comes out. With an empty list, `sapply(list(), length)` returns `list()`, not a vector. A program that expects numbers breaks later on, far from where the problem is. `vapply(x, f, numeric(1))` and `map_dbl()` promise the type and stop right there if it isn't met: `vapply(1:3, \(x) "a", numeric(1))` says that the values must be of type `'double'`, but the result is of type `'character'`; and `map_dbl(list(1, "a"), \(x) x)` stops with `Can't coerce from a string to a double`.
+**The problem with `sapply()`.** `sapply()` tries to simplify the result, and it can't always do it: it returns a vector, a matrix or a list depending on what comes out. With an empty list, `sapply(list(), length)` returns `list()`, not a vector. A program that expects numbers breaks later on, far from where the problem is. `vapply(x, f, numeric(1))` and `map_dbl()` promise the type and stop right there if the promise isn't kept: `vapply(1:3, \(x) "a", numeric(1))` says that the values must be of type `'double'`, but the result is of type `'character'`; and `map_dbl(list(1, "a"), \(x) x)` stops with `Can't coerce from a string to a double`.
 
 **Pure functions.** A function that depends only on its arguments and changes nothing outside (no `<<-`, no writing files) is called **pure**. With pure functions, `map()` can share the work among several processors without the results getting mixed up: that is what packages such as furrr do, where you change `map()` to `future_map()` and touch nothing else.
 
@@ -212,7 +212,7 @@ In this chapter, `map_dbl(measurements, mean)` gave a vector with names, `split(
 
 ## Exercises
 
-1. **Do you need `map()`?** Compare `map_dbl(1:5, \(n) n^2)` with `(1:5)^2`. Do they give the same? Which one would you use, and why? In what case would you have no choice but to use `map()`?
+1. **Do you need `map()`?** Compare `map_dbl(1:5, \(n) n^2)` with `(1:5)^2`. Do they give the same result? Which one would you use, and why? In what case would you have no choice but to use `map()`?
 
 2. **Penguins by island.** What does `map_int(split(penguins, ~island), nrow)` do? What does it return?
 
@@ -233,12 +233,12 @@ In this chapter, `map_dbl(measurements, mean)` gave a vector with names, `split(
 
 ## Answers
 
-1. They give the same, `1 4 9 16 25`. `(1:5)^2` is better: it is shorter, clearer and much faster, because `^` already works with vectors. `map()` is essential when the function only knows how to work with one element at a time, or when the elements are lists, tables or models, as in section 5.
+1. They give the same result, `1 4 9 16 25`. `(1:5)^2` is better: it is shorter, clearer and much faster, because `^` already works with vectors. `map()` is essential when the function only knows how to work with one element at a time, or when the elements are lists, tables or models, as in section 5.
 2. It divides the table into a list of three tables, one per island, and applies `nrow()` to each one. It returns a vector of integers with names: Biscoe 163, Dream 123 and Torgersen 47.
 3. `keep(grades, \(x) x >= 5)` gives `7.0 9.2 5.0`, and `discard(grades, \(x) x >= 5)` gives `4.5`. `keep()` is purrr's `Filter()`, and `discard()` keeps the ones the predicate rejects.
 4. `` Reduce(`+`, 1:5, accumulate = TRUE) `` gives `1 3 6 10 15`, the cumulative sum. `` Reduce(`*`, 1:5) `` gives 120, the product of 1 to 5: the factorial of 5.
 5. `3 4`. First it finds the intersection of the first two vectors, `2 3 4`; then, that of this result with the third, `3 4`. They are the numbers that are in all three.
-6. The first one passes the function `mean`, and `map_dbl()` calls it with each column. The second calls `mean()` at that moment, without arguments, and R stops before `map_dbl()` begins: `mean()` needs an argument `x`.
+6. The first one passes the function `mean`, and `map_dbl()` calls it with each column. The second calls `mean()` at that moment, without arguments, and R stops before `map_dbl()` reaches the first column: `mean()` needs an argument `x`.
 
 :::{div}
 :class: afondo

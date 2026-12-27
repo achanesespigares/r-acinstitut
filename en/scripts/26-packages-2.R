@@ -30,7 +30,7 @@ pasos <- list(
        nota = "`document()` reads the comments again. The `NAMESPACE` doesn't change: it still exports only `final_grade()`. And `@noRd` keeps `check_weights()` from having a help page.",
        hacer = function() invisible(devtools::document())),
   list(orden = 'usethis::use_news_md()\nusethis::use_version("minor")', mostrar = "DESCRIPTION",
-       nota = "Before you share the package, you give it a **version** and note down the changes. `use_news_md()` creates `NEWS.md`, the diary of changes, and `use_version(\"minor\")` raises the version from `0.0.0.9000` to `0.1.0`. Versions have three numbers: the first changes when something stops working as it did before; the second, when something new is added; the third, when a bug is fixed.",
+       nota = "Before you share the package, you give it a **version** and write down the changes. `use_news_md()` creates `NEWS.md`, the changelog, and `use_version(\"minor\")` raises the version from `0.0.0.9000` to `0.1.0`. Versions have three numbers: the first changes when something stops working as it did before; the second, when something new is added; the third, when a bug is fixed.",
        hacer = function() { usethis::use_news_md(open = FALSE); usethis::use_version("minor", push = FALSE); invisible() }),
   list(orden = 'devtools::install()\nlibrary(grades)\nfinal_grade(c(6, 8), c(0.5, 0.6))\ncheck_weights(c(0.5, 0.6))\ngrades:::check_weights(c(0.5, 0.6))', mostrar = NULL,
        nota = "Once the package is installed, `final_grade()` with weights that add up to 1.1 stops: the error is raised by `check_weights(weights)`, which works on the inside. But you can't call `check_weights()` directly: it isn't exported, and R doesn't find it. With three colons, `grades:::check_weights()`, you do get to it all the same: that is fine for investigating, but not for using it in a program, because an internal function can change without warning.",
@@ -50,7 +50,7 @@ pasos <- list(
          invisible()
        }),
   list(orden = "covr::package_coverage()", mostrar = "R/utils.R", resaltar = 5,
-       nota = "`package_coverage()`, from the covr package, runs the tests and notes down which lines of the code have been run. `final_grade.R` is 100% covered, but `utils.R` only 66.67%: line 5, the `stop()` for weights that don't add up to 1, isn't run by any test. That is exactly the kind of place where an error that nobody has looked for could be hiding. What is missing is a test such as `expect_error(final_grade(c(6, 8), c(0.5, 0.6)), \"not 1\")`.",
+       nota = "`package_coverage()`, from the covr package, runs the tests and records which lines of the code have been run. `final_grade.R` is 100% covered, but `utils.R` only 66.67%: line 5, the `stop()` for weights that don't add up to 1, isn't run by any test. That is exactly the kind of place where an error that nobody has looked for could be hiding. What is missing is a test such as `expect_error(final_grade(c(6, 8), c(0.5, 0.6)), \"not 1\")`.",
        hacer = function() {
          cob <- covr::package_coverage(PAQUETE, quiet = TRUE)
          print(cob)

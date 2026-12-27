@@ -26,7 +26,7 @@ A **matrix** is a vector with **dimensions**: the number of rows and the number 
 - `grades[2, ]`, with the column left empty, is the whole of row 2;
 - `grades[, 3]`, with the row left empty, is the whole of column 3.
 
-An **array** is the same thing with more dimensions. One with three dimensions is a stack of equal matrices, one on top of another, like the sheets of a spreadsheet file.
+An **array** is the same thing with more dimensions. One with three dimensions is a stack of matrices of the same size, one on top of another, like the sheets of a spreadsheet file.
 
 :::{important} R fills by columns
 `matrix(1:6, nrow = 2)` places the numbers from top to bottom and from left to right: it fills column 1 first, then column 2. That is the order in which R stores the values in memory. If your data comes by rows, add `byrow = TRUE`.
@@ -66,9 +66,9 @@ grades[grades < 5]
 
 A logical filter without a comma treats the matrix as the vector it is on the inside: `grades[grades < 5]` gives `4 3`, the two failing grades, in the order in which R stores the boxes, by columns.
 
-### 3 · The mean of each term, on the inside
+### 3 · The mean of each term, step by step
 
-This is the star program of the chapter. It calculates the mean of each column by hand with two loops, one inside the other: the outer one goes through the columns, and the inner one through the rows of each column. `seq_len(n)` gives the numbers from 1 to `n`, like `seq_along()`, but starting from a number.
+This is the key program of the chapter. It calculates the mean of each column by hand with two loops, one inside the other: the outer one goes through the columns, and the inner one through the rows of each column. `seq_len(n)` gives the numbers from 1 to `n`, like `seq_along()`, but you give it a number, not a vector.
 
 :::{tip} Predict
 In what order does the program visit the nine boxes: row by row or column by column? How many times does the line `total <- total + grades[i, j]` run?
@@ -107,7 +107,7 @@ apply(grades, 2, max)
 t(grades)
 ```
 
-- `rowMeans()` and `colMeans()` give the mean of each row and of each column, and `rowSums()` and `colSums()`, the sums. `rowMeans(grades)` gives each student's mean: `7.166667 4.166667 9.500000`.
+- `rowMeans()` and `colMeans()` give the mean of each row and of each column, and `rowSums()` and `colSums()` give the sums. `rowMeans(grades)` gives each student's mean: `7.166667 4.166667 9.500000`.
 - `apply(matrix, margin, function)` applies any function to each row (margin 1) or to each column (margin 2). `apply(grades, 2, max)` gives the highest grade in each term: `9.0 9.5 10.0`.
 - `t()` transposes the matrix: the rows become columns.
 
@@ -160,13 +160,13 @@ R and Julia store matrices by columns and count from 1. NumPy stores them by row
 
 ## Connections
 
-- R's **linear algebra** works with matrices: `solve()` solves systems of equations, and the regression models in part III are calculated on the inside with matrix products.
+- R's **linear algebra** works with matrices: `solve()` solves systems of equations, and the regression models in part III are calculated internally with matrix products.
 - A grayscale **image** is a matrix of numbers, one per pixel. With `apply()` and logical filters you can retouch images.
-- `apply()` is the first of the family of functions that apply another function piece by piece. It will come back in the functional programming of part IV.
+- `apply()` is the first of the family of functions that apply another function piece by piece. It will come back with functional programming in part IV.
 
 ## What is still missing
 
-A matrix stores a single type of data. Try adding to `grades` a column with each student's group: `cbind(grades, c("A", "B", "A"))`. The grades turn into text, `"7"`, `"8.5"`, and you can no longer calculate any mean. A real data table has columns of different types: the name is a text, the group is a category and the grades are numbers. You need a table where each column has its own type: the [**data frame**](09-data-frames.md).
+A matrix stores a single type of data. Try adding to `grades` a column with each student's group: `cbind(grades, c("A", "B", "A"))`. The grades turn into text, `"7"`, `"8.5"`, and you can no longer calculate any mean. A real data table has columns of different types: the name is text, the group is a category and the grades are numbers. You need a table where each column has its own type: the [**data frame**](09-data-frames.md).
 
 ## Exercises
 
@@ -184,7 +184,7 @@ A matrix stores a single type of data. Try adding to `grades` a column with each
 
 4. **Who failed?** Write a line that gives the names of the students who failed the 3rd term.
 
-5. **Half a point in the 2nd.** Raise all the students by half a point in the 2nd term only, by changing the `grades` matrix.
+5. **Half a point in the 2nd.** Raise every student's grade by half a point in the 2nd term only, by changing the `grades` matrix.
 
 6. **Two products.** With `A <- matrix(c(1, 2, 3, 4), nrow = 2)`, calculate `A * A` and `A %*% A` by hand, and check it in R.
 
@@ -198,7 +198,7 @@ A matrix stores a single type of data. Try adding to `grades` a column with each
 ## Answers
 
 1. `6`: row 2 of column 3. And `3 4`, column 2.
-2. The first row is `1 2 3` and the second, `4 5 6`.
+2. The first row is `1 2 3` and the second is `4 5 6`.
 3. `rowMeans(grades)`, which gives Marta 7.166667, Pau 4.166667 and Sara 9.5.
 4. `names(which(grades[, "3rd"] < 5))`, which gives `"Pau"`.
 5. `grades[, "2nd"] <- grades[, "2nd"] + 0.5`. The column for the 2nd term becomes `9 6 10`.

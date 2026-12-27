@@ -20,13 +20,13 @@ A vector stores a single type of data. If you use `c()` to put together a name, 
 
 ## The idea
 
-A **list** is a row of boxes like a vector, with one difference: **each box can hold anything**. A text, a vector of numbers, a factor, a function, and even another list. You create it with `list()`, and you normally give each element a name:
+A **list** is a row of boxes like a vector, with one difference: **each box can hold anything**. A string, a vector of numbers, a factor, a function, and even another list. You create it with `list()`, and you normally give each element a name:
 
 ```r
 student <- list(name = "Marta", grades = c(7, 8.5, 6), repeating = FALSE)
 ```
 
-You take out an element with `$` and its name, `student$grades`, or with double brackets, `student[["grades"]]`.
+You get an element with `$` and its name, `student$grades`, or with double brackets, `student[["grades"]]`.
 
 :::{important} One bracket or two
 `student["grades"]`, with single brackets, returns **another list** with that element inside: it is the small folder with the report card in it. `student[["grades"]]`, with double brackets, returns **what is inside**: the report card itself, the vector of grades. To work with the contents you almost always want double brackets, or `$`.
@@ -34,7 +34,7 @@ You take out an element with `$` and its name, `student$grades`, or with double 
 
 ## Building it
 
-### 1 · Creating a list and taking out its pieces
+### 1 · Creating a list and getting its pieces
 
 ```{code-cell} r
 student <- list(name = "Marta", grades = c(7, 8.5, 6), repeating = FALSE)
@@ -79,7 +79,7 @@ The list ends up with three elements, `name`, `grades` and `group`.
 
 ### 3 · Lists inside lists
 
-A list can hold other lists. That is how you represent a whole class: a list with one record per student. This is the star program of the chapter. It goes through the class and calculates each student's average.
+A list can hold other lists. That is how you represent a whole class: a list with one record per student. This is the key program of the chapter. It goes through the class and calculates each student's average.
 
 ```{code-cell} r
 students <- list(
@@ -95,10 +95,10 @@ averages
 ```
 
 ```{anywidget} ../widgets/traza-r.mjs
-{"config":{"titulo":"A class in a list","etiqueta":"nested lists","idea":"students is a list of three lists, one per student. On each pass, students[[i]] takes out a student's whole record, and $grades, their vector of grades. The pointer goes along averages.","foco":"averages","puntero":"i","columnas":["i","students[[i]]$name","averages[i]"],"fila_en":"fin_iteracion"},"archivo":"datos/trazas/07-lists-2.json"}
+{"config":{"titulo":"A class in a list","etiqueta":"nested lists","idea":"students is a list of three lists, one per student. On each pass, students[[i]] gets a student's whole record, and $grades, their vector of grades. The pointer goes along averages.","foco":"averages","puntero":"i","columnas":["i","students[[i]]$name","averages[i]"],"fila_en":"fin_iteracion"},"archivo":"datos/trazas/07-lists-2.json"}
 ```
 
-The boxes are read from the outside in: `students[[2]]` is Pau's record, `students[[2]]$grades` is his vector of grades and `students[[2]]$grades[1]` is his first grade, the 4. In the trace, each pass takes out one record and writes down its average: `7.166667 4.166667 9.500000`.
+The boxes are read from the outside in: `students[[2]]` is Pau's record, `students[[2]]$grades` is his vector of grades and `students[[2]]$grades[1]` is his first grade, the 4. In the trace, each pass gets one record and writes down its average: `7.166667 4.166667 9.500000`.
 
 The lists in the class have no name, only a position. That is why the memory shows them as `[[1]]`, `[[2]]` and `[[3]]`, just as R does.
 
@@ -121,9 +121,9 @@ e$range
 :class: afondo
 ### 5 · What you should know about lists
 
-**A list is also a vector.** `is.vector(student)` gives `TRUE`. R distinguishes between **atomic** vectors (numbers, texts, logical values), with a single type, and **recursive** vectors, lists, which can contain other vectors. That is why `length()`, names and brackets work the same way in both.
+**A list is also a vector.** `is.vector(student)` gives `TRUE`. R distinguishes between **atomic** vectors (numbers, text, logical values), with a single type, and **recursive** vectors, lists, which can contain other vectors. That is why `length()`, names and brackets work the same way in both.
 
-**Flattening a list.** `unlist()` takes the boxes apart and puts everything together in an atomic vector. Since a vector only accepts one type, everything becomes the most general one. `unlist(list(a = 1, b = "x", c = TRUE))` gives three texts: `"1" "x" "TRUE"`.
+**Flattening a list.** `unlist()` takes the boxes apart and puts everything together in an atomic vector. Since a vector only accepts one type, everything becomes the most general one. `unlist(list(a = 1, b = "x", c = TRUE))` gives three strings: `"1" "x" "TRUE"`.
 
 **A name that doesn't exist.** In a list, `l$z` or `l[["z"]]` give `NULL` if there is no element `z`, without an error. In an atomic vector with names, `x[["z"]]` does give an error: “subscript out of bounds”. A silent `NULL` can hide a typo in the name, so it is worth checking, for example with `"z" %in% names(l)`.
 
@@ -144,8 +144,8 @@ An R list plays two parts at once that Python keeps separate: the list by positi
 
 ## Connections
 
-- A **data frame**, R's data table, is a list of columns that all have the same length. Everything in this chapter holds for it: `data$age` takes out a column.
-- `lapply()` and `sapply()` apply a function to each element of a list. `sapply(students, function(a) a$name)` gives the three names without writing the loop. They will come back in the functional programming of part IV.
+- A **data frame**, R's data table, is a list of columns that all have the same length. Everything in this chapter holds for it: `data$age` gets a column.
+- `lapply()` and `sapply()` apply a function to each element of a list. `sapply(students, function(a) a$name)` gives the three names without writing the loop. They will come back with functional programming in part IV.
 - Data that comes from the internet in **JSON** format is read in R as lists inside lists.
 
 ## What is still missing
@@ -162,13 +162,13 @@ Now we want the grades of the whole class in the three terms. It works with a li
    l$a[2]
    ```
 
-2. **Your record.** Create a list `me` with your name, the year you were born and a vector with three subjects you like. Look at it with `str()` and take out the second subject in a single line.
+2. **Your record.** Create a list `me` with your name, the year you were born and a vector with three subjects you like. Look at it with `str()` and get the second subject in a single line.
 
 3. **Single or double brackets.** With the `l` from exercise 1, what do `class(l["a"])` and `class(l[["a"]])` give?
 
 4. **Adding and removing.** With the same `l`, run `l$c <- TRUE` and then `l$b <- NULL`. What does `names(l)` give?
 
-5. **Inside the class.** With the `students` list from the star program, what does `students[[3]]$grades[1]` give? Write the line that gives the name of the second student.
+5. **Inside the class.** With the `students` list from the key program, what does `students[[3]]$grades[1]` give? Write the line that gives the name of the second student.
 
 6. **Several results.** With the `statistics()` function from section 4, what does `statistics(c(10, 2, 7))$range` give? Add an element `n`, with the number of grades, to the list it returns.
 

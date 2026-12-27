@@ -24,7 +24,7 @@ aria-label="Paso anterior"⟹aria-label="Previous step"
 " vale " + code(JSON.stringify(v))⟹" is " + code(JSON.stringify(v))
 "Quarto empieza por la <b>cabecera YAML</b>, entre las dos líneas " + code("---") + ": el título" + (c.title ? ", «" + esc(c.title) + "»" : "")⟹"Quarto begins with the <b>YAML header</b>, between the two " + code("---") + " lines: the title" + (c.title ? ", “" + esc(c.title) + "”" : "")
 ", el idioma ("⟹", the language ("
-", el formato del informe ("⟹", the format of the report ("
+", el formato del informe ("⟹(prm.length ? ", " : " and ") + "the format of the report ("
 " y los parámetros: "⟹" and the parameters: "
 " Después arranca una <b>sesión de R nueva</b>, vacía"⟹" Then it starts a <b>new R session</b>, empty"
 ": solo existe " + code("params") + ", la lista con los parámetros." : ": no existe ninguna variable, aunque las tengas en tu consola."⟹": only " + code("params") + " exists, the list with the parameters." : ": no variable exists, even if you have some in your console."

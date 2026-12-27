@@ -32,3 +32,23 @@ lab.md | texto | «una pista en español» → «a hint in plain words».
 28-penguin-project.md | texto | Los nombres originales de las columnas y las especies ya están en inglés: se limpian los nombres largos y las unidades, no se traducen. En «The same idea in three languages» sobra traducir la especie: basta con la primera palabra.
 29-classroom-project.md | cifras | El carácter que no es ASCII: la «ú» y la «¿» → el apóstrofo tipográfico (’), que se escribe \u2019 (de ahí la cifra de más).
 29-classroom-project.md | texto | Se dice que con un 5 se aprueba en España.
+01-calculator.md | texto | NA contagia «casi» todo lo que toca (NA & FALSE es FALSE), y un nombre tampoco puede empezar por guion bajo.
+03-indexing-and-filters.md | texto | «Para la última casilla no hay atajo» → no hay un índice especial: tail(grades, 1) sí es un atajo.
+04-deciding-and-repeating.md | texto | «seq_along(), que es lo que usan todos los programas de este libro» → para recorrer un vector: el capítulo 23 usa for (i in 1:n).
+06-factors.md | texto | Se convierte en una variable indicadora por categoría, «menos la primera», como dice el capítulo 18.
+09-data-frames.md | texto | Un tibble sí recicla los valores sueltos: «no recicla columnas» → solo recicla valores sueltos.
+10-strings.md | texto | La fecha de nacimiento del formulario ("10/1/2024") → la de inscripción. La limpieza «en una línea» son dos pasos: se dice «sin bucle».
+11-dates.md | texto | Python guarda el año, el mes y el día, no un número de días. lubridate no vuelve a salir en el libro: se quita «en la parte III».
+12-reading-data.md | texto | Para que la nota llegue como texto, read.csv() lleva sep = ";"; y read_csv() solo deja NA y lo apunta si se le dan los tipos con col_types.
+12-reading-data.md | texto | «De más de 5,5 kilos» → de 5,5 kilos o más: son 33 con ese límite y 28 sin él.
+13-dplyr.md | texto | mean(body_mass_g) dentro de mutate() lleva na.rm = TRUE: sin él, Adelie y Gentoo dan NA.
+14-tidyr.md | texto | El ejemplo de separate_wider_delim() parte de places, que se crea en la línea de antes: con table no se podía ejecutar.
+15-ggplot2.md | texto | «El grueso de los pingüinos entre 3250 y 4000 g» (son el 42 %) → las barras más altas. «Estas cuatro capas» son tres, y los títulos, las escalas y los temas no son capas. seaborn sí conecta columnas con propiedades.
+17-simulation.md | texto | Apartado 4: 0.65 y 0.7116 → 0.66 y 0.7117, lo que da su programa.
+18-models.md | texto | Las dos cuentas del apartado 1 llevan la pendiente con cuatro decimales (50.1533): con menos no dan 4158.6 ni 3907.8. «A 32 errores típicos» → a más de 32. Un factor solo es una prueba t si tiene dos niveles.
+23-performance.md | texto | La primera vuelta no copia ningún elemento: 1 en la segunda, 2 en la tercera, 3 en la cuarta.
+24-errors-and-testing.md | texto | final_grade() tiene nueve líneas, no seis.
+25-quarto-reports.md | texto | La tabla de opciones lleva \| en `#\| echo`: con | a secas, la columna se parte en la web.
+27-shiny.md | texto | 5 · 0.3 + 5 · 0.7 da 5 exacto también con +: el caso delicado es con otros números, no con otras operaciones.
+28-penguin-project.md | texto | Las cajas de machos y hembras no se solapan en ninguna especie, solo los bigotes. «El código de cada nido» es el de cada pingüino.
+29-classroom-project.md | texto | (5 - 3) / 0.4 da 5 exacto: se dice que una cuenta con decimales puede no dar el resultado exacto.

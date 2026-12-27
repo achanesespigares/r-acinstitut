@@ -12,7 +12,7 @@ kernelspec:
 
 ## Starting point
 
-A teacher has the exam grades in a column of her spreadsheet. (They run from zero to ten, as in Spain, and five is a pass.) She decides to give everybody half a point more. She doesn't go student by student: she writes the formula in the first cell, drags it down to the bottom, and the whole column changes at once.
+A teacher has the exam grades in a column of her spreadsheet. (They run from zero to ten, as in Spain, and five is a passing grade.) She decides to give everybody an extra half point. She doesn't go student by student: she writes the formula in the first cell, drags it down to the bottom, and the whole column changes at once.
 
 ## The question
 
@@ -23,14 +23,14 @@ In almost every language, to add half a point to each grade you have to write a 
 In R, the basic piece is not the single number but the **vector**: a row of boxes numbered **from 1**, all of the same type. A single number is a vector of length 1. That is why R's operations work with whole vectors: `grades + 0.5` adds half a point to all the boxes at once. This is called **vectorizing**.
 
 :::{important} One vector, one type
-All the boxes of a vector have the same type: numbers, texts or logical values. If you mix types, R converts them all to the most general one, without telling you.
+All the boxes of a vector have the same type: numbers, text or logical values. If you mix types, R converts them all to the most general one, without telling you.
 :::
 
 ## Building it
 
 ### 1 · Creating vectors
 
-The function `c()` (for *combine*) joins values into a vector. For sequences there are shortcuts: `:` counts one by one, `seq()` takes steps of any size and `rep()` repeats.
+The function `c()` (for *combine*) joins values into a vector. For sequences there are shortcuts: `:` counts by ones, `seq()` takes steps of any size and `rep()` repeats.
 
 ```{code-cell} r
 grades <- c(4.2, 7, 3.5, 8)
@@ -43,7 +43,7 @@ length(grades)
 
 `1:5` gives `1 2 3 4 5`, and `seq(0, 1, by = 0.25)` gives `0.00 0.25 0.50 0.75 1.00`. With `times`, `rep()` repeats the whole vector (`"a" "b" "a" "b"`); with `each`, it repeats each element (`"a" "a" "b" "b"`).
 
-If you mix types, the most general one wins: `c(1, "a", TRUE)` gives three texts, `"1" "a" "TRUE"`. And `c(1, TRUE, FALSE)` gives three numbers, `1 1 0`, because `TRUE` is 1 and `FALSE` is 0.
+If you mix types, the most general one wins: `c(1, "a", TRUE)` gives three strings, `"1" "a" "TRUE"`. And `c(1, TRUE, FALSE)` gives three numbers, `1 1 0`, because `TRUE` is 1 and `FALSE` is 0.
 
 ### 2 · Vectorizing: calculating without writing loops
 
@@ -59,7 +59,7 @@ sum(passed)
 ```
 
 ```{anywidget} ../widgets/traza-r.mjs
-{"config":{"titulo":"Half a point for everyone","etiqueta":"vectorization","idea":"Each line works with the whole vector: the sum and the comparison are done box by box, without writing any loop."},"archivo":"datos/trazas/02-vectors-1.json"}
+{"config":{"titulo":"Half a point for everyone","etiqueta":"vectorization","idea":"Each line works with the whole vector: the addition and the comparison are done box by box, without writing any loop."},"archivo":"datos/trazas/02-vectors-1.json"}
 ```
 
 The comparison `raised >= 5` is vectorized too: it returns a **logical** vector, with a `TRUE` or a `FALSE` per box. And since `TRUE` counts as 1, `sum(passed)` counts how many passed. With `mean(passed)` you would get the proportion.
@@ -68,7 +68,7 @@ The comparison `raised >= 5` is vectorized too: it returns a **logical** vector,
 
 What happens if you add two vectors of different lengths? R doesn't complain: it **recycles** the short one, that is, it repeats it from the beginning until it is as long as the long one. `1:6 + c(10, 20)` gives `11 22 13 24 15 26`.
 
-This is the star program of the chapter. It does by hand, with a loop, the same thing R does on the inside when it adds `x + y`. The position in the short vector is given by `(i - 1) %% length(y) + 1`, which goes back to 1 every time `y` runs out (`%%` is the remainder of the division).
+This is the key program of the chapter. It does by hand, with a loop, the same thing R does internally when it calculates `x + y`. The position in the short vector is given by `(i - 1) %% length(y) + 1`, which goes back to 1 every time `y` runs out (`%%` is the remainder of the division).
 
 :::{tip} Predict
 `x` has 5 elements and `y` has 2. Which element of `y` is added to `x[5]`? Will R be happy about it?
@@ -90,7 +90,7 @@ x + y
 {"config":{"titulo":"What R does when it adds two vectors","etiqueta":"recycling · on the inside","idea":"The pointer goes along z. On each pass, j says which box of y is next: 1, 2, 1, 2, 1. The short vector is recycled. At the end, x + y gives the same result, but with a warning.","foco":"z","puntero":"i","columnas":["i","j","x[i]","y[j]","z[i]"],"fila_en":"fin_iteracion"},"archivo":"datos/trazas/02-vectors-2.json"}
 ```
 
-By the time we get to `x[5]`, `y` has to start another round and only has time for its first element. Since 5 is not a multiple of 2, R does the sum anyway, but it gives a **warning**: “longer object length is not a multiple of shorter object length”. A warning is not an error. The result is there, but it almost always means that something is not what you thought.
+By the time we get to `x[5]`, `y` has to start another round and only has time for its first element. Since 5 is not a multiple of 2, R does the addition anyway, but it gives a **warning**: “longer object length is not a multiple of shorter object length”. A warning is not an error. The result is there, but it almost always means that something is not what you thought.
 
 The most common recycling goes unnoticed: in `grades + 0.5`, the `0.5` is a vector of length 1 that is recycled until it covers all the grades.
 
@@ -132,7 +132,7 @@ Adding 1 to each element of `x`:
 |---|---|---|
 | `x + 1` | `[v + 1 for v in x]` | `x .+ 1` |
 
-R always vectorizes, without being asked. Python, with its lists, has to go through them (or use the NumPy library, which vectorizes like R). Julia asks for it explicitly with the dot: `.+` means “add element by element”.
+R always vectorizes, without being asked. Python, with its lists, has to go through them (or use the NumPy library, which vectorizes like R). in Julia you ask for it explicitly, with the dot: `.+` means “add element by element”.
 :::
 
 ## Connections

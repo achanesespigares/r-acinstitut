@@ -12,11 +12,11 @@ kernelspec:
 
 ## Starting point
 
-In the Hooke's law experiment, you hang weights from a spring and measure how much it stretches. The points fall almost in a straight line, and with a ruler you draw the line that best passes between them. Its slope tells you how stiff the spring is, and with the line you can predict the stretch for a weight nobody has hung yet. But if two students draw the line by eye, they get two slightly different lines. Which one is the right one?
+In the Hooke's law experiment, you hang weights from a spring and measure how much it stretches. The points fall almost in a straight line, and with a ruler you draw the line that fits them best. Its slope tells you how stiff the spring is, and with the line you can predict the stretch for a weight nobody has hung yet. But if two students draw the line by eye, they get two slightly different lines. Which one is the right one?
 
 ## The question
 
-In chapter 15, `geom_smooth(method = "lm")` drew a line between the penguins that went up about 50 grams for each millimeter of flipper. Where exactly does that line come from? How sure can we be of those 50 grams? And can we use it to predict how much a penguin will weigh when all we know is its flipper?
+In chapter 15, `geom_smooth(method = "lm")` drew a line through the penguins that went up about 50 grams for each millimeter of flipper. Where exactly does that line come from? How sure can we be of those 50 grams? And can we use it to predict how much a penguin will weigh when all we know is its flipper?
 
 ## The idea
 
@@ -42,7 +42,7 @@ In R, the function is `lm()` (*linear model*), with a **formula**: `lm(body_mass
 
 ### 1 · The penguins' line
 
-This is the star program of the chapter. It fits the model, asks for its coefficients, predicts the mass of a penguin with a 200 mm flipper and measures how much the line explains.
+This is the key program of the chapter. It fits the model, asks for its coefficients, predicts the mass of a penguin with a 200 mm flipper and measures how much the line explains.
 
 :::{tip} Predict
 Look at the chart in chapter 15. How much do you think a penguin with a 200 mm flipper weighs, more or less?
@@ -62,7 +62,7 @@ summary(model)$r.squared
 ```
 
 - `coef(model)` gives the line: an intercept of **−5872.1** g and a slope of **50.15** g per millimeter. It is the line from chapter 15, with its numbers.
-- `predict()` calculates the mass for a flipper of 200 mm: $-5872.1 + 50.15 \cdot 200 = $ **4158.6** g. `newdata` has to be a data frame with a column that has the same name as the one in the formula.
+- `predict()` calculates the mass for a flipper of 200 mm: $-5872.09 + 50.1533 \cdot 200 = $ **4158.6** g. `newdata` has to be a data frame with a column that has the same name as the one in the formula.
 - `summary(model)$r.squared` is the **coefficient of determination**, $R^2$: **0.762**. The flipper explains 76% of the variation in mass between penguins; the remaining 24% depends on other things. In a line with a single variable, $R^2$ is the square of the correlation: $0.873^2 = 0.762$.
 
 The intercept makes no sense on its own: it is the mass of a penguin with a 0 mm flipper, which would weigh −5872 g. The line only holds near the data, between 172 and 231 mm of flipper. Predicting outside that range is **extrapolating**, and a line doesn't know that the mass can't be negative.
@@ -91,9 +91,9 @@ The five sums, in millions of grams squared: 57.9 with slope 40, 52.9 with 45, *
 
 Why squares? Because that way positive and negative residuals don't cancel out, large errors count for more than small ones, and the best line comes out of a simple formula.
 
-The **residuals** are what the model doesn't explain. The first penguin in the table has a 181 mm flipper and weighs 3750 g; the line predicts 3205.6 g for it, so its residual is **+544.4** g: it weighs more than its flipper would say. Least squares residuals always add up to 0, and their spread, `sigma(model)`, is **393.3** g: it is the typical error of a prediction, how far off the line is for an ordinary penguin.
+The **residuals** are what the model doesn't explain. The first penguin in the table has a 181 mm flipper and weighs 3750 g; the line predicts 3205.6 g for it, so its residual is **+544.4** g: it weighs more than its flipper would suggest. Least squares residuals always add up to 0, and their spread, `sigma(model)`, is **393.3** g: it is the typical error of a prediction, how far off the line is for an ordinary penguin.
 
-### 3 · How sure is the slope?
+### 3 · How sure can we be of the slope?
 
 The slope comes from 333 penguins. With another 333, it would come out somewhat different. `summary()` and `confint()` say how much it could change, and the bootstrap from chapter 17 lets you check it without formulas.
 
@@ -116,10 +116,10 @@ The table of coefficients has one row per coefficient and four columns:
 
 - `Estimate`: the estimate, 50.15 g/mm for the slope;
 - `Std. Error`: its **standard error**, 1.54 g/mm, how much the slope would change from one sample to another;
-- `t value`: the estimate divided by its standard error, 32.6. The slope is 32 standard errors away from 0;
-- `Pr(>|t|)`: the **p-value**, the probability of finding a slope this large if the flipper had nothing to do with the mass. Here it is 3 · 10⁻¹⁰⁵, practically 0: the relationship is not a coincidence.
+- `t value`: the estimate divided by its standard error, 32.6. The slope is more than 32 standard errors away from 0;
+- `Pr(>|t|)`: the **p-value**, the probability of finding a slope at least this far from 0 if the flipper had nothing to do with the mass. Here it is 3 · 10⁻¹⁰⁵, practically 0: the relationship is not a coincidence.
 
-`confint(model)` gives the 95% **confidence interval**: the real slope is, very probably, between **47.1** and **53.2** g/mm. The bootstrap resamples the 333 penguins 10,000 times, fits the line in each sample and gives the middle 95% of the slopes: from **47.3** to **53.0**. Two very different ways, a formula and a simulation, arrive at almost the same place.
+`confint(model)` gives the 95% **confidence interval**: the real slope is, with high confidence, between **47.1** and **53.2** g/mm. The bootstrap resamples the 333 penguins 10,000 times, fits the line in each sample and gives the middle 95% of the slopes: from **47.3** to **53.0**. Two very different paths, a formula and a simulation, arrive at almost the same place.
 
 :::{note} Student's t
 The interval from `confint()` doesn't use the normal but **Student's t**, a bell with thicker tails that takes into account that the standard error is also an estimate. With a lot of data, the t can hardly be told apart from the normal. It is the same idea that is behind `t.test()`: for the mean mass of the Adelies, `t.test(adelies$body_mass_g)` gives an interval from 3631.1 to 3781.2 g, and the bootstrap in chapter 17 gave 3633.0 to 3782.4 g.
@@ -179,17 +179,17 @@ There are five coefficients. The one for each level of a factor compares it with
 
 $R^2$ goes up from 0.762 to **0.867**: with species and sex, the model explains almost 87% of the variation. And the slope of the flipper goes down from 50 to 20 g/mm. It is not a contradiction: in the simple model, the flipper also got the credit for the species and the sex, because gentoos and males have both longer flippers and more mass. Now each variable has its own coefficient, and the flipper keeps only its own share.
 
-The prediction shows it in numbers: with a 200 mm flipper, a female Adelie would weigh **3639.2** g, and a male, **4169.5** g, just 530.4 g more.
+The prediction shows it in numbers: with a 200 mm flipper, a female Adelie would weigh **3639.2** g, and a male, **4169.5** g, exactly 530.4 g more.
 
 ::::{div}
 :class: afondo
 ### 6 · Beyond the line
 
-**One line per species.** With `+`, the three species share the slope of the flipper and are only shifted up or down. With `*`, each species has its own slope: `lm(body_mass_g ~ flipper_length_mm * species, data = penguins)` adds the **interaction** terms `flipper_length_mm:speciesChinstrap` and `flipper_length_mm:speciesGentoo`. The slopes come out as 32.7 g/mm in Adelies, 34.6 in chinstraps (32.7 + 1.9) and 54.2 in gentoos (32.7 + 21.5): one line for each cloud of color in the chart from chapter 15. In gentoos, each millimeter of flipper weighs much more.
+**One line per species.** With `+`, the three species share the slope of the flipper and are only shifted up or down. With `*`, each species has its own slope: `lm(body_mass_g ~ flipper_length_mm * species, data = penguins)` adds the **interaction** terms `flipper_length_mm:speciesChinstrap` and `flipper_length_mm:speciesGentoo`. The slopes come out as 32.7 g/mm in Adelies, 34.6 in chinstraps (32.7 + 1.9) and 54.2 in gentoos (32.7 + 21.5): one line for each cloud of color in the chart from chapter 15. In gentoos, each millimeter of flipper goes with much more mass.
 
-**Looking at the residuals.** A linear model assumes that the residuals have no shape: that they don't follow any curve, that their spread is similar over the whole range and that they are roughly normal (chapter 16). `plot(model)` draws four charts to check it, and with ggplot2 you can make the main one: `ggplot(data.frame(fitted = fitted(model), residual = residuals(model)), aes(fitted, residual)) + geom_point() + geom_hline(yintercept = 0)`. If the points draw a curve, the relationship is not a line.
+**Looking at the residuals.** A linear model assumes that the residuals have no shape: that they don't follow any curve, that their spread is similar over the whole range and that they are roughly normal (chapter 16). `plot(model)` draws four charts to check it, and with ggplot2 you can make the main one: `ggplot(data.frame(fitted = fitted(model), residual = residuals(model)), aes(fitted, residual)) + geom_point() + geom_hline(yintercept = 0)`. If the points form a curve, the relationship is not a line.
 
-**A single factor is a t test.** `lm(body_mass_g ~ sex, data = penguins)` gives an intercept of 3862.3 g, the mean mass of the females, and a coefficient `sexmale` of 683.4 g, the difference from the mean of the males (4545.7 g). Its p-value is the same as that of `t.test(body_mass_g ~ sex, data = penguins, var.equal = TRUE)`. Many classic tests are linear models in disguise.
+**A single factor with two levels is a t-test.** `lm(body_mass_g ~ sex, data = penguins)` gives an intercept of 3862.3 g, the mean mass of the females, and a coefficient `sexmale` of 683.4 g, the difference from the mean of the males (4545.7 g). Its p-value is the same as that of `t.test(body_mass_g ~ sex, data = penguins, var.equal = TRUE)`. Many classic tests are linear models in disguise.
 
 **Correlation is not causation.** The model says that penguins with longer flippers weigh more, not that lengthening a penguin's flipper would make it heavier. The two things grow together because a larger penguin has more of everything. A model with observed data describes associations; to talk about causes you need an experiment, or much more careful reasoning.
 
@@ -212,19 +212,19 @@ smf.ols("body_mass_g ~ flipper_length_mm", data=penguins).fit()
 lm(@formula(body_mass_g ~ flipper_length_mm), penguins)
 ```
 
-All three use the same formula, which was born in S and R and copied by the others: in Python, statsmodels reads it from a text (`import statsmodels.formula.api as smf`); in Julia, it is GLM's `@formula` macro. And all three give −5872.1 and 50.15.
+All three use the same formula, which was born in S and R and copied by the others: in Python, statsmodels reads it from a string (`import statsmodels.formula.api as smf`); in Julia, it is GLM's `@formula` macro. And all three give −5872.1 and 50.15.
 :::
 
 ## Connections
 
 - `lm()` is the door to **generalized linear models**, with `glm()`: logistic regression predicts a probability (will they pass?) instead of a quantity.
-- The model is an R **object**: a list with class `lm`. That is why `print(model)` and `summary(model)` show different things about the same object. How that works on the inside is the subject of the chapter on objects, in part IV.
+- The model is an R **object**: a list with class `lm`. That is why `print(model)` and `summary(model)` show different things about the same object. How that works internally is the subject of the chapter on objects, in part IV.
 - Confidence intervals and p-values are those of the **hypothesis tests** of classical statistics, and the bootstrap from chapter 17 lets you check them without formulas.
 - The **distributions** from chapter 16 are at the center: the errors are assumed to be normal, and Student's t gives the intervals.
 
 ## What is still missing
 
-This chapter closes part III: reading data, transforming it, drawing it and modeling it. But there is something we have been using for a while without asking how it works. In `lm(body_mass_g ~ flipper_length_mm, data = penguins)`, in `aes(x = flipper_length_mm)` or in `filter(species == "Adelie")`, we write names of columns without quotes, as if they were variables. But `flipper_length_mm` isn't a variable of the program: if you write it on its own, R says `object 'flipper_length_mm' not found`. So how do those functions find it? Where does R look for names? The answer is [**environments**](19-environments.md), and with them begins part IV, R on the inside.
+This chapter closes part III: reading data, transforming it, drawing it and modeling it. But there is something we have been using for a while without asking how it works. In `lm(body_mass_g ~ flipper_length_mm, data = penguins)`, in `aes(x = flipper_length_mm)` or in `filter(species == "Adelie")`, we write column names without quotes, as if they were variables. But `flipper_length_mm` isn't a variable of the program: if you write it on its own, R says `object 'flipper_length_mm' not found`. So how do those functions find it? Where does R look for names? The answer is [**environments**](19-environments.md), and with them begins part IV, R on the inside.
 
 ## Exercises
 
@@ -232,7 +232,7 @@ This chapter closes part III: reading data, transforming it, drawing it and mode
 
 2. **By hand.** With the coefficients from section 1, calculate by hand the mass the model predicts for a penguin with a 190 mm flipper. Check the result with `predict()`.
 
-3. **A residual.** The third penguin in the table has a 195 mm flipper and weighs 3250 g. What does the model predict for it? What is its residual? Does it weigh more or less than its flipper would say?
+3. **A residual.** The third penguin in the table has a 195 mm flipper and weighs 3250 g. What does the model predict for it? What is its residual? Does it weigh more or less than its flipper would suggest?
 
 4. **The zero slope.** If the flipper had nothing to do with the mass, what would the real slope be? Is that value inside the interval from `confint()`? What does that mean?
 
@@ -250,8 +250,8 @@ This chapter closes part III: reading data, transforming it, drawing it and mode
 ## Answers
 
 1. `lm(body_mass_g ~ bill_length_mm, data = penguins)` gives a slope of 86.8 g per millimeter of bill and an $R^2$ of 0.347. It predicts quite a bit worse than the flipper, which explained 76%: the bill explains only 35% of the variation in mass.
-2. $-5872.09 + 50.153 \cdot 190 = 3657.0$ g. `predict(model, newdata = data.frame(flipper_length_mm = 190))` gives the same.
-3. The model predicts $-5872.09 + 50.153 \cdot 195 = 3907.8$ g for it. Its residual is $3250 - 3907.8 = -657.8$ g: it weighs quite a bit less than its flipper would say.
+2. $-5872.09 + 50.153 \cdot 190 = 3657.0$ g. `predict(model, newdata = data.frame(flipper_length_mm = 190))` gives the same result.
+3. The model predicts $-5872.09 + 50.1533 \cdot 195 = 3907.8$ g for it. Its residual is $3250 - 3907.8 = -657.8$ g: it weighs quite a bit less than its flipper would suggest.
 4. It would be 0. The interval from `confint()`, from 47.1 to 53.2, is very far from 0, so the relationship between the flipper and the mass is not a coincidence. It is the same thing the p-value says, practically 0.
 5. The confidence interval takes into account only where the line is, which with 333 penguins is measured very well. The prediction interval adds the variation from one penguin to another: two penguins with the same flipper can weigh hundreds of grams more or less than each other, and that doesn't shrink with more data.
 6. $836.3 + 530.4 = 1366.7$ g: the coefficient for gentoo plus the one for male, because both are compared with the reference, Adelie and female.

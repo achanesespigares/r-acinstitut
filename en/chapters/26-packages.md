@@ -40,7 +40,7 @@ Write the code in `R/`, `load_all()` to try it out, `document()` if the `#'` com
 
 ### 1 · A package from start to finish
 
-This is the star program of the chapter: eleven steps that turn `final_grade()`, the function from chapter 24, into a package that is installed, documented and tested. Almost all of them are commands you type in the R console; in two of them, you also write in a file. The viewer shows what happened when we really ran them, in a test folder.
+This is the key program of the chapter: eleven steps that turn `final_grade()`, the function from chapter 24, into a package that is installed, documented and tested. Almost all of them are commands you type in the R console; in two of them, you also write in a file. The viewer shows what happened when we really ran them, in a test folder.
 
 :::{tip} Predict
 After `create_package("grades")`, what files do you think there are in the folder? And which of the commands writes the help page for `final_grade()`? Look at it in the file tree, step by step.
@@ -112,11 +112,11 @@ Installed on your computer, the package already works in all your projects. To g
 :class: afondo
 ### 4 · Internal functions, versions and coverage
 
-**What is exported and what isn't.** Not all the functions in a package are for the people who use it. The ones that help on the inside, without `@export`, are **internal**: the package uses them, but `library()` doesn't show them. That way they can be changed without breaking anyone's programs. It is the idea of environments from chapter 19: each package has its own namespace, and the internal function lives in it, in sight of the package's functions and out of reach of the main program. `grades::final_grade()` calls an exported function with no need for `library()`; with three colons, `grades:::`, you also get to the internal ones.
+**What is exported and what isn't.** Not all the functions in a package are for the people who use it. The ones that help behind the scenes, without `@export`, are **internal**: the package uses them, but `library()` doesn't show them. That way they can be changed without breaking anyone's programs. It is the idea of environments from chapter 19: each package has its own namespace, and the internal function lives in it, visible to the package's functions and out of reach of the main program. `grades::final_grade()` calls an exported function with no need for `library()`; with three colons, `grades:::`, you also get to the internal ones.
 
 **Versions.** The versions of a package have three numbers, like `1.4.2`. If a bug is fixed, the third one goes up (`1.4.3`); if something new is added, the second (`1.5.0`); if something stops working as it did before, the first (`2.0.0`). That way, whoever uses the package knows what to expect when they update it. `use_version()` changes the number in the `DESCRIPTION`, and the file `NEWS.md` tells what has changed in each version.
 
-**What part of the code do the tests try out?** The covr package runs the tests and notes down which lines of the code have been run: that is the **coverage**. The lines that no test runs are the ones that may hide errors nobody has looked for.
+**How much of the code do the tests cover?** The covr package runs the tests and records which lines of the code have been run: that is the **coverage**. The lines that no test runs are the ones that may hide errors nobody has looked for.
 
 ```{anywidget} ../widgets/paquete.mjs
 {"config":{"titulo":"An internal function and the coverage","etiqueta":"in depth · covr","idea":"check_weights() works inside the package, but it isn't exported: library(grades) doesn't show it. covr finds out that no test reaches its stop(): the coverage falls short of 100%.","guion":"26-packages-2"},"archivo":"datos/paquetes/26-packages-2.json"}
@@ -125,12 +125,12 @@ Installed on your computer, the package already works in all your projects. To g
 We start from the package in section 1 and add `check_weights()` to it, in `R/utils.R`, without `@export` and with `@noRd`, so that it has no help page. `final_grade()` calls it to check that the weights add up to 1. After installing it:
 
 - `final_grade(c(6, 8), c(0.5, 0.6))` stops with the error from `check_weights(weights)`: “the weights add up to 1.1, not 1”;
-- `check_weights()`, just like that, gives “could not find function”: it isn't exported;
+- `check_weights()`, on its own, gives “could not find function”: it isn't exported;
 - `grades:::check_weights()` does get to it. That is fine for investigating, but not for using it in a program, because an internal function can change or disappear in the next version.
 
 `covr::package_coverage()` says that `final_grade.R` is 100% covered, but `utils.R` only 66.67%, and the package as a whole, 88.89%. The missing line is the one with `stop()`: the tests from chapter 24 always use weights that add up to 1. It is a good reminder that tests have to be tested too.
 
-**Long documentation.** The help page of each function explains that function. To tell how the whole package is used, with an example from start to finish, there are **vignettes**: long documents, like the reports in chapter 25, which are installed with the package and read with `vignette()`. `usethis::use_vignette()` creates one in R Markdown, the ancestor of Quarto; recent versions of the quarto package let you write them in Quarto too. And `usethis::use_pkgdown()` sets up a website with all the documentation of the package: the help page of each function, the vignettes and the news.
+**Long documentation.** The help page of each function explains that function. To tell how the whole package is used, with an example from start to finish, there are **vignettes**: long documents, like the reports in chapter 25, which are installed with the package and read with `vignette()`. `usethis::use_vignette()` creates one in R Markdown, the ancestor of Quarto; recent versions of the quarto package let you write them in Quarto too. And `usethis::use_pkgdown()` sets up a website with all the documentation of the package: the help page of each function, the vignettes and the changelog.
 
 **To go further.** All this, and much more, is in *R Packages*, by Hadley Wickham and Jennifer Bryan, free on the web (r-pkgs.org). It is the reference for people who write R packages.
 ::::
@@ -169,13 +169,13 @@ The ID card changes its name (`DESCRIPTION`, `pyproject.toml`, `Project.toml`), 
 
 ## What is still missing
 
-We now have functions that let us know when something goes wrong, tested, documented and packaged, and reports that write themselves. But whoever uses them has to know R: type `final_grade(c(6, 8), c(0.4, 0.6))` in a console, or generate the report changing a parameter. The teacher in chapter 25 would like her students to move a slider with their grade in each exam and see their final grade right away, without writing a line of code. Can an R analysis be turned into an **interactive web page**, with buttons, sliders and charts that change by themselves? That is what [**Shiny**](27-shiny.md) does, the next chapter.
+We now have functions that warn us when something goes wrong, tested, documented and packaged, and reports that write themselves. But whoever uses them has to know R: type `final_grade(c(6, 8), c(0.4, 0.6))` in a console, or generate the report by changing a parameter. The teacher in chapter 25 would like her students to move a slider with their grade on each exam and see their final grade right away, without writing a line of code. Can an R analysis be turned into an **interactive web page**, with buttons, sliders and charts that change by themselves? That is what [**Shiny**](27-shiny.md) does, the next chapter.
 
 ## Exercises
 
 1. **Everything in its place.** In which file or folder of the package does each of these things go: a new function, its tests, the version number, the help page? Which of them isn't written by hand?
 
-2. **One more function.** You want to add to the package the function `passes()` from chapter 24, already fixed. Write, in order, the commands you would run and the files you would touch until you have it tested.
+2. **One more function.** You want to add the function `passes()` from chapter 24, already fixed, to the package. Write, in order, the commands you would run and the files you would touch until you have it tested.
 
 3. **The forgotten `@export`.** You add `passes()` to the package, but without `@export`. You document it, install it and type `library(grades)` and `passes(5)`. What happens? How do you fix it?
 
@@ -212,5 +212,5 @@ We now have functions that let us know when something goes wrong, tested, docume
    ```
 
    With it, `covr::package_coverage()` gives 100% in both files.
-8. `grades::final_grade()` calls an exported function without loading the package with `library()`: R loads its namespace, but it doesn't put its functions in sight of the program. `library(grades)` does put them in sight, and from then on you just have to type `final_grade()`. `grades:::check_weights()` gets to an internal function, one that the package doesn't offer to anyone: its author can change it or remove it in the next version without warning, and then the program that used it breaks.
+8. `grades::final_grade()` calls an exported function without loading the package with `library()`: R loads its namespace, but it doesn't make its functions visible to the program. `library(grades)` does make them visible, and from then on you just have to type `final_grade()`. `grades:::check_weights()` gets to an internal function, one that the package doesn't offer to anyone: its author can change it or remove it in the next version without warning, and then the program that used it breaks.
 :::

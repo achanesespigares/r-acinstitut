@@ -12,7 +12,7 @@ kernelspec:
 
 ## Starting point
 
-In the Physics lab, you always make a graph in the same order. First you decide which quantity goes on each axis, and you draw the axes with their scale. Then you mark the points, one per measurement. If the points line up, you draw the line that best passes between them. At the end you write the title and the units. Each step is drawn on top of the previous one, and nobody starts with the line.
+In the physics lab, you always make a graph in the same order. First you decide which quantity goes on each axis, and you draw the axes with their scale. Then you mark the points, one per measurement. If the points line up, you draw the line that fits them best. At the end you write the title and the units. Each step is drawn on top of the previous one, and nobody starts with the line.
 
 ## The question
 
@@ -26,7 +26,7 @@ The **ggplot2** package builds charts following the **grammar of graphics**, an 
 - the **aesthetics**, inside `aes()`: which column goes to each visual property, such as the horizontal position (`x`), the vertical position (`y`), the color or the size;
 - the **geometries**, the `geom_…()` functions: which mark is drawn, such as points, bars, lines or boxes.
 
-The pieces are added with `+`, like the layers of the lab graph. More layers can come afterward: titles (`labs()`), panels (`facet_wrap()`), scales (`scale_…()`) and themes (`theme_…()`).
+The pieces are added with `+`, like the layers of the lab graph. More pieces can come afterward: titles (`labs()`), panels (`facet_wrap()`), scales (`scale_…()`) and themes (`theme_…()`).
 
 :::{important} One chart, three questions
 1. What **data** is drawn?
@@ -40,7 +40,7 @@ The pieces are added with `+`, like the layers of the lab graph. More layers can
 
 ### 1 · A chart, layer by layer
 
-This is the star program of the chapter. It removes the rows with any missing data (with `drop_na()`, from the previous chapter) and draws the mass against the flipper in four steps.
+This is the key program of the chapter. It removes the rows with any missing data (with `drop_na()`, from the previous chapter) and draws the mass against the flipper in four steps.
 
 :::{tip} Predict
 The first line of the chart, `ggplot(...)`, doesn't have any `geom_…()` yet. If R drew the chart right there, what would you see?
@@ -62,7 +62,7 @@ ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) +
 
 Layer by layer:
 
-- `ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g))` prepares the **canvas**: the data and which column goes to each axis. R already knows the scale, from 172 to 231 mm of flipper and from 2700 to 6300 g of mass, and it draws the axes. But there is no mark yet: the canvas comes out empty.
+- `ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g))` prepares the **canvas**: the data and which column goes to each axis. R already knows the scale, flipper lengths from 172 to 231 mm and masses from 2700 to 6300 g, and it draws the axes. But there is no mark yet: the canvas comes out empty.
 - `geom_point(aes(color = species))` draws **one point per row**: 333 points. Its `aes()` connects another column, `species`, to the color, and ggplot2 adds the legend by itself.
 - `geom_smooth(method = "lm", formula = y ~ x, color = "black")` calculates the **line** that best fits the points and draws it with a gray band of uncertainty. `formula = y ~ x` says “`y` as a function of `x`”; if you don't write it, ggplot2 uses it anyway and tells you so with a message.
 - `labs()` changes the titles of the axes and of the legend. It doesn't touch any data.
@@ -77,7 +77,7 @@ A chart that takes several lines must end each line with `+`. That way R knows t
 - **Inside** `aes()` goes whatever depends on a column: `aes(color = species)` paints each point according to its species.
 - **Outside** `aes()` goes whatever is the same for all of them: `color = "black"` paints the whole line black.
 
-If you swap them, it goes wrong. With `geom_point(aes(color = "blue"))`, ggplot2 thinks `"blue"` is a column with a single value: all the points come out in the first color of its palette, a salmon, and a legend appears that says “blue”. And with `geom_point(color = species)`, without `aes()`, R looks for a variable `species` outside the table and stops: `object 'species' not found`.
+If you swap them, it goes wrong. With `geom_point(aes(color = "blue"))`, ggplot2 thinks `"blue"` is a column with a single value: all the points come out in the first color of its palette, a salmon pink, and a legend appears that says “blue”. And with `geom_point(color = species)`, without `aes()`, R looks for a variable `species` outside the table and stops: `object 'species' not found`.
 :::
 
 ### 2 · One variable: bars and histograms
@@ -95,18 +95,18 @@ ggplot(penguins, aes(x = body_mass_g)) +
 ```
 
 ```{anywidget} ../widgets/traza-r.mjs
-{"config":{"titulo":"Bars and a histogram","etiqueta":"geom_bar · geom_histogram","idea":"geom_bar() does the counting by itself: you don't need count(). geom_histogram() cuts the mass into intervals of 250 g and raises a bar in each one. The fill by species shows whose each piece of the mountain is."},"archivo":"datos/trazas/15-ggplot2-2.json"}
+{"config":{"titulo":"Bars and a histogram","etiqueta":"geom_bar · geom_histogram","idea":"geom_bar() does the counting by itself: you don't need count(). geom_histogram() cuts the mass into intervals of 250 g and raises a bar in each one. The fill by species shows which species each piece of the mountain belongs to."},"archivo":"datos/trazas/15-ggplot2-2.json"}
 ```
 
 - `geom_bar()` **counts** by itself: you don't need `count()`. Three bars come out, with 146 Adelies, 68 chinstraps and 119 gentoos.
 - `geom_histogram(binwidth = 250)` cuts the mass axis into **intervals** of 250 grams and in each one raises a bar as tall as the number of penguins that fall in it. The interval with the most penguins is the one from 3375 to 3625 g, with 47.
-- `aes(fill = species)` fills each bar by species, stacking the pieces. Without the fill you would see a single mountain, with most of the penguins between 3250 and 4000 g and a long tail to the right. With the fill you can see whose tail it is: the gentoos'.
+- `aes(fill = species)` fills each bar by species, stacking the pieces. Without the fill you would see a single mountain, with the tallest bars between 3250 and 4000 g and a long tail to the right. With the fill you can see whose tail it is: the gentoos'.
 
-You choose the width of the intervals, `binwidth`, by eye, and it changes the drawing. With very narrow intervals, the histogram comes out full of teeth; with very wide ones, the shape is erased. Try several before settling on one.
+You choose the width of the intervals, `binwidth`, by eye, and it changes the drawing. With very narrow intervals, the histogram comes out jagged; with very wide ones, the shape is erased. Try several before settling on one.
 
 ### 3 · Comparing groups: boxes and bars
 
-To compare the mass between species there are two classic charts. The **box plot** sums up each group in five numbers. The **bar chart** draws a table that is already summarized, such as `summary_table` from chapter 13.
+To compare the mass between species there are two classic charts. The **box plot** summarizes each group in five numbers. The **bar chart** draws a table that is already summarized, such as `summary_table` from chapter 13.
 
 ```{code-cell} r
 library(ggplot2)
@@ -132,13 +132,13 @@ In the **box plot**:
 - the box goes from the first quartile to the third and covers **the middle half** of the penguins: in the Adelies, from 3362.5 to 4000 g;
 - the whiskers reach the most extreme penguin that isn't too far from the box, and the ones beyond that are drawn on their own, as **outliers**. Only the chinstraps have any: two.
 
-In the **bar chart**, `geom_col()` doesn't count anything: it draws **one bar per row**, with the height that the `average` column already has. That is the difference from `geom_bar()`, which counts the rows. `position = "dodge"` puts the bars for females and males **side by side**; without it, they would be stacked one on top of the other, and the total height would be the sum of the two means, which doesn't mean anything.
+In the **bar chart**, `geom_col()` doesn't count anything: it draws **one bar per row**, with the height given in the `average` column. That is the difference from `geom_bar()`, which counts the rows. `position = "dodge"` puts the bars for females and males **side by side**; without it, they would be stacked one on top of the other, and the total height would be the sum of the two means, which doesn't mean anything.
 
 The two charts complement each other. The bars say that the males weigh more in all three species; the box also shows how much the penguins vary within each species.
 
 ### 4 · Panels
 
-When a chart mixes too much, you can split it into **panels**, one for each value of a variable. All the panels share the axes, so you can compare them at a glance.
+When a chart shows too much at once, you can split it into **panels**, one for each value of a variable. All the panels share the axes, so you can compare them at a glance.
 
 ```{code-cell} r
 library(ggplot2)
@@ -155,13 +155,13 @@ ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g, color = species)) +
 
 This time the color goes in the `aes()` of `ggplot()`, not in that of the geometry: that way it holds for **all** the layers of the chart. `facet_wrap(~island)` reads “one panel for each island”. The tilde `~` is the one from R's formulas, the same as in `y ~ x`.
 
-The panels show what the table of zeros said in the previous chapter. On Torgersen there are only Adelies; on Biscoe, Adelies and gentoos; on Dream, Adelies and chinstraps. And the Adelies are the same on all three islands: their cloud falls in the same place in the three panels, around 190 mm of flipper and 3700 g of mass.
+The panels show what the table of zeros said in the previous chapter. On Torgersen there are only Adelies; on Biscoe, Adelies and gentoos; on Dream, Adelies and chinstraps. And the Adelies are the same on all three islands: their cloud falls in the same place in the three panels, around a flipper length of 190 mm and a mass of 3700 g.
 
 ::::{div}
 :class: afondo
 ### 5 · What a chart without color hides
 
-A scatter plot without groups can mislead you. These four layers draw the length of the bill against its depth, first with one line for all the penguins and then with one line for each species:
+A scatter plot without groups can mislead you. This chart draws the depth of the bill against its length, first with one line for all the penguins and then with one line for each species:
 
 ```{code-cell} r
 library(ggplot2)
@@ -177,9 +177,9 @@ ggplot(penguins, aes(x = bill_length_mm, y = bill_depth_mm)) +
 {"config":{"titulo":"One line or three","etiqueta":"in depth · Simpson","idea":"The black line, for all the penguins together, goes down. The three colored lines, one per species, go up. Both things are true at once: it is Simpson's paradox."},"archivo":"datos/trazas/15-ggplot2-5.json"}
 ```
 
-The black line **goes down**: with all the penguins together, the longer the bill, the less deep it is (the correlation is −0.23). But the three colored lines **go up**: within each species, the longer, the deeper (correlations of 0.39 in Adelies and 0.65 in chinstraps and gentoos). Both things are true at once. Gentoos have a long, narrow bill, and Adelies a short, deep one: when you put them together, the difference between species hides the relationship within each one. This is **Simpson's paradox**, and you only see it when you color by group.
+The black line **goes down**: with all the penguins together, the longer the bill, the less deep it is (the correlation is −0.23). But the three colored lines **go up**: within each species, the longer, the deeper (correlations of 0.39 in Adelies and 0.65 in chinstraps and gentoos). Both things are true at once. Gentoos have a long, shallow bill, and Adelies a short, deep one: when you put them together, the difference between species hides the relationship within each one. This is **Simpson's paradox**, and you only see it when you color by group.
 
-**A chart is an object.** `ggplot()` doesn't draw anything: it returns an object of class `ggplot`, a list with the data, the aesthetics, the layers and the theme. R draws it when it prints it, like any other value. That is why you can store it and keep working on it:
+**A chart is an object.** `ggplot()` doesn't draw anything: it returns an object of class `ggplot`, which holds the data, the aesthetics, the layers and the theme. R draws it when it prints it, like any other value. That is why you can store it and keep working on it:
 
 ```r
 p <- ggplot(penguins, aes(x = flipper_length_mm, y = body_mass_g)) + geom_point()
@@ -212,7 +212,7 @@ ggplot(penguins, aes("flipper_length_mm", "body_mass_g", color="species")) + geo
 draw(data(penguins) * mapping(:flipper_length_mm, :body_mass_g, color = :species) * visual(Scatter))
 ```
 
-plotnine copies the grammar of ggplot2 almost word for word; the difference is that in Python the names of the columns go in quotes. AlgebraOfGraphics uses the same pieces, data, aesthetics and geometry, but combines them with `*`. In Python, the most common libraries are matplotlib and seaborn, which don't follow the grammar: there you say directly what to draw, not how to translate columns into marks.
+plotnine copies the grammar of ggplot2 almost word for word; the difference is that in Python the names of the columns go in quotes. AlgebraOfGraphics uses the same pieces, data, aesthetics and geometry, but combines them with `*`. In Python, the most common libraries are matplotlib and seaborn. matplotlib doesn't follow the grammar: there you say directly what to draw, not how to translate columns into marks.
 :::
 
 ## Connections
@@ -224,7 +224,7 @@ plotnine copies the grammar of ggplot2 almost word for word; the difference is t
 
 ## What is still missing
 
-Draw the histogram of the Adelies alone, `penguins |> filter(species == "Adelie") |> ggplot(aes(x = body_mass_g)) + geom_histogram(binwidth = 250)`, and a bell comes out: many penguins around 3700 g, fewer and fewer as you move away on both sides, and almost symmetric. Is it a coincidence? If a known curve described that bell, you could answer questions like this one without counting penguins one by one: what proportion of Adelies weighs more than 4500 g? The curves that describe how data is spread out are [**distributions**](16-distributions.md).
+Draw the histogram of the Adelies alone, `penguins |> filter(species == "Adelie") |> ggplot(aes(x = body_mass_g)) + geom_histogram(binwidth = 250)`, and you get a bell shape: many penguins around 3700 g, fewer and fewer as you move away on both sides, and almost symmetric. Is it a coincidence? If a known curve described that bell, you could answer questions like this one without counting penguins one by one: what proportion of Adelies weighs more than 4500 g? The curves that describe how data is spread out are [**distributions**](16-distributions.md).
 
 ## Exercises
 
@@ -254,8 +254,8 @@ Draw the histogram of the Adelies alone, `penguins |> filter(species == "Adelie"
 
 ## Answers
 
-1. Outside: `geom_point(color = "grey50")`, because the color is the same for all the points and doesn't depend on any column. Inside, `geom_point(aes(color = "grey50"))`, the points would come out in the first color of the palette, a salmon, with a legend that says “grey50”.
-2. With `binwidth = 50`, the histogram comes out full of teeth: there are few penguins in each interval, and the shape is lost in the noise. With `binwidth = 1000`, a few wide bars are left and the shape is lost: the gentoos' tail melts into the rest.
+1. Outside: `geom_point(color = "grey50")`, because the color is the same for all the points and doesn't depend on any column. Inside, `geom_point(aes(color = "grey50"))`, the points would come out in the first color of the palette, a salmon pink, with a legend that says “grey50”.
+2. With `binwidth = 50`, the histogram comes out jagged: there are few penguins in each interval, and the shape is lost in the noise. With `binwidth = 1000`, a few wide bars are left and the shape is lost: the gentoos' tail melts into the rest.
 3. `ggplot(penguins, aes(x = island)) + geom_bar(aes(fill = species))`. Biscoe, with 163 penguins: 44 Adelies and 119 gentoos. Then come Dream, with 123, and Torgersen, with 47.
 4. R takes the chart as finished on the first line and draws it: a canvas with the species on the horizontal axis and no bars. Then it runs `+ geom_bar()` on its own and stops with ``Cannot use `+` with a single argument``, which asks whether you accidentally put the `+` on a new line.
 5. `ggplot(penguins, aes(x = species, y = flipper_length_mm)) + geom_boxplot()`. The gentoos, with a median of 216 mm, against 190 mm in the Adelies and 196 mm in the chinstraps.

@@ -12,7 +12,7 @@ kernelspec:
 
 ## Starting point
 
-The school office's spreadsheet has one row per student and one column per piece of data: the name, the group, the final grade. Each column has its type (the names are text, the grades are numbers), but they all have the same number of boxes, because each row is a person. With that sheet you can filter the students who passed, sort them from the highest grade to the lowest and calculate the mean of each group.
+The school office's spreadsheet has one row per student and one column per piece of data: the name, the group, the final grade. Each column has its type (the names are text, the grades are numbers), but they all have the same number of boxes, because each row is a person. With that sheet you can filter for the students who passed, sort them from the highest grade to the lowest and calculate the mean of each group.
 
 ## The question
 
@@ -22,10 +22,10 @@ A matrix can't mix types: when we added a text column to it, all the grades turn
 
 A **data frame** is R's data table. On the inside it is a **list of columns**, and each column is a vector (or a factor) with its own type. The only condition is that all the columns have the same length, which is the number of rows. Each row is a case (a student) and each column is a variable (their grade).
 
-Since it is a list, you take out a column with `$`: `students$grade`. Since it has rows and columns, it also accepts the two indices of a matrix: `students[2, "grade"]`.
+Since it is a list, you get a column with `$`: `students$grade`. Since it has rows and columns, it also accepts the two indices of a matrix: `students[2, "grade"]`.
 
 :::{important} A row is a case; a column is a variable
-This way of organizing data is called **tidy data**. Almost all data analysis with R, from charts to models, takes it for granted that the data has this shape.
+This way of organizing data is called **tidy data**. Almost all data analysis with R, from charts to models, assumes that the data has this shape.
 :::
 
 ## Building it
@@ -45,14 +45,14 @@ str(students)
 summary(students)
 ```
 
-R shows the table with the name of each row on the left (for now, `1`, `2`, `3` and `4`). `str()` gives one line per column with its type: `chr` for the name, `Factor w/ 2 levels` for the group and `num` for the grade. `summary()` sums up each column according to its type: the levels with their counts for the factor, and the minimum, the mean, the median and the maximum for the numbers. The mean of the class is `6.650`.
+R shows the table with the name of each row on the left (for now, `1`, `2`, `3` and `4`). `str()` gives one line per column with its type: `chr` for the name, `Factor w/ 2 levels` for the group and `num` for the grade. `summary()` summarizes each column according to its type: the levels with their counts for the factor, and the minimum, the mean, the median and the maximum for the numbers. The mean of the class is `6.650`.
 
 Other functions for looking at a table: `nrow()` and `ncol()` give the number of rows and of columns, `names()` gives the names of the columns, and `head()` shows the first rows, which is very useful when the table has thousands.
 
 ### 2 · Working with a table
 
 :::{tip} Predict
-After we filter the students who passed, what names will the rows of `passing` have: `1 2 3`, or the ones they had in `students`? Which row will come first in `ranking`?
+After we filter for the students who passed, what names will the rows of `passing` have: `1 2 3`, or the ones they had in `students`? Which row will come first in `ranking`?
 :::
 
 ```{code-cell} r
@@ -71,19 +71,19 @@ mean(students$grade)
 {"config":{"titulo":"Three operations with a table","etiqueta":"data frame","idea":"Each column has its type below its name. First the table gains a logical column; then a filter keeps three rows, and order() puts the rows in a new order. Look at the names of the rows: they travel with them."},"archivo":"datos/trazas/09-data-frames-1.json"}
 ```
 
-This is the star program of the chapter. In four lines it does the three basic operations with a table:
+This is the key program of the chapter. In four lines it does the three basic operations with a table:
 
 - **Adding a column.** `students$passed <- students$grade >= 5` creates a logical column from another one. It is the vectorization from chapter 2, applied to a whole column.
 - **Filtering rows.** `students[students$passed, ]` is a logical filter from chapter 3, placed in the slot for the rows. The slot for the columns is left empty: all of them. Marta, Sara and Joan are left.
 - **Sorting rows.** `order()` gives the positions of the rows in the order you ask for; placed in the slot for the rows, they put the table in a new order. Sara comes first, with her 9.5.
 
-The rows **keep their original name**: in `passing` they are called `1`, `3` and `4`, and in `ranking`, `3`, `1`, `4` and `2`. That way you always know which row of the original table each one comes from.
+The rows **keep their original names**: in `passing` they are called `1`, `3` and `4`, and in `ranking`, `3`, `1`, `4` and `2`. That way you always know which row of the original table each one comes from.
 
 To choose rows and columns at the same time, you fill both slots: `students[students$group == "A", c("name", "grade")]` gives the name and the grade of Marta and Sara. And to remove a column, as in a list: `students$passed <- NULL`.
 
 ### 3 · Summarizing by group
 
-A very common question is “what is the mean of each group?”. On the inside there are three steps: **split** the table by group, **calculate** on each piece and **combine** the results. This program does them by hand, with a loop over the levels of the group:
+A very common question is “what is the mean of each group?”. Underneath, there are three steps: **split** the table by group, **calculate** on each piece and **combine** the results. This program does them by hand, with a loop over the levels of the group:
 
 ```{code-cell} r
 students <- data.frame(
@@ -101,7 +101,7 @@ tapply(students$grade, students$group, mean)
 ```
 
 ```{anywidget} ../widgets/traza-r.mjs
-{"config":{"titulo":"The mean of each group","etiqueta":"split · calculate · combine","idea":"On each pass, g is a group. The filter students$group == g keeps the grades of that group, mean() sums them up in one number, and the result is stored in averages[g], by its name.","columnas":["g","students$grade[students$group == g]","averages[g]"],"fila_en":"fin_iteracion"},"archivo":"datos/trazas/09-data-frames-2.json"}
+{"config":{"titulo":"The mean of each group","etiqueta":"split · calculate · combine","idea":"On each pass, g is a group. The filter students$group == g keeps the grades of that group, mean() summarizes them in one number, and the result is stored in averages[g], by its name.","columnas":["g","students$grade[students$group == g]","averages[g]"],"fila_en":"fin_iteracion"},"archivo":"datos/trazas/09-data-frames-2.json"}
 ```
 
 On the pass for group A, the filter keeps 7.2 and 9.5, and their mean is 8.35. On the one for B, it keeps 4.1 and 5.8, which give 4.95. `tapply(students$grade, students$group, mean)` does the three steps in one line and gives the same: `A 8.35` and `B 4.95`.
@@ -109,7 +109,7 @@ On the pass for group A, the filter keeps 7.2 and 9.5, and their mean is 8.35. O
 Two other ways of summarizing by group:
 
 - `aggregate(grade ~ group, data = students, FUN = mean)` returns the result as another table, with one row per group. The formula `grade ~ group` reads “the grade by group”.
-- `table(students$group, students$passed)` counts how many there are of each combination. In group A both of the 2 pass; in B, 1 out of 2.
+- `table(students$group, students$passed)` counts how many there are of each combination. In group A, the 2 students pass; in B, 1 out of 2.
 
 ::::{div}
 :class: afondo
@@ -124,7 +124,7 @@ Two other ways of summarizing by group:
 **`subset()`.** To filter rows and choose columns without repeating the name of the table, there is `subset(students, grade >= 5, select = c(name, grade))`. Inside `subset()`, `grade` refers to the column of `students`. It is convenient for working in the console. In part III, dplyr will take this idea much further.
 
 :::{tip} To find out more
-In part III you will meet the **tibble**, the modern version of the data frame, used by dplyr and the other tidyverse packages. On the inside it is a data frame with a few changes: it doesn't name the rows, it doesn't recycle columns, and it shows the table in a more compact way.
+In part III you will meet the **tibble**, the modern version of the data frame, used by dplyr and the other tidyverse packages. On the inside it is a data frame with a few changes: it doesn't name the rows, it only recycles single values, and it shows the table in a more compact way.
 :::
 ::::
 
@@ -147,7 +147,7 @@ R has the data frame built in, from its origins in statistics. Python has it in 
 
 ## What is still missing
 
-In a real table, the column of names is almost never clean: `"marta"`, `"MARTA"` and `"Marta "` (with a space at the end) are the same person, but `==` says they aren't. And sometimes you need more than comparing: the students whose name starts with M, or the last name that comes before the comma. For that you have to know how to work inside a text: [**strings**](10-strings.md).
+In a real table, the column of names is almost never clean: `"marta"`, `"MARTA"` and `"Marta "` (with a space at the end) are the same person, but `==` says they aren't. And sometimes you need more than comparing: the students whose name starts with M, or the last name that comes before the comma. For that you have to know how to work inside a string: [**strings**](10-strings.md).
 
 ## Exercises
 

@@ -12,7 +12,7 @@ kernelspec:
 
 ## Starting point
 
-There are methods and methods for putting a library of a thousand books in order. One puts each new book in its place and, to make room for it, moves all the ones that come after: with the first few books it goes well, but at the end each book means moving hundreds. Another begins by deciding how many shelves are needed and leaves the space ready, so each book goes straight to its slot. Both end up with the library in order, but one takes an afternoon and the other, a week. And before you look for a better method, it's worth timing it: maybe the time isn't going where it seems.
+There is more than one way to put a library of a thousand books in order. One puts each new book in its place and, to make room for it, moves all the ones that come after: with the first few books it goes well, but at the end each book means moving hundreds. Another begins by deciding how many shelves are needed and leaves the space ready, so each book goes straight to its slot. Both end up with the library in order, but one takes an afternoon and the other, a week. And before you look for a better method, it's worth timing the one you have: maybe the time isn't going where you think.
 
 ## The question
 
@@ -24,7 +24,7 @@ The golden rule is to **measure before you speed up**: intuition is often wrong 
 
 - `system.time(expr)` measures how long an expression takes;
 - `bench::mark()` compares several versions of the same calculation: it repeats them many times, checks that they give the same result and says how long each one takes and how much memory it asks for;
-- a **profiler**, `Rprof()` or the profvis package, says in which functions the time of a long program goes.
+- a **profiler**, `Rprof()` or the profvis package, says which functions a long program spends its time in.
 
 And the most common reasons why an R program is slow are also few:
 
@@ -40,7 +40,7 @@ Times change from one computer to another, and from one day to another on the sa
 
 ### 1 · Growing a vector, or reserving it
 
-This is the star program of the chapter. Two loops calculate the same squares. The first one makes the vector longer and longer with `c()`; the second creates it first, full of zeros, and then fills in each box.
+This is the key program of the chapter. Two loops calculate the same squares. The first one makes the vector longer and longer with `c()`; the second creates it first, full of zeros, and then fills in each box.
 
 :::{tip} Predict
 With 5 elements, both loops take the same time, none at all. With 100,000, how many times slower do you think the first one is: twice, ten times, a thousand times?
@@ -65,7 +65,7 @@ for (i in 1:n) {
 - In the first loop, `growing <- c(growing, i^2)` doesn't add an element to the vector that was there: it **creates a new one**, one element longer, copies the previous ones into it and puts the new one at the end. The viewer tells you so on each pass: “`growing` is created again, one element longer: R copies the previous 2 elements into a new vector and adds 9 at the end”.
 - In the second, `numeric(n)` creates a vector with five zeros in one go. Each pass changes **one box**, without copying anything: “`reserved[2]` changes: it was 0 and now it is 4”.
 
-With five elements there is no difference. But the version that grows copies 1 element on the first pass, 2 on the second, 3 on the third… With $n$ elements it copies about $n^2/2$ in total: with 100,000, about five billion copies. Measured with `bench::mark()`:
+With five elements there is no difference. But the version that grows copies 1 element on the second pass, 2 on the third, 3 on the fourth… With $n$ elements it copies about $n^2/2$ in total: with 100,000, about five billion copies. Measured with `bench::mark()`:
 
 | Version | Time, with n = 100,000 | Memory asked for |
 |---|---|---|
@@ -157,21 +157,21 @@ The memoise package does it for you: `fast_fib <- memoise::memoise(fib)` returns
 ```{code-cell} r
 integers <- 1:1000
 reals <- as.numeric(integers)
-texts <- as.character(integers)
+strings <- as.character(integers)
 object.size(integers)
 object.size(reals)
-object.size(texts)
+object.size(strings)
 ```
 
 ```{anywidget} ../widgets/traza-r.mjs
-{"config":{"titulo":"A thousand numbers, three sizes","etiqueta":"in depth · object.size","idea":"The same thousand numbers take up about 4 KB as integers, 8 KB as reals (each one uses 8 bytes) and 64 KB as texts, because each different text is stored separately."},"archivo":"datos/trazas/23-performance-5.json"}
+{"config":{"titulo":"A thousand numbers, three sizes","etiqueta":"in depth · object.size","idea":"The same thousand numbers take up about 4 KB as integers, 8 KB as reals (each one uses 8 bytes) and 64 KB as text, because each different text is stored separately."},"archivo":"datos/trazas/23-performance-5.json"}
 ```
 
-A thousand integers take up 4048 bytes: 4 bytes each, plus a header. As reals, 8048: 8 bytes each. As texts, 64,048, because each different text is stored separately, in a table of strings, and the vector only stores where each one is. With a thousand equal texts, `rep("a", 1000)`, it is only 8104 bytes: the text is stored once. That is why a column of categories takes up less as a factor (chapter 6) than as text, if it repeats a lot.
+A thousand integers take up 4048 bytes: 4 bytes each, plus a header. As reals, 8048: 8 bytes each. As text, 64,048, because each different string is stored separately, in a table, and the vector only stores where each one is. With a thousand identical strings, `rep("a", 1000)`, it is only 8104 bytes: the text is stored once. That is why a column of categories takes up less as a factor (chapter 6) than as text, if it repeats a lot.
 
 **Copy on modify.** R copies an object when it is modified through another name (chapter 19). `tracemem(x)` tells you each time `x` is copied: after `y <- x`, the first time `y[1]` changes, R makes the copy and `tracemem()` announces it. Copies are the hidden cause of many slow programs with large tables.
 
-**The profiler.** In a long program, `Rprof("profile.out")` starts writing down, every few milliseconds, which function is running; `Rprof(NULL)` stops it, and `summaryRprof("profile.out")` sums up in which functions the time went. More convenient: `profvis::profvis({ ... })` draws it as an interactive chart, line by line.
+**The profiler.** In a long program, `Rprof("profile.out")` starts writing down, every few milliseconds, which function is running; `Rprof(NULL)` stops it, and `summaryRprof("profile.out")` sums up which functions the time went to. More convenient: `profvis::profvis({ ... })` draws it as an interactive chart, line by line.
 
 **C++ with Rcpp.** When a loop can't be vectorized, you can write it in C++ and call it from R with the Rcpp package:
 
@@ -186,7 +186,7 @@ sum_cpp(runif(1e6))
 
 The first time, it has to be compiled, which takes a few seconds. After that, the C++ sum of a million numbers takes about 2.5 ms, five times less than the R loop (12.5 ms). And `sum()` still takes less than 1 ms: the functions in base R are already written in C and highly polished. Rcpp is for what R doesn't come with.
 
-**In parallel.** If a calculation can be split into independent pieces, they can be shared out among the processor's cores: `parallel::mclapply(1:4, f, mc.cores = 2)` is like `lapply()`, but with two processes at once (on Windows, `parLapply()`). With pure functions (chapter 20), the result is the same. Sharing out has a cost, so it only pays off with pieces that take quite a while.
+**In parallel.** If a calculation can be split into independent pieces, they can be split among the processor's cores: `parallel::mclapply(1:4, f, mc.cores = 2)` is like `lapply()`, but with two processes at once (on Windows, `parLapply()`). With pure functions (chapter 20), the result is the same. Splitting up the work has a cost, so it only pays off with pieces that take quite a while.
 
 **R already cheats, in a good way.** `1:1e6` doesn't store a million numbers: R writes down only the beginning and the end, and generates each number when it is needed. `lobstr::obj_size(1:1e6)` says 680 bytes, even though `object.size()` counts the 4 MB it would take up. It is called ALTREP, and it is one of the reasons why it is better to measure than to assume.
 ::::
@@ -257,6 +257,6 @@ This chapter closes part IV, R on the inside: environments, functions, objects, 
 
 :::{div}
 :class: afondo
-7. The factor takes up less, about 400 KB against about 800 KB: each box of the factor is an integer of 4 bytes, and the three texts are stored just once, in the levels. The vector of texts stores in each box a reference of 8 bytes to its text.
+7. The factor takes up less, about 400 KB against about 800 KB: each box of the factor is an integer of 4 bytes, and the three strings are stored just once, in the levels. The vector of strings stores in each box a reference of 8 bytes to its text.
 8. Each sum saves about 10 ms compared with the R loop. If compiling takes about 7 seconds, you need about 700 sums to win that time back. Compared with `sum()` it never pays off: `sum()` is already faster than the C++ version, and there is nothing to compile.
 :::

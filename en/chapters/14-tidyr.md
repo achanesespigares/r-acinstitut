@@ -30,7 +30,7 @@ To analyze with dplyr and draw with ggplot2, the right shape is that of **tidy d
 :::{important} The three rules of tidy data
 1. Each **variable** has its own column.
 2. Each **observation** has its own row.
-3. Each **value** has its own box.
+3. Each **value** has its own cell.
 
 A table with columns `2007`, `2008` and `2009` breaks the first rule: the year is a variable, and it is spread over the names of three columns.
 :::
@@ -39,7 +39,7 @@ A table with columns `2007`, `2008` and `2009` breaks the first rule: the year i
 
 ### 1 · From long to wide: `pivot_wider()`
 
-This is the star program of the chapter. It repeats the pipe from the previous chapter and adds two stages to it: widening the table and calculating the difference between males and females.
+This is the key program of the chapter. It repeats the pipe from the previous chapter and adds two stages to it: widening the table and calculating the difference between males and females.
 
 :::{tip} Predict
 After `pivot_wider()`, how many rows and how many columns will the table have? What will the new columns be called?
@@ -112,8 +112,8 @@ penguins |> mutate(sex = replace_na(sex, "unknown")) |> count(sex)
 penguins |> count(island, species) |> pivot_wider(names_from = species, values_from = n, values_fill = 0)
 ```
 
-- `drop_na(sex)` removes the rows with no sex: 333 are left. Without arguments, `drop_na()` removes the rows with an `NA` in any column.
-- `replace_na()` replaces the `NA` values with a value: the 11 penguins with no sex now have `"unknown"`, next to 165 females and 168 males.
+- `drop_na(sex)` removes the rows with no recorded sex: 333 are left. Without arguments, `drop_na()` removes the rows with an `NA` in any column.
+- `replace_na()` replaces the `NA` values with a value: the 11 penguins with no recorded sex now have `"unknown"`, next to 165 females and 168 males.
 - When you widen, the combinations that don't exist come out as `NA`: there are no gentoos on Dream. `values_fill = 0` fills them with 0, which is right for a count: on Dream, **zero** gentoos were counted.
 
 ::::{div}
@@ -123,11 +123,11 @@ penguins |> count(island, species) |> pivot_wider(names_from = species, values_f
 **Joining and separating columns.** `unite()` joins several columns into one, and `separate_wider_delim()` does the opposite, cutting at a separator:
 
 ```r
-penguins |> unite("place", species, island, sep = "-")        # one column, place: "Adelie-Torgersen"…
-table |> separate_wider_delim(place, delim = "-", names = c("species", "island"))   # and back to two
+places <- penguins |> unite("place", species, island, sep = "-")   # one column, place: "Adelie-Torgersen"…
+places |> separate_wider_delim(place, delim = "-", names = c("species", "island"))   # and back to two
 ```
 
-Separating is very common with real data, where one column brings two things stuck together: “Barcelona (Spain)”, “2024-Q3”, “García, Marta” (chapter 10).
+Separating is very common with real data, where one column holds two things stuck together: “Barcelona (Spain)”, “2024-Q3”, “García, Marta” (chapter 10).
 
 **Completing the combinations.** `complete()` adds the rows of the combinations that are missing. `penguins |> count(island, species) |> complete(island, species, fill = list(n = 0))` goes from 5 rows to 9, with a 0 for each species that doesn't live on an island. That way, a bar chart shows the gaps too.
 
@@ -173,7 +173,7 @@ And to lengthen, `pivot_longer()` in R, `melt()` in pandas and `stack()` in Juli
 
 ## What is still missing
 
-The tables already say a lot: the males weigh more, the gentoos are the largest, each species lives on its own islands. But a table of numbers makes you read row by row, and there are questions that means don't answer: does the mass grow with the length of the flipper? Are there odd penguins, far from the others? Do the three species separate or mix? To see the shape of the data at a glance you have to draw it: [**ggplot2**](15-ggplot2.md).
+The tables already say a lot: the males weigh more, the gentoos are the largest, each species lives on certain islands. But a table of numbers makes you read row by row, and there are questions that averages don't answer: does the mass grow with the length of the flipper? Are there odd penguins, far from the others? Do the three species separate or mix? To see the shape of the data at a glance you have to draw it: [**ggplot2**](15-ggplot2.md).
 
 ## Exercises
 
@@ -185,7 +185,7 @@ The tables already say a lot: the males weigh more, the gentoos are the largest,
 
 4. **The year as a number.** Repeat the `pivot_longer()` from section 2 with `names_transform = as.integer`. What type is the `year` column now?
 
-5. **No sex.** How many penguins are left with `drop_na(sex)`? And with `drop_na()`, without arguments?
+5. **Sex not recorded.** How many penguins are left with `drop_na(sex)`? And with `drop_na()`, without arguments?
 
 6. **Zeros where there are none.** Widen `penguins |> count(island, species)` with one column per species and zeros where there are no penguins. Which island has all three species?
 
@@ -199,7 +199,7 @@ The tables already say a lot: the males weigh more, the gentoos are the largest,
 ## Answers
 
 1. It isn't tidy. It breaks the first rule: the term is a variable, and it is spread over the names of three columns. If it were tidy, it would have the columns `student`, `term` and `grade`.
-2. `penguins |> count(species, sex) |> pivot_wider(names_from = sex, values_from = n)`. Four columns come out: `species`, `female`, `male` and `NA`, the one for the penguins with no sex. With `drop_na(sex)` before `count()`, there would be three.
+2. `penguins |> count(species, sex) |> pivot_wider(names_from = sex, values_from = n)`. Four columns come out: `species`, `female`, `male` and `NA`, the one for the penguins with no recorded sex. With `drop_na(sex)` before `count()`, there would be three.
 3. `wide |> select(-difference) |> pivot_longer(cols = c(female, male), names_to = "sex", values_to = "average")`, which gives 6 rows. Without the `select()`, the difference would be repeated in the two rows of each species.
 4. `integer`: the text `"2007"` becomes the number 2007.
 5. 333 in both cases: the penguins with a missing measurement don't have their sex written down either.

@@ -12,20 +12,20 @@ kernelspec:
 
 ## Starting point
 
-If you ask a pocket calculator to divide by zero, it doesn't make up a number: it shows an “E” and stops. It would rather keep quiet than give you a false answer. An oven that doesn't reach its temperature turns on an indicator light; a car that is low on oil turns on a light, but keeps running. These are three ways of letting you know: stopping, warning and carrying on, or simply informing.
+If you ask a pocket calculator to divide by zero, it doesn't make up a number: it shows an “E” and stops. It would rather keep quiet than give you a wrong answer. An oven that doesn't reach its temperature turns on an indicator light; a car that is low on oil turns on a light, but keeps running. These are three ways of letting you know: stopping, warning and carrying on, or simply informing.
 
 And before that calculator leaves the factory, someone tests it: they check that 2 + 2 gives 4, that 1 divided by 3 gives 0.3333333 and that dividing by zero shows the “E”. Not once, but on every calculator on the line, and again every time the design is changed.
 
 ## The question
 
-So far our functions have always received the data they expected. In the real world that doesn't happen: someone writes a grade of 11, passes three weights for two grades or types “three” where a number should go. How does a function **let you know** that it is being used wrong? What can the program that calls it do when something fails: stop, or **catch** it and carry on? And how do we check, once and for all and every time we change something, that our functions do what they should?
+So far our functions have always received the data they expected. In the real world that doesn't happen: someone writes a grade of 11, passes three weights for two grades or types “three” where a number should go. How does a function **let you know** that it is being used wrong? What can the program that calls it do when something fails: stop, or **catch** it and carry on? And how do we check, in one go, and every time we change something, that our functions do what they should?
 
 ## The idea
 
 R has three ways of letting you know, from less to more serious:
 
-- `message()` **informs**: it writes a message in the console and the program carries on as if nothing had happened;
-- `warning()` **warns**: something doesn't add up, but the calculation is finished; R shows the warning in the console;
+- `message()` **informs**: it writes a message in the console and the program keeps going as if nothing had happened;
+- `warning()` **warns**: something doesn't add up, but the calculation still finishes; R shows the warning in the console;
 - `stop()` **stops**: it raises an **error**, and R doesn't run anything that comes after it.
 
 All three raise what R calls a **condition**. An error that nobody catches stops the program. But it can be caught: `tryCatch()` runs a piece of code and, if an error or a warning is raised, calls a function that decides what to do with it, its **handler**.
@@ -33,14 +33,14 @@ All three raise what R calls a **condition**. An error that nobody catches stops
 And to check that a function does what it should, there are **tests**. With the testthat package, each test is a `test_that()` with several checks: `expect_equal()` (this result is this), `expect_error()` (this has to fail), `expect_warning()` (this has to give a warning).
 
 :::{important} Fail early and clearly
-A function that receives impossible data mustn't carry on and return a wrong result: it must **stop right away** with a message that says what has happened. A clear error on the first line is fixed in a minute; a false number that nobody notices can end up in a report, in a grade or in a decision.
+A function that receives impossible data must not keep going and return a wrong result: it must **stop right away** with a message that says what happened. A clear error on the first line is fixed in a minute; a wrong number that nobody notices can end up in a report, in a grade or in a decision.
 :::
 
 ## Building it
 
 ### 1 · Warning or stopping
 
-This is the star program of the chapter. `final_grade()` calculates a weighted mean: each grade times its weight, all added up. Before it calculates, it checks two things. If the number of grades is different from the number of weights, the calculation makes no sense: it stops with `stop()`. If any grade is outside 0-10, the calculation can be done, but something odd is going on: it warns with `warning()` and carries on.
+This is the key program of the chapter. `final_grade()` calculates a weighted mean: each grade times its weight, all added up. Before it calculates, it checks two things. If the number of grades is different from the number of weights, the calculation makes no sense: it stops with `stop()`. If any grade is outside 0-10, the calculation can be done, but something odd is going on: it warns with `warning()` and carries on.
 
 :::{tip} Predict
 There are four calls. What does R write in the console for each one? In particular: what happens with the second, which has an 11? And with the fourth, `final_grade(c(5, 5), c(0.5, 0.5))`, which has nothing odd about it?
@@ -67,7 +67,7 @@ final_grade(c(5, 5), c(0.5, 0.5))
 ```
 
 - **The first call** passes both checks and returns $6 \cdot 0.4 + 8 \cdot 0.6 = 7.2$.
-- **The second** has an 11. The first check passes, the second doesn't: `warning()` gives a warning, but the function **carries on** and returns 9. The viewer shows the warning at the step where it is raised.
+- **The second** has an 11. The first check passes, the second doesn't: `warning()` gives a warning, but the function **keeps going** and returns 9. The viewer shows the warning at the step where it is raised.
 - **The third** has two grades and three weights. `stop()` raises an error and R **leaves** everything: the function, which never gets to calculate anything, and the whole program.
 - **The fourth** never gets to run. There was nothing wrong with it, but the program had already stopped on the previous line.
 
@@ -82,11 +82,11 @@ Error in final_grade(c(6, 8), c(0.2, 0.3, 0.5)) :
   there are 2 grades and 3 weights
 ```
 
-R says **in which call** the warning or the error was raised, and then the message we wrote. `stop()` and `warning()` paste together everything they receive, like `paste0()`: that is why the message says “there are 2 grades and 3 weights” with the real numbers. A good error message says what has happened with the actual data, not just “something is wrong”.
+R says **in which call** the warning or the error was raised, and then the message we wrote. `stop()` and `warning()` paste together everything they receive, like `paste0()`: that is why the message says “there are 2 grades and 3 weights” with the real numbers. A good error message says what happened with the actual data, not just “something is wrong”.
 
 ### 2 · Catching an error
 
-Sometimes an error doesn't have to stop the program. If we process a hundred files and one is broken, we want to write it down and carry on with the others. That is what `tryCatch()` is for: it runs an expression and, if an error is raised, calls its handler.
+Sometimes an error doesn't have to stop the program. If we process a hundred files and one is broken, we want to write it down and keep going with the others. That is what `tryCatch()` is for: it runs an expression and, if an error is raised, calls its handler.
 
 ```{code-cell} r
 divide <- function(a, b) {
@@ -108,7 +108,7 @@ safe(1, 0)
 ```
 
 ```{anywidget} ../widgets/traza-r.mjs
-{"config":{"titulo":"tryCatch catches the error","etiqueta":"tryCatch","idea":"With safe(6, 3) nothing is raised: tryCatch() returns what divide() returns. With safe(1, 0), the stop() is raised inside divide(); R takes down that call, which is left half done, and calls the error handler, which tells you and returns NA. Whatever happens, finally runs at the end."},"archivo":"datos/trazas/24-errors-and-testing-2.json"}
+{"config":{"titulo":"tryCatch catches the error","etiqueta":"tryCatch","idea":"With safe(6, 3) nothing is raised: tryCatch() returns what divide() returns. With safe(1, 0), the stop() is raised inside divide(); R unwinds that call, which is left half done, and calls the error handler, which tells you and returns NA. Whatever happens, finally runs at the end."},"archivo":"datos/trazas/24-errors-and-testing-2.json"}
 ```
 
 `tryCatch()` has three parts:
@@ -117,7 +117,7 @@ safe(1, 0)
 - **the handlers**, one per type of condition: `error = function(e) ...` is called if an error is raised. It receives the error in its argument `e`, an object from which `conditionMessage(e)` takes the message. Whatever the handler returns is what `tryCatch()` returns;
 - **`finally`**, which always runs at the end, whether or not there was an error.
 
-With `safe(6, 3)` nothing is raised: `tryCatch()` returns the 2 from `divide()`, and `finally` writes “division finished”. With `safe(1, 0)`, the viewer shows the exact moment when the error is raised, still **inside** `divide(a = 1, b = 0)`. At the next step, the frame of `divide()` is gone: R has taken down the call, which will never finish, and has jumped to the handler. The program doesn't stop: `safe(1, 0)` returns `NA`.
+With `safe(6, 3)` nothing is raised: `tryCatch()` returns the 2 from `divide()`, and `finally` writes “division finished”. With `safe(1, 0)`, the viewer shows the exact moment when the error is raised, still **inside** `divide(a = 1, b = 0)`. At the next step, the frame of `divide()` is gone: R has unwound the call, which will never finish, and has jumped to the handler. The program doesn't stop: `safe(1, 0)` returns `NA`.
 
 ```text
 division finished
@@ -129,7 +129,7 @@ division finished
 
 ### 3 · Catching a warning
 
-Warnings can be caught too, with a `warning` handler. `as.numeric()` turns a text into a number; if the text isn't a number, it returns `NA` and gives a warning. `read_number()` catches it to give a more useful message:
+Warnings can be caught too, with a `warning` handler. `as.numeric()` turns a string into a number; if the string isn't a number, it returns `NA` and gives a warning. `read_number()` catches it to give a more useful message:
 
 ```{code-cell} r
 read_number <- function(text) {
@@ -150,7 +150,7 @@ as.numeric("three")
 {"config":{"titulo":"tryCatch catches a warning","etiqueta":"tryCatch · warning","idea":"as.numeric(\"three\") gives a warning. Inside read_number(), tryCatch() catches it and its handler writes a clear message. On the last line nobody catches it: R returns NA and shows its own warning."},"archivo":"datos/trazas/24-errors-and-testing-3.json"}
 ```
 
-With `"3.5"` nothing is raised. With `"three"`, `as.numeric()` gives the warning “NAs introduced by coercion”, and the handler replaces it with a message that says which text has failed. On the last line, without `tryCatch()`, the warning reaches the console just as it is: the calculation finishes, returns `NA`, and R shows its warning.
+With `"3.5"` nothing is raised. With `"three"`, `as.numeric()` gives the warning “NAs introduced by coercion”, and the handler replaces it with a message that says which text failed. On the last line, without `tryCatch()`, the warning reaches the console just as it is: the calculation finishes, returns `NA`, and R shows its warning.
 
 Catching a warning **cuts off** the expression: `as.numeric()` never finishes, and the value is whatever the handler returns. If you only want to write down the warning and let the calculation go on, use `withCallingHandlers()`, in the “In depth” section.
 
@@ -189,11 +189,11 @@ Each `test_that()` has a description, which says what is being tested, and a blo
 - `expect_warning(x, "text")` checks that `x` gives a warning, and that its message contains that text;
 - `expect_error(x, "text")` checks that `x` raises an error with that text. Here the error is **what we want**: a test also checks that the function stops when it should.
 
-If all goes well, testthat writes “Test passed”, with the number of checks and an emoji that changes each time. Tests don't look like much with a six-line function, but they are what lets you change it without fear: if one day we rewrite `final_grade()` to make it faster, all we have to do is run the tests again to know whether it still does the same thing.
+If all goes well, testthat writes “Test passed”, with the number of checks and an emoji that changes each time. Tests don't look like much with a nine-line function, but they are what lets you change it without fear: if one day we rewrite `final_grade()` to make it faster, all we have to do is run the tests again to know whether it still does the same thing.
 
 ### 5 · A test that fails
 
-Tests are worth the most when they fail. `passes()` should say whether a grade is a pass, that is, whether it reaches 5. It has an error, a small and very common one:
+Tests are most valuable when they fail. `passes()` should say whether a grade is a pass, that is, whether it reaches 5. It has a bug, a small and very common one:
 
 ```{code-cell} r
 library(testthat)
@@ -222,7 +222,7 @@ Differences:
 Error: Test failed with 1 failure and 0 successes.
 ```
 
-It says **what** has failed (`passes(5)`), what value it got (`FALSE`) and which one it expected (`TRUE`). The mistake is in `>`: a 5 is not greater than 5. It should have been `>=`. With `passes <- function(grade) grade >= 5`, both tests pass.
+It says **what** failed (`passes(5)`), what value it got (`FALSE`) and which one it expected (`TRUE`). The mistake is in `>`: a 5 is not greater than 5. It should have been `>=`. With `passes <- function(grade) grade >= 5`, both tests pass.
 
 Notice which grade found the error: the 5, right **on the boundary**. A 7 or a 3 would never have found it. Good tests look for the edges: the value right at the limit, the extremes (0 and 10), an empty vector, an `NA`.
 
@@ -261,7 +261,7 @@ repair(NA)
 
 With a 12, the error is of class `invalid_grade`, and `tryCatch()` looks for the first handler that matches any of its classes: the one for `invalid_grade`. That handler reads `e$grade`, the piece of data we stored in the error, and returns the clipped grade, 10. With `NA`, the error is a different one: `NA < 0` is `NA`, and the `if` doesn't know what to do with it (“missing value where TRUE/FALSE needed”). It is an ordinary error, without the class `invalid_grade`, so it goes to the `error` handler. Serious packages raise errors with a class so that whoever uses them can decide what to catch; the rlang package does it with `rlang::abort("…", class = "…")`.
 
-**Cleaning up on the way out, whatever happens.** A function that opens a file or a connection has to close it, whether it ends well or badly. `on.exit()` writes down something R will do when it leaves the function, **even if it leaves because of an error**:
+**Cleaning up on the way out, whatever happens.** A function that opens a file or a connection has to close it, whether it ends well or badly. `on.exit()` records something for R to do when it leaves the function, **even if it leaves because of an error**:
 
 ```{code-cell} r
 open_and_read <- function(path) {
@@ -276,10 +276,10 @@ r <- try(open_and_read("broken.csv"))
 ```
 
 ```{anywidget} ../widgets/traza-r.mjs
-{"config":{"titulo":"on.exit: always closing","etiqueta":"in depth · on.exit","idea":"With grades.csv, the function reads and, on the way out, closes. With broken.csv the error is raised before reading, but when R takes down the call it still runs what on.exit() wrote down: “closing broken.csv” comes out before the error message."},"archivo":"datos/trazas/24-errors-and-testing-7.json"}
+{"config":{"titulo":"on.exit: always closing","etiqueta":"in depth · on.exit","idea":"With grades.csv, the function reads and, on the way out, closes. With broken.csv the error is raised before reading, but when R unwinds the call it still runs what on.exit() wrote down: “closing broken.csv” comes out before the error message."},"archivo":"datos/trazas/24-errors-and-testing-7.json"}
 ```
 
-`try()` is the short version of `tryCatch()`: it runs the expression and, if it fails, writes the error in the console and returns an object of class `try-error` instead of stopping the program. Notice the order in the console: “closing broken.csv” comes out **before** the error message, because R runs what `on.exit()` wrote down while it takes down the call.
+`try()` is the short version of `tryCatch()`: it runs the expression and, if it fails, writes the error in the console and returns an object of class `try-error` instead of stopping the program. Notice the order in the console: “closing broken.csv” comes out **before** the error message, because R runs what `on.exit()` wrote down while it unwinds the call.
 
 **Watching without cutting off.** `tryCatch()` catches and cuts off: the expression never finishes. `withCallingHandlers()` lets the handler look at the condition and write it down, and then the condition goes on its way. With `invokeRestart("muffleWarning")`, in addition, the warning doesn't reach the console and the calculation finishes:
 
@@ -346,7 +346,7 @@ using Test
 @test_throws ErrorException divide(1, 0)
 ```
 
-All three languages have the same things under other names: R **raises** with `stop()` and **catches** with `tryCatch()`; Python, with `raise` and `try … except`; Julia, with `error()` or `throw()` and `try … catch`. All three have `finally` too. Python and Julia classify errors by their type (`ValueError`, `ErrorException`), like R's condition classes. And one curious difference: without our check, in R and in Julia `1 / 0` gives `Inf`, without an error; in Python it raises `ZeroDivisionError`.
+All three languages have the same things under different names: R **raises** with `stop()` and **catches** with `tryCatch()`; Python, with `raise` and `try … except`; Julia, with `error()` or `throw()` and `try … catch`. All three have `finally` too. Python and Julia classify errors by their type (`ValueError`, `ErrorException`), like R's condition classes. And one curious difference: without our check, in R and in Julia `1 / 0` gives `Inf`, without an error; in Python it raises `ZeroDivisionError`.
 
 For tests, R has testthat; Python, pytest, with `assert` and `pytest.approx()` to compare decimals; and Julia comes with the `Test` library, with `@test` and `≈` to compare with a tolerance.
 :::
@@ -361,7 +361,7 @@ For tests, R has testthat; Python, pytest, with `assert` and `pytest.approx()` t
 
 ## What is still missing
 
-Our functions now let us know when something goes wrong, and the tests tell us that they do what they should. But all that work is still inside the console and our code files. At the end of an analysis you have to **tell it to someone**: a teacher, a team, whoever has to decide. And copying numbers and charts into a document by hand is slow, and dangerous: if the data changes, the document goes out of date, and nobody knows which figure came from where. Can you write a document that mixes the text, the code and its results, and that generates itself again when the data changes? That is what [**Quarto**](25-quarto-reports.md) does, in the next chapter.
+Our functions now let us know when something goes wrong, and the tests tell us that they do what they should. But all that work is still inside the console and our code files. At the end of an analysis you have to **present it**: to a teacher, a team, whoever has to decide. And copying numbers and charts into a document by hand is slow, and dangerous: if the data changes, the document goes out of date, and nobody knows which figure came from where. Can you write a document that mixes the text, the code and its results, and that generates itself again when the data changes? That is what [**Quarto**](25-quarto-reports.md) does, in the next chapter.
 
 ## Exercises
 
@@ -387,7 +387,7 @@ Our functions now let us know when something goes wrong, and the tests tell us t
 
 :::{div}
 :class: afondo
-7. **Errors of two classes.** With `check()` and `repair()` from section 6, what does `repair(-3)` return? And `repair("seven")`? For the second one, think about how R compares a text with a number (chapter 10) before you run it.
+7. **Errors of two classes.** With `check()` and `repair()` from section 6, what does `repair(-3)` return? And `repair("seven")`? For the second one, think about how R compares a string with a number (chapter 10) before you run it.
 
 8. **Cutting off or watching.** What does `tryCatch(final_grade(c(6, 11), c(0.4, 0.6)), warning = function(w) NA)` return? And the same call with `withCallingHandlers()` and a handler that does `invokeRestart("muffleWarning")`? Why are they different?
 :::
@@ -414,6 +414,6 @@ Our functions now let us know when something goes wrong, and the tests tell us t
 
 :::{div}
 :class: afondo
-7. `repair(-3)` writes “The grade -3 isn't possible: I'm clipping it” and returns 0: it is an error of class `invalid_grade`, and the handler clips the grade between 0 and 10. `repair("seven")` also goes to the `invalid_grade` handler: when R compares a text with a number, it turns the number into text and compares in alphabetical order. `"seven" < "0"` is `FALSE`, but `"seven" > "10"` is `TRUE`, because the `s` comes after the `1`. So `check()` raises its error, and the handler tries `max("seven", 0)`, which gives `"seven"`, and `min("seven", 10)`, which gives `"10"`: it returns the text `"10"`. The lesson: `check()` should begin with `if (!is.numeric(grade)) stop("the grade has to be a number")`.
+7. `repair(-3)` writes “The grade -3 isn't possible: I'm clipping it” and returns 0: it is an error of class `invalid_grade`, and the handler clips the grade between 0 and 10. `repair("seven")` also goes to the `invalid_grade` handler: when R compares a string with a number, it turns the number into text and compares in alphabetical order. `"seven" < "0"` is `FALSE`, but `"seven" > "10"` is `TRUE`, because the `s` comes after the `1`. So `check()` raises its error, and the handler tries `max("seven", 0)`, which gives `"seven"`, and `min("seven", 10)`, which gives `"10"`: it returns the text `"10"`. The lesson: `check()` should begin with `if (!is.numeric(grade)) stop("the grade has to be a number")`.
 8. With `tryCatch()`, `NA`: the warning cuts off the calculation and the value is the handler's. With `withCallingHandlers()`, 9: the handler looks at the warning, silences it with `invokeRestart("muffleWarning")`, and the calculation goes on to the end. `tryCatch()` leaves the expression to run the handler; `withCallingHandlers()` runs the handler at the very point where the warning is raised and then lets the expression go on.
 :::

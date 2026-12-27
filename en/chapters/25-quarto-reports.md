@@ -18,7 +18,7 @@ A printed cookbook has the same problem: if you change the recipe, you have to p
 
 ## The question
 
-So far, the code lived in one place (the console, a `.R` file) and the explanations in another. Can you write a single document that has **all at once** the text that explains, the code that calculates and the results, numbers and charts? One that is generated again with a single command when the data changes, without copying anything by hand? And that works for Dream just as it does for Biscoe, changing only the name of the island?
+So far, the code has lived in one place (the console, a `.R` file) and the explanations in another. Can you write a single document that holds, **all at once**, the text that explains, the code that calculates and the results, numbers and charts? One that is generated again with a single command when the data changes, without copying anything by hand? And that works for Dream just as it does for Biscoe, changing only the name of the island?
 
 ## The idea
 
@@ -30,7 +30,7 @@ So far, the code lived in one place (the console, a `.R` file) and the explanati
 
 And inside the text, **inline code**: `` `{r} nrow(island)` `` is replaced by its value, 168, when the report is generated.
 
-To generate it, Quarto hands the R over to **knitr**, which runs the blocks one after another, in order, and collects what they write and what they draw. Then the program **pandoc** puts it all together in the format you asked for. From the terminal, the command is `quarto render report.qmd`; in RStudio or Positron, the **Render** button.
+To generate it, Quarto hands the R code over to **knitr**, which runs the blocks one after another, in order, and collects what they write and what they draw. Then the program **pandoc** puts it all together in the format you asked for. From the terminal, the command is `quarto render report.qmd`; in RStudio or Positron, the **Render** button.
 
 :::{important} A document starts from scratch
 Every time Quarto generates a report, it opens a **new, empty R session** and runs the blocks **from top to bottom**. It sees nothing of what you have in your console. That is why a report is reproducible: everything it needs is written in it. And that is why, if it works, it will work just the same tomorrow, on another computer or with other data.
@@ -40,7 +40,7 @@ Every time Quarto generates a report, it opens a **new, empty R session** and ru
 
 ### 1 · A report that writes itself
 
-This is the star document of the chapter: a report on the penguins of one island. It has the header, a block that prepares the data and shows nothing, a heading and a paragraph with inline code, a table of species, a chart with its caption and a final paragraph that refers to the chart.
+This is the key document of the chapter: a report on the penguins of one island. It has the header, a block that prepares the data and shows nothing, a heading and a paragraph with inline code, a table of species, a chart with its caption and a final paragraph that refers to the chart.
 
 :::{tip} Predict
 There are four code blocks, but they don't all leave the same thing in the report. What goes into the report from the first block, the one with `#| include: false`? And from the chart block, which has `#| echo: false`? In what order do things appear?
@@ -80,7 +80,7 @@ ggplot(island, aes(species, body_mass_g)) +
   geom_boxplot()
 ```
 
-The mean mass is `{r} round(mean(island$body_mass_g, na.rm = TRUE))` grams, and each species is spread out as in @fig-mass.
+The mean mass is `{r} round(mean(island$body_mass_g, na.rm = TRUE))` grams, and each species is distributed as in @fig-mass.
 ````
 
 ```{anywidget} ../widgets/informe.mjs
@@ -93,7 +93,7 @@ Step by step, this is how the report is built:
 - **The first block** loads the packages, reads the data and keeps the penguins of the island. It has `#| include: false`: it runs, and `penguins` and `island` appear in the session, but **nothing goes into** the report.
 - **The heading and the paragraph** are Markdown. Before passing them on to the report, Quarto calculates the inline code: `` `{r} nrow(island)` `` becomes 168. There isn't a single number written by hand in the `.qmd`.
 - **The `count()` block** has no options: the code and the table it writes go into the report.
-- **The chart block** has four options. `echo: false` leaves the chart without the code; `label: fig-mass` and `fig-cap` give it a number and a caption, “Figure 1: Body mass by species”; and `warning: false` removes a warning from ggplot2, which complains about one penguin with no mass. Without that option, the warning would appear in the report, above the chart.
+- **The chart block** has four options. `echo: false` leaves the chart without the code; `label: fig-mass` and `fig-cap` give it a number and a caption, “Figure 1: Body mass by species”; and `warning: false` removes a warning from ggplot2, which complains about one penguin with no mass data. Without that option, the warning would appear in the report, above the chart.
 - **The last paragraph** calculates the mean mass, 4716 grams, and refers to the chart with `@fig-mass`, which becomes “Figure 1” in the report.
 
 At the end, pandoc turns it all into a web page, `report.html`. If a piece of data in the file is corrected tomorrow, all you have to do is run `quarto render report.qmd` again: the numbers, the table and the chart recalculate themselves.
@@ -105,9 +105,9 @@ The `#|` options decide, block by block, what is run and what is seen. The four 
 | Option | It runs | The code goes in | What it writes goes in |
 |---|---|---|---|
 | none | yes | yes | yes |
-| `#| echo: false` | yes | no | yes |
-| `#| eval: false` | no | yes | no |
-| `#| include: false` | yes | no | no |
+| `#\| echo: false` | yes | no | yes |
+| `#\| eval: false` | no | yes | no |
+| `#\| include: false` | yes | no | no |
 
 This report tries them all:
 
@@ -147,7 +147,7 @@ passing <- sum(grades >= 5)
 
 - The first block, with no options, leaves its code and what it writes in the report: `[1] 6.875`.
 - `echo: false` leaves only the result, `[1] 9`. It is the usual thing in a report for people who don't program: the results, without the code.
-- `eval: false` does the opposite: the code goes into the report, but it **isn't run**. It is for showing code that you'd better not run when the report is generated, such as an installation.
+- `eval: false` does the opposite: the code goes into the report, but it **isn't run**. It is for showing code that is best not run when the report is generated, such as an installation.
 - `include: false` is run and leaves nothing. But what it creates stays in the session: the final text uses `passing`, which is 3.
 
 If almost all the blocks have the same option, you can write it just once in the header, for the whole document. With `execute:` and, below it, `echo: false`, no block shows its code, except the ones that say `#| echo: true`.
@@ -174,7 +174,7 @@ grades <- c(6, 8, 4.5, 9)
 {"config":{"titulo":"Quarto stops","etiqueta":"order","idea":"The paragraph uses grades before the block below creates it. In the author's console grades existed, because she had created it before; but Quarto starts with an empty session and goes through the document in order. When it gets to the paragraph, grades doesn't exist yet."},"archivo":"datos/informes/25-quarto-reports-3.json"}
 ```
 
-The author had created `grades` in her console, so when she tried out the inline code, everything worked. But Quarto opens an **empty** session and moves on **in order**: when it gets to the paragraph, `grades` doesn't exist yet, because the block that creates it is further down. R gives the error “object 'grades' not found”, and Quarto stops without generating the report.
+The author had created `grades` in her console, so when she tried out the inline code, everything worked. But Quarto opens an **empty** session and goes through the document **in order**: when it gets to the paragraph, `grades` doesn't exist yet, because the block that creates it is further down. R gives the error “object 'grades' not found”, and Quarto stops without generating the report.
 
 The fix is to put the block **before** the paragraph that uses it. And the lesson holds for any report: if it works in your console but not when you generate it, it is almost always because it uses something that isn't written in the document, or that is written further down. To check it beforehand, in RStudio you can restart R and run the blocks in order, from top to bottom, just as Quarto will.
 
@@ -227,7 +227,7 @@ ggplot(island, aes(species, body_mass_g)) +
   geom_boxplot()
 ```
 
-The mean mass is `{r} round(mean(island$body_mass_g, na.rm = TRUE))` grams, and each species is spread out as in @fig-mass.
+The mean mass is `{r} round(mean(island$body_mass_g, na.rm = TRUE))` grams, and each species is distributed as in @fig-mass.
 ````
 :::
 
@@ -252,7 +252,7 @@ It is the idea of functions (chapter 5), applied to documents: a report with par
 :class: afondo
 ### 5 · Tables, formats, cache and projects
 
-**Real tables.** In the report from section 1, `count()` writes the table as in the console, in typewriter lettering. For a report, a formatted table is better: `knitr::kable()` turns a data frame into a Markdown table, which pandoc draws as a real table. With `label: tbl-…` and `tbl-cap`, it has a number and a caption, which Quarto puts above it:
+**Real tables.** In the report from section 1, `count()` writes the table as in the console, in a typewriter font. For a report, a formatted table is better: `knitr::kable()` turns a data frame into a Markdown table, which pandoc draws as a real table. With `label: tbl-…` and `tbl-cap`, it has a number and a caption, which Quarto puts above it:
 
 ````qmd
 ---
@@ -291,11 +291,11 @@ You can list several under `format:`, and `quarto render` generates them all.
 
 **While you write.** `quarto preview report.qmd` opens the report in the browser and generates it again every time you save the file. And with `#| echo: fenced`, a block is shown with its fences and its options, just as it is written: that is what you want for showing Quarto to others.
 
-**Not repeating what takes long.** If a block takes a long time (a model, a simulation with thousands of repetitions), `#| cache: true` makes knitr store its result and not run it again as long as the code of the block doesn't change. You have to use it carefully: if the data in the file changes but the code doesn't, the cache knows nothing about it, and the report shows old results.
+**Not repeating what takes a long time.** If a block takes a long time (a model, a simulation with thousands of repetitions), `#| cache: true` makes knitr store its result and not run it again as long as the code of the block doesn't change. You have to use it carefully: if the data in the file changes but the code doesn't, the cache knows nothing about it, and the report shows old results.
 
 **Many documents together.** A Quarto **project**, with a file `_quarto.yml`, brings together several documents: a website, a blog or a whole book, with its table of contents and its cross-references. The articles of many scientific journals, and many books about R, are written this way. This very book is made with a cousin of Quarto, MyST, which works with the same idea: text, code and results in a single document.
 
-**Where it comes from.** Before Quarto, people in R used R Markdown, with `.Rmd` files and the same knitr underneath. Quarto, published by Posit in 2022, is its successor: it works just the same with R, with Python and with Julia, and it doesn't need R for documents that don't use it. Old `.Rmd` files still work, and Quarto can generate them too.
+**Where it comes from.** Before Quarto, people in R used R Markdown, with `.Rmd` files and the same knitr underneath. Quarto, published by Posit in 2022, is its successor: it works just the same with R, with Python and with Julia, and it doesn't need R for documents that don't use it. Old `.Rmd` files still work, and Quarto can render them too.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -344,13 +344,13 @@ We can now write functions that let us know when something goes wrong, test them
 
 2. **Inline code.** Write a sentence for the report from section 1 that says how long the longest flipper on the island is, without writing the number by hand. What value do you get with Biscoe?
 
-3. **It works in my console.** A classmate has a report that begins with `library(ggplot2)` and then draws with `ggplot(my_data, ...)`. It works in their console; when the report is generated, Quarto stops with “object 'my_data' not found”. What has happened, and how do you fix it?
+3. **It works in my console.** A classmate has a report that begins with `library(ggplot2)` and then draws with `ggplot(my_data, ...)`. It works in their console; when the report is generated, Quarto stops with “object 'my_data' not found”. What happened, and how do you fix it?
 
 4. **Another island.** Write the terminal command that generates the report from section 1 for Torgersen. What number of penguins will the first paragraph give? And which species will be in the table?
 
 5. **No code in sight.** The report is for the school's management team, who don't program. What would you write in the header so that no block shows its code, without touching the blocks one by one?
 
-6. **The report that doesn't warn.** In the chart block from section 1, we remove `#| warning: false`. What changes in the report for Biscoe? And in the one for Dream? Hint: the warning is about penguins with no mass; see how many there are on each island with `tapply(penguins$body_mass_g, penguins$island, function(x) sum(is.na(x)))`.
+6. **The report that doesn't warn.** In the chart block from section 1, we remove `#| warning: false`. What changes in the report for Biscoe? And in the one for Dream? Hint: the warning is about penguins with no mass data; see how many there are on each island with `tapply(penguins$body_mass_g, penguins$island, function(x) sum(is.na(x)))`.
 
 :::{div}
 :class: afondo
@@ -373,7 +373,7 @@ We can now write functions that let us know when something goes wrong, test them
    ```
 
    All the blocks show their results and none of them their code, except the ones that say `#| echo: true`.
-6. In the report for Biscoe, ggplot2's warning that it has removed a row with no data appears above the chart: on Biscoe there is one penguin with no mass. In the one for Dream nothing changes, because all the penguins there have their mass. On Torgersen there is also one with no data, so the warning appears.
+6. In the report for Biscoe, ggplot2's warning that it has removed a row with no data appears above the chart: on Biscoe there is one penguin with no mass data. In the one for Dream nothing changes, because every penguin there has its mass recorded. On Torgersen there is also one with no data, so the warning appears.
 
 :::{div}
 :class: afondo

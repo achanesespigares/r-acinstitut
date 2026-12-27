@@ -16,18 +16,18 @@ At a print shop, the “print” button is the same for everything. But a photo 
 
 ## The question
 
-In the previous chapter, each result was shown in its own way: a data frame as a table, a factor with its levels, a model with its formula and its coefficients. And `summary()` summed up the columns of a table, gave the table of coefficients of a model and counted a factor. It is always the same function. How does `print()` or `summary()` know what to do with each thing? And can you teach it to deal with something new, something we have made up ourselves?
+In the previous chapter, each result was shown in its own way: a data frame as a table, a factor with its levels, a model with its formula and its coefficients. And `summary()` summed up the columns of a table, gave the table of coefficients of a model and counted the values in each level of a factor. It is always the same function. How does `print()` or `summary()` know what to do with each thing? And can you teach it to deal with something new, something we have made up ourselves?
 
 ## The idea
 
 Any R value can carry **attributes**: data about the data, such as the names (`names`), the dimensions of a matrix (`dim`) or the levels of a factor (`levels`). One of them is special, the **class** (`class`): a label that says what type of object it is.
 
-The most used object system in R is called **S3**, and it is based on two pieces:
+The most widely used object system in R is called **S3**, and it is based on two pieces:
 
 - a **generic function**, such as `print()` or `summary()`, doesn't do the work itself: it looks at the class of its argument and calls the right function;
 - a **method** is the function that does the work for one particular class, and its name is that of the generic, a dot and the class: `print.data.frame()`, `summary.lm()`, `print.factor()`.
 
-This sharing out is called **dispatch**. If an object has no method for its class, the default method is used, `print.default()`. And since the class is only a label, anyone can create a new class and write its methods.
+This division of labor is called **dispatch**. If an object has no method for its class, the default method is used, `print.default()`. And since the class is only a label, anyone can create a new class and write its methods.
 
 :::{important} S3 dispatch
 When `print(x)` is called:
@@ -44,7 +44,7 @@ When `print(x)` is called:
 
 ### 1 · A class of your own
 
-This is the star program of the chapter. A **constructor** function, `student()`, makes objects of a new class: a list with the name and the grades, with the label `"student"`. Then we teach `print()` how to show them.
+This is the key program of the chapter. A **constructor** function, `student()`, makes objects of a new class: a list with the name and the grades, with the label `"student"`. Then we teach `print()` how to show them.
 
 :::{tip} Predict
 Line 7 has `ana` on its own, and R shows it with `print()`. Line 12 does the same, but after `print.student()` is defined. Will the same thing come out both times?
@@ -93,7 +93,7 @@ unclass(tbl)
 {"config":{"titulo":"What lies beneath the class","etiqueta":"attributes · unclass","idea":"A factor is a vector of integers with two attributes, the levels and the class. A data frame is a list of columns with three attributes: the names, the class and the names of the rows. Without the class, print() no longer recognizes them."},"archivo":"datos/trazas/21-objects-2.json"}
 ```
 
-- A **factor** (chapter 6) is a vector of integers, `1 2 1`, with two attributes: `levels`, the levels, and `class`, `"factor"`. Without the class, `unclass(level)` shows the codes with the levels hanging from them: it was `print.factor()` that translated each code into its label.
+- A **factor** (chapter 6) is a vector of integers, `1 2 1`, with two attributes: `levels`, the levels, and `class`, `"factor"`. Without the class, `unclass(level)` shows the codes with the levels attached: it was `print.factor()` that translated each code into its label.
 - A **data frame** (chapter 9) is a list of columns with three attributes: `names`, the names of the columns; `class`, `"data.frame"`; and `row.names`, the names of the rows. Without the class, `unclass(tbl)` is printed as an ordinary list: it was `print.data.frame()` that drew it as a table.
 - An `lm` **model** (chapter 18) is a list with `coefficients`, `residuals` and ten more elements, with the class `"lm"`. `print(model)` calls `print.lm()`, and `summary(model)` calls `summary.lm()`, which returns another object, of class `"summary.lm"`, with its own `print()`.
 
@@ -173,7 +173,7 @@ It is the same thing that happens with dplyr's tables: a tibble has the classes 
 
 S3 is simple and flexible, but it doesn't check anything: anyone can put the class `"student"` on a number. R has two other systems for when you need more.
 
-**R6: objects that aren't copied.** The R6 package creates objects similar to those in Python or Java: each object carries its fields and its methods inside, and you use them with `$`. The big difference from S3 is that they **aren't copied**, because on the inside they are environments (chapter 19).
+**R6: objects that aren't copied.** The R6 package creates objects similar to those in Python or Java: each object carries its fields and its methods inside, and you use them with `$`. The big difference from S3 is that they **aren't copied**, because internally they are environments (chapter 19).
 
 ```{code-cell} r
 library(R6)

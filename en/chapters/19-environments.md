@@ -16,7 +16,7 @@ If someone in class says “pass me the book”, everybody understands that they
 
 ## The question
 
-When part III closed, a question was left open. In `lm(body_mass_g ~ flipper_length_mm, data = penguins)`, in `aes(x = flipper_length_mm)` or in `filter(penguins, species == "Adelie")`, we write names of columns without quotes, as if they were variables. But if you write `flipper_length_mm` on its own, R answers `object 'flipper_length_mm' not found`. Where does R look for names? And how do those functions find them?
+When part III closed, a question was left open. In `lm(body_mass_g ~ flipper_length_mm, data = penguins)`, in `aes(x = flipper_length_mm)` or in `filter(penguins, species == "Adelie")`, we write column names without quotes, as if they were variables. But if you write `flipper_length_mm` on its own, R answers `object 'flipper_length_mm' not found`. Where does R look for names? And how do those functions find them?
 
 ## The idea
 
@@ -36,17 +36,17 @@ The key rule is **lexical scoping**: the parent of a call's environment is the e
 3. If not, R keeps going up: the global environment, the loaded packages and `base`.
 4. If it reaches the empty environment without finding it: `object '…' not found`.
 
-From this chapter on, each frame in the viewer says what its **parent environment** is: the place where R will go on looking.
+From this chapter on, each frame in the viewer says what its **parent environment** is: the place where R will keep looking.
 :::
 
 ## Building it
 
 ### 1 · A name that isn't in the function
 
-This is the star program of the chapter. The function `add_x()` uses `x`, which is neither an argument nor a variable of its own.
+This is the key program of the chapter. The function `add_x()` uses `x`, which is neither an argument nor a variable of its own.
 
 :::{tip} Predict
-The function is called twice with the same argument, `add_x(1)`. Between one call and the other, `x` goes from 10 to 100. Will both give the same?
+The function is called twice with the same argument, `add_x(1)`. Between one call and the other, `x` goes from 10 to 100. Will both give the same result?
 :::
 
 ```{code-cell} r
@@ -70,7 +70,7 @@ In the first call, the frame of `add_x(1)` has `y = 1`. On line 3, R needs `x`:
 2. it goes up to the frame's **parent environment**, the main program, because that is where the function was defined;
 3. there, `x` is 10, so `z` is 11 and the function returns **22**.
 
-In the second call the way is the same, but `x` is now 100: `z` is 101 and the function returns **202**. R looks up the value **at the moment it is used**, not when the function is defined. That is why depending on global variables is risky: the function gives different results with the same arguments, depending on what has happened outside.
+In the second call the path is the same, but `x` is now 100: `z` is 101 and the function returns **202**. R looks up the value **at the moment it is used**, not when the function is defined. That is why depending on global variables is risky: the function gives different results with the same arguments, depending on what has happened outside.
 
 ### 2 · What happens in the function stays in the function
 
@@ -97,12 +97,12 @@ counter
 {"config":{"titulo":"<- and <<-","etiqueta":"local · <<-","idea":"The x in change() is another x, a local one, which disappears when the call ends: the one in the main program is still 10. But <<- looks for counter in the parent environments and changes it there."},"archivo":"datos/trazas/19-environments-2.json"}
 ```
 
-- Inside `change()`, `x <- 99` creates a **new** `x`, in the frame of the call. While the function runs, there are two `x` at the same time: the local one, which is 99, and the one in the main program, which is 10. The local one **hides** the other: inside the function, `x` is 99, because R finds it in the first place it looks.
+- Inside `change()`, `x <- 99` creates a **new** `x`, in the frame of the call. While the function runs, there are two variables `x` at the same time: the local one, which is 99, and the one in the main program, which is 10. The local one **hides** the other: inside the function, `x` is 99, because R finds it in the first place it looks.
 - The function returns 99 and its frame disappears. Outside, `x` is still **10**: the function hasn't touched it.
 - `counter <<- counter + 1` is different. The double arrow doesn't create a local variable: it looks for `counter` in the parent environments and changes it **there**. After two calls, `counter` is **2** in the main program.
 
 :::{warning} `<<-`, with care
-A function that changes variables outside is hard to follow: to know what it does, you have to look at everything around it. The normal thing in R is for a function to receive what it needs as arguments and return a result. `<<-` has one clean use, the one in section 6: storing a state inside a closure.
+A function that changes variables outside is hard to follow: to know what it does, you have to look at everything around it. The normal thing in R is for a function to receive what it needs as arguments and return a result. `<<-` has one clean use, the one in section 6: storing state inside a closure.
 :::
 
 ### 3 · Functions that remember: closures
@@ -185,7 +185,7 @@ The same thing happens with your variables: if you call one of your functions `s
 :class: afondo
 ### 6 · Environments on the inside
 
-**A counter that remembers.** A closure with `<<-` can store a state between calls, without any global variable:
+**A counter that remembers.** A closure with `<<-` can keep state between calls, without any global variable:
 
 ```{code-cell} r
 make_counter <- function() {
@@ -243,7 +243,7 @@ square = power_of(2)
 square(5)   # 25
 ```
 
-All three have lexical scoping and closures. To change a variable outside, as `<<-` does, Python asks you to declare it first with `nonlocal` (or `global`, if it belongs to the main program), and Julia, with `global` for those of the main program; those of a function that surrounds another one can be changed without further ado.
+All three have lexical scoping and closures. To change a variable outside, as `<<-` does, Python asks you to declare it first with `nonlocal` (or `global`, if it belongs to the main program), and Julia, with `global` for those of the main program; those of a function that surrounds another one can be changed without declaring anything.
 :::
 
 ## Connections
@@ -259,7 +259,7 @@ In this chapter, functions have behaved like any other value: they are stored in
 
 ## Exercises
 
-1. **Who calls it or where it is born?** What does `f()` return? Think about it before you run it.
+1. **Who calls it, or where was it born?** What does `f()` return? Think about it before you run it.
 
    ```r
    y <- 1
@@ -271,7 +271,7 @@ In this chapter, functions have behaved like any other value: they are stored in
    f()
    ```
 
-2. **Argument and variable.** After `x <- 10` and `h <- function(x) x * 2`, what do `h(3)` and then `x` give? Why don't the two `x` get mixed up?
+2. **Argument and variable.** After `x <- 10` and `h <- function(x) x * 2`, what do `h(3)` and then `x` give? Why don't the two variables `x` get mixed up?
 
 3. **Powers.** With the `power_of()` from section 3, what is `power_of(10)(2)`? What does that double pair of parentheses do?
 
@@ -294,8 +294,8 @@ In this chapter, functions have behaved like any other value: they are stored in
 2. `h(3)` gives 6, and `x` is still 10. The argument `x` of `h` is a variable of the call's frame, which hides the global one while the function runs and disappears when it finishes.
 3. 1024. `power_of(10)` returns a function (the one that raises to the tenth power), and the second pair of parentheses calls it with `2`: $2^{10} = 1024$.
 4. Out comes `"no"`: your `mean` is in the global environment, which R looks at before that of `base`. `base::mean(1:10)` gives 5.5 without touching yours. With `rm(mean)`, yours disappears and `mean` goes back to being the one from `base`.
-5. Both `island` are found in the environment of the columns, so it compares each island with itself: always `TRUE`, and it returns all 333 rows. To compare with the variable: `filter(penguins, island == .env$island)` or, better, use another name for the variable.
-6. The next call goes on from 100: it returns 101. The value of `add_one()` depends on something anyone can change from outside. A closure like the one from `make_counter()` keeps the count where nobody else can reach it.
+5. Both uses of `island` are found in the environment of the columns, so it compares each island with itself: always `TRUE`, and it returns all 333 rows. To compare with the variable: `filter(penguins, island == .env$island)` or, better, use another name for the variable.
+6. The next call continues from 100: it returns 101. The value of `add_one()` depends on something anyone can change from outside. A closure like the one from `make_counter()` keeps the count where nobody else can reach it.
 
 :::{div}
 :class: afondo

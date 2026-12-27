@@ -16,7 +16,7 @@ In a professional kitchen, each cook knows how to do one thing: one peels, anoth
 
 ## The question
 
-At the end of the previous chapter, a question was left: what is the mean mass of the penguins of each species, with males and females apart, from highest to lowest? You can answer it with `subset()`, `tapply()` and `order()`, but each question means combining them in a different way. Is there a small vocabulary of operations with tables that fit into a pipe, like the moves in the kitchen?
+At the end of the previous chapter, a question was left: what is the mean mass of the penguins of each species, with males and females separate, from highest to lowest? You can answer it with `subset()`, `tapply()` and `order()`, but each question means combining them in a different way. Is there a small vocabulary of operations with tables that fit into a pipe, like the moves in the kitchen?
 
 ## The idea
 
@@ -28,7 +28,7 @@ The **dplyr** package brings together the basic moves of working with tables in 
 | `select()` | chooses columns | `select(species, sex)` |
 | `mutate()` | creates or changes columns | `mutate(mass_kg = body_mass_g / 1000)` |
 | `arrange()` | sorts the rows | `arrange(desc(mass_kg))` |
-| `summarise()` | sums up many rows in one | `summarise(average = mean(mass_kg))` |
+| `summarise()` | summarizes many rows in one | `summarise(average = mean(mass_kg))` |
 | `group_by()` | groups the rows, so that what follows is done group by group | `group_by(species)` |
 
 All six follow the same rules. They take a table as their first argument and return another table, so they fit into a pipe. Also, inside them you name the columns without `$`: in `filter(penguins, species == "Gentoo")`, R looks for `species` among the columns of the table.
@@ -84,7 +84,7 @@ Each line says “condition `~` value”, and the first one that is met wins. Ou
 
 ### 3 · Grouping and summarizing: the question of the chapter
 
-This is the star program of the chapter. It answers the question from the beginning with a single pipe of four verbs.
+This is the key program of the chapter. It answers the question from the beginning with a single pipe of four verbs.
 
 :::{tip} Predict
 How many rows will the final table have? Which species and sex will come first?
@@ -107,9 +107,9 @@ summary_table
 
 Stage by stage:
 
-1. `filter(!is.na(sex))` removes the 11 penguins with no sex: 333 are left.
+1. `filter(!is.na(sex))` removes the 11 penguins with no recorded sex: 333 are left.
 2. `group_by(species, sex)` doesn't change any row. It marks the table as **grouped**: 3 species by 2 sexes make 6 groups. In memory, the label “grouped by species, sex · 6 groups” appears.
-3. `summarise()` sums up **each group** in one row: the mean mass and `n()`, the number of penguins in the group. Out come 6 rows. `.groups = "drop"` removes the grouping at the end.
+3. `summarise()` summarizes **each group** in one row: the mean mass and `n()`, the number of penguins in the group. Out come 6 rows. `.groups = "drop"` removes the grouping at the end.
 4. `arrange(desc(average))` sorts from highest to lowest.
 
 The result has **6 rows**. First come the male gentoos, with a mean of 5484.8 grams; then the female gentoos (4679.7), the male Adelies (4043.5), the male chinstraps (3939.0), the female chinstraps (3527.2) and the female Adelies (3368.8). In all three species, the males weigh more than the females.
@@ -162,7 +162,7 @@ penguins |>
 
 It gives the mean of the three measurements in millimeters for each species. `\(x) mean(x, na.rm = TRUE)` is a function without a name, written in short form: `\(x)` is the same as `function(x)` (chapter 5).
 
-**Grouping without summarizing.** `group_by()` followed by `mutate()` calculates group by group, but keeps all the rows: `group_by(species) |> mutate(diff = body_mass_g - mean(body_mass_g))` compares each penguin with the mean of **its own** species. Afterward it's a good idea to use `ungroup()`, so that the verbs that follow work with the whole table again.
+**Grouping without summarizing.** `group_by()` followed by `mutate()` calculates group by group, but keeps all the rows: `group_by(species) |> mutate(diff = body_mass_g - mean(body_mass_g, na.rm = TRUE))` compares each penguin with the mean of **its own** species. Afterward it's a good idea to use `ungroup()`, so that the verbs that follow work with the whole table again.
 ::::
 
 :::{admonition} The same idea in three languages

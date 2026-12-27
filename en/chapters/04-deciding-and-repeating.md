@@ -71,7 +71,7 @@ The first line gives `"fail" "pass" "fail" "pass"`. For three categories, you pu
 
 ### 3 · Repeating with `for`, deciding on each pass
 
-`ifelse()` solves it in one line, but it hides what goes on inside. This is the star program of the chapter: a `for` visits the grades one by one and, on each pass, an `if` chooses the word.
+`ifelse()` solves it in one line, but it hides what goes on inside. This is the key program of the chapter: a `for` visits the grades one by one and, on each pass, an `if` chooses the word.
 
 :::{tip} Predict
 How many conditions does R check with the grade 9.1? And with the grade 4.2?
@@ -96,7 +96,7 @@ words
 {"config":{"titulo":"A word for each grade","etiqueta":"for + if","idea":"The pointer goes along words. On each pass, R tries the conditions in order and keeps the first one that is met. Look at how many it checks with each grade.","foco":"words","puntero":"i","columnas":["i","grades[i]","words[i]"],"fila_en":"fin_iteracion"},"archivo":"datos/trazas/04-deciding-and-repeating-1.json"}
 ```
 
-With the 9.1, **one** check is enough: the first one is already `TRUE`. With the 4.2, it takes **two**, and since neither is met, the program ends up in the `else`. `character(length(grades))` creates a vector of 4 empty texts, `""`, which the loop fills in. At the end, `words` is the same as the nested `ifelse()`.
+With the 9.1, **one** check is enough: the first one is already `TRUE`. With the 4.2, it takes **two**, and since neither is met, the program ends up in the `else`. `character(length(grades))` creates a vector of 4 empty strings, `""`, which the loop fills in. At the end, `words` is the same as the nested `ifelse()`.
 
 ### 4 · Repeating as long as it takes: `while`
 
@@ -121,7 +121,7 @@ round(money, 2)
 {"config":{"titulo":"When do the savings double?","etiqueta":"while","idea":"Before each pass, the while checks whether money is still below 2000. The loop doesn't know how many passes it will make: it stops the first time the condition is FALSE.","columnas":["years","money"],"fila_en":"fin_iteracion"},"archivo":"datos/trazas/04-deciding-and-repeating-2.json"}
 ```
 
-It takes **8 years**: in the seventh there are €1948.72, still below 2000, and in the eighth, €2143.59. At that moment the condition becomes `FALSE` and the loop stops.
+It takes **8 years**: after the seventh there is €1948.72, still below 2000, and after the eighth, €2143.59. At that moment the condition becomes `FALSE` and the loop stops.
 
 A `while` needs something inside the block to bring the condition closer to `FALSE`. If the interest were 0%, `money` would never change and the loop would never end: it is an **infinite loop**. In RStudio you stop it with the red button in the console, or with the Esc key.
 
@@ -129,7 +129,7 @@ A `while` needs something inside the block to bring the condition closer to `FAL
 
 Inside a loop there are two commands that change the path:
 
-- `break` **cuts** the loop right then, without making the passes that were left;
+- `break` **cuts** the loop short right then, without making the remaining passes;
 - `next` **skips** to the end of the current pass and moves on to the next one.
 
 A sensor sends readings, and a negative reading means that it has broken down. From then on, nothing can be trusted:
@@ -145,14 +145,14 @@ for (v in readings) {
 ```
 
 ```{anywidget} ../widgets/traza-r.mjs
-{"config":{"titulo":"The sensor breaks down","etiqueta":"break","idea":"On the third pass, v is -1 and break cuts the loop. The 5 never gets printed.","columnas":["v"],"fila_en":"fin_iteracion"},"archivo":"datos/trazas/04-deciding-and-repeating-3.json"}
+{"config":{"titulo":"The sensor breaks down","etiqueta":"break","idea":"On the third pass, v is -1 and break cuts the loop short. The 5 never gets printed.","columnas":["v"],"fila_en":"fin_iteracion"},"archivo":"datos/trazas/04-deciding-and-repeating-3.json"}
 ```
 
 The 3 and the 8 are printed. When the -1 arrives, `break` takes the program out of the loop, and the 5 is never looked at. With `next` instead of `break`, the -1 would be skipped and the 5 would be printed. `next` is the usual way to skip missing data: `if (is.na(v)) next`.
 
 :::{div}
 :class: afondo
-### 6 · Three traps of loops in R
+### 6 · Three loop traps in R
 
 **The empty vector.** `1:length(x)` looks the same as `seq_along(x)`, but it isn't when `x` is empty. `length(x)` is 0, and `1:0` is not “nothing”: it is the vector `1 0`, which counts backward. The loop makes two passes it shouldn't make.
 
@@ -169,7 +169,7 @@ for (i in 1:length(x)) {
 {"config":{"titulo":"The loop that should never have started","etiqueta":"in depth · 1:length(x)","idea":"x is empty, but 1:length(x) is 1 0. The for makes two passes, with i = 1 and with i = 0, and prints NULL on each one. With seq_along(x) it would make none.","columnas":["i"],"fila_en":"fin_iteracion"},"archivo":"datos/trazas/04-deciding-and-repeating-4.json"}
 ```
 
-`1:length(x)` gives `1 0`, and `seq_along(x)` gives `integer(0)`, an empty vector of integers. The loop prints `NULL` twice. With `seq_along()`, which is what all the programs in this book use, it wouldn't have made any pass.
+`1:length(x)` gives `1 0`, and `seq_along(x)` gives `integer(0)`, an empty vector of integers. The loop prints `NULL` twice. With `seq_along()`, which is what this book uses to go through a vector, it wouldn't have made any passes.
 
 **The `NA` in the condition.** `if (NA > 5)` doesn't know which path to take and stops: “missing value where TRUE/FALSE needed”. If the data may contain `NA`, check first with `is.na()`, as in the `next` of the previous section.
 
@@ -183,7 +183,7 @@ length(x) > 0 &  x[1] > 5    # logical(0): an if with this gives an error
 
 `if (length(x) > 0 & x[1] > 5)` stops with “argument is of length zero”. With `&&` it works.
 
-And one R habit: if an operation can be vectorized, you don't write a loop. `ifelse(grades >= 5, ...)` goes through the vector on the inside just like the `for` in section 3, but in compiled code. With millions of boxes it is much faster. Loops are left for what can't be vectorized: a `while` like the one for the savings, where each pass depends on the previous one.
+And one R habit: if an operation can be vectorized, you don't write a loop. `ifelse(grades >= 5, ...)` goes through the vector internally, just like the `for` in section 3, but in compiled code. With millions of boxes it is much faster. Loops are left for what can't be vectorized: a `while` like the one for the savings, where each pass depends on the previous one.
 :::
 
 :::{admonition} The same idea in three languages
@@ -200,8 +200,8 @@ The three pieces are the same in all three languages. What changes is how you ma
 ## Connections
 
 - In part III, `case_when()` from dplyr does what the nested `ifelse()` does, but it reads better when there are many categories.
-- A **simulation** repeats an experiment thousands of times, such as tossing a coin, with a `for` or with functions that vectorize it.
-- `which()`, `any()` and `all()`, from the previous chapter, are the conditions of many an `if`: `if (any(grades < 5))` asks whether there is any failing grade.
+- A **simulation** repeats an experiment, such as tossing a coin, thousands of times, with a `for` or with functions that vectorize it.
+- `which()`, `any()` and `all()`, from the previous chapter, are the conditions of many `if`s: `if (any(grades < 5))` asks whether there is any failing grade.
 
 ## What is still missing
 
@@ -220,11 +220,11 @@ The block that writes “excellent”, “pass” or “fail” works. But if yo
 
 3. **Adding with a loop.** Write a `for` that adds up the numbers from 1 to 10 in a variable `total`. Check the result with `sum(1:10)`.
 
-4. **Savings at 5%.** Change the savings program to an interest of 5%. How many years does it take €1000 to reach €2000?
+4. **Savings at 5%.** Change the savings program to an interest rate of 5%. How many years does it take €1000 to reach €2000?
 
 5. **The Collatz conjecture.** Start with `n <- 6`. As long as `n` is not 1: if it is even, divide it by 2; if it is odd, change it to `3 * n + 1`. Count the steps with a `while`. How many are there?
 
-6. **The first failing grade.** With `grades <- c(6, 7.5, 4, 9)`, write a `for` that prints the position of the first failing grade and leaves the loop with `break`. Which line, with a function from chapter 3, gives the same?
+6. **The first failing grade.** With `grades <- c(6, 7.5, 4, 9)`, write a `for` that prints the position of the first failing grade and leaves the loop with `break`. Which line, with a function from chapter 3, gives the same result?
 
 :::{div}
 :class: afondo
@@ -245,7 +245,7 @@ The block that writes “excellent”, “pass” or “fail” works. But if yo
 1. `"odd"`: 7 divided by 2 leaves a remainder of 1, so the condition is `FALSE` and the `else` runs.
 2. `ifelse(t < 0, "ice", ifelse(t > 30, "hot", "normal"))`, which gives `"ice" "normal" "hot"`.
 3. With `total <- 0` and `for (k in 1:10) total <- total + k`, `total` is `55`, the same as `sum(1:10)`.
-4. With `money * 1.05`, it takes **15 years**: at the end there are €2078.93.
+4. With `money * 1.05`, it takes **15 years**: at the end there is €2078.93.
 5. **8 steps**: 6, 3, 10, 5, 16, 8, 4, 2, 1.
 6. `for (i in seq_along(grades)) { if (grades[i] < 5) { print(i); break } }` prints `3`. In a single line, `which(grades < 5)[1]`.
 

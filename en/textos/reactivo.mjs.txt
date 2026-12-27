@@ -9,7 +9,7 @@ aria-label="Paso anterior"⟹aria-label="Previous step"
 >Reiniciar<⟹>Restart<
 >Proyectar<⟹>Present<
 <span>La app</span><span>lo que ve quien la usa</span>⟹<span>The app</span><span>what the user sees</span>
-<span>El grafo reactivo</span><span>quién depende de quién</span>⟹<span>The reactive graph</span><span>who depends on whom</span>
+<span>El grafo reactivo</span><span>quién depende de quién</span>⟹<span>The reactive graph</span><span>what depends on what</span>
 aria-label="Grafo reactivo de la app"⟹aria-label="Reactive graph of the app"
 >ENTRADAS<⟹>INPUTS<
 >REACTIVAS<⟹>REACTIVE<
@@ -19,9 +19,9 @@ alt="El gráfico de la app"⟹alt="The app\'s chart"
 " Para calcular " + code(reg[0]) + " hace falta " + code(nr[0] + "()") + ", así que Shiny la calcula en ese momento. Las demás salidas que la usan ya la encuentran calculada y no la repiten: " + code(nr[0] + "()") + " se ejecuta una sola vez."⟹" To calculate " + code(reg[0]) + " it needs " + code(nr[0] + "()") + ", so Shiny calculates it at that moment. The other outputs that use it find it already calculated and don't repeat it: " + code(nr[0] + "()") + " runs only once."
 "Mueves el deslizador " + code("input$" + id) + " a " + fmt(v) + ". Shiny todavía no calcula nada: primero marca como <b>caducado</b> todo lo que depende de " + code("input$" + id) + ", directa o indirectamente: "⟹"You move the slider " + code("input$" + id) + " to " + fmt(v) + ". Shiny doesn't calculate anything yet: first it marks as <b>out of date</b> everything that depends on " + code("input$" + id) + ", directly or indirectly: "
 " no depende" + (nada.length > 1 ? "n" : "") + " de esa entrada: no se toca."⟹(nada.length > 1 ? " don't depend on that input: they aren't touched." : " doesn't depend on that input: it isn't touched.")
-"Ahora Shiny vuelve a calcular lo caducado, y nada más, en este orden: "⟹"Now Shiny calculates again what is out of date, and nothing else, in this order: "
+"Ahora Shiny vuelve a calcular lo caducado, y nada más, en este orden: "⟹"Now Shiny recalculates what is out of date, and nothing else, in this order: "
 " empieza a recalcularse, ve que necesita " + code(nr[0] + "()") + ", que está caducada, y la recalcula antes de terminar. " : code(nr[0] + "()") + " se recalcula primero. "⟹" starts to be recalculated, sees that it needs " + code(nr[0] + "()") + ", which is out of date, and recalculates it before finishing. " : code(nr[0] + "()") + " is recalculated first. "
-" también la usa" + (luego.length > 1 ? "n" : "") + ", pero ya la encuentra" + " calculada: " + code(nr[0] + "()") + " se ejecuta una sola vez."⟹(luego.length > 1 ? " use it too, but they find" : " uses it too, but it finds") + " it already calculated: " + code(nr[0] + "()") + " runs only once."
+" también la usa" + (luego.length > 1 ? "n" : "") + ", pero ya la encuentra" + " calculada: " + code(nr[0] + "()") + " se ejecuta una sola vez."⟹(luego.length > 1 ? " use it too, but find" : " uses it too, but finds") + " it already calculated: " + code(nr[0] + "()") + " runs only once."
 " La app ya enseña los resultados nuevos: "⟹" The app now shows the new results: "
 "«" + esc(s[x.id].texto) + "»"⟹"“" + esc(s[x.id].texto) + "”"
 lista(nada.map(code)) + " sigue igual, sin volver a calcularse."⟹lista(nada.map(code)) + (nada.length > 1 ? " stay the same, without being recalculated." : " stays the same, without being recalculated.")

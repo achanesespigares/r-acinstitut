@@ -1,6 +1,6 @@
 ---
 title: "Factors: categories with a closed list"
-subtitle: When a text is really a category
+subtitle: When text is really a category
 kernelspec:
   name: ir
   display_name: R
@@ -12,17 +12,17 @@ kernelspec:
 
 ## Starting point
 
-The school is ordering T-shirts for the field trip. Each student writes down their size on a sheet: S, M, L or XL. To place the order, someone has to count how many there are of each, list them from smallest to largest and check that nobody has written a size that doesn't exist. The store's order form already has the four boxes printed on it: you can only tick one of them.
+The school is ordering T-shirts for the field trip. Each student writes down their size on a sheet: S, M, L or XL. To place the order, someone has to count how many there are of each, list them from smallest to largest and check that nobody has written a size that doesn't exist. The store's order form already has the four boxes printed on it: you can only check one of them.
 
 ## The question
 
-At the end of the previous chapter, `sort()` put the results in alphabetical order: `"excellent" "fail" "pass"`. To R they were loose texts. How do you tell it that those texts are **categories**, with a closed list of possible values and an order of their own?
+At the end of the previous chapter, `sort()` put the results in alphabetical order: `"excellent" "fail" "pass"`. To R they were just separate words. How do you tell it that those words are **categories**, with a closed list of possible values and an order of their own?
 
 ## The idea
 
 A **factor** is a vector of categories. You create it with `factor()`, and its **levels** are the closed list of possible categories, in the order you choose. Anything that isn't on that list can't get in.
 
-On the inside, a factor doesn't store the texts. It stores **a whole number in each box**: the position of its category in the list of levels. The label you see is looked up in that list every time R displays the factor.
+On the inside, a factor doesn't store the words. It stores **a whole number in each box**: the position of its category in the list of levels. The label you see is looked up in that list every time R displays the factor.
 
 :::{important} A factor is two things
 A vector of whole numbers, one per box, and the list of levels that translates each number into its label. If the list is `fail, pass, excellent`, a 2 in a box means “pass”.
@@ -47,7 +47,7 @@ R shows a factor without quotes and with one more line, `Levels:`, which gives t
 
 ### 2 · A factor on the inside
 
-This is the star program of the chapter. It builds by hand the numbers R stores inside a factor, and then checks that `factor()` stores the same ones.
+This is the key program of the chapter. It builds by hand the numbers R stores inside a factor, and then checks that `factor()` stores the same ones.
 
 :::{tip} Predict
 With the list of levels `fail, pass, excellent`, what number does R store in the box for `"excellent"`? And in the ones for `"pass"`?
@@ -97,7 +97,7 @@ That closed list is an advantage: typing errors come to light as `NA` instead of
 
 ### 4 · Categories with an order
 
-Grades in words and sizes have a natural order; colors or means of transportation don't. With `ordered = TRUE`, the order of the levels comes to mean “less than”, and the factor can be compared.
+Sizes and grades in words have a natural order; colors or means of transportation don't. With `ordered = TRUE`, the order of the levels comes to mean “less than”, and the factor can be compared.
 
 ```{code-cell} r
 words <- c("pass", "fail", "pass", "excellent", "pass")
@@ -142,7 +142,7 @@ as.numeric(as.character(years))
 
 **Empty levels** stay on the list even when no box has them anymore. That is what makes `table()` count zeros, and it is almost always what you want. If it isn't, `droplevels()` removes them.
 
-**A bit of history.** Until R 4.0, from 2020, when R read a table of data it turned any text column into a factor, without asking. Many old programs carry `stringsAsFactors = FALSE` to avoid it. Today texts stay as texts, and you create the factor on purpose when a column is a category.
+**A bit of history.** Until R 4.0, released in 2020, when R read a table of data, it turned any text column into a factor, without asking. Many old programs carry `stringsAsFactors = FALSE` to avoid it. Today text stays as text, and you create the factor on purpose when a column is a category.
 :::
 
 :::{admonition} The same idea in three languages
@@ -159,12 +159,12 @@ R has factors built in, because it was born for statistics, where categorical va
 ## Connections
 
 - In part III, **ggplot2** draws the bars of a chart in the order of the levels. Changing the order of the levels is how you put a chart in order.
-- Statistical **models** turn a factor into one indicator variable per category. That is why it matters that a category is a factor and not a loose number.
+- Statistical **models** turn a factor into one indicator variable per category, except the first. That is why it matters that a category is a factor and not a loose number.
 - The **forcats** package in part III brings together functions for reordering, grouping and renaming levels.
 
 ## What is still missing
 
-All the vectors we have seen store a single type of data: numbers, texts, logical values or categories. But a student's record mixes everything: their name is a text, their grades are a vector of numbers, their result is a category, and “repeating the year” is a `TRUE` or a `FALSE`. A vector can't store all of that together without turning it into text. You need a container that accepts pieces of different types: [**lists**](07-lists.md).
+All the vectors we have seen store a single type of data: numbers, text, logical values or categories. But a student's record mixes everything: their name is text, their grades are a vector of numbers, their result is a category, and “repeating the year” is a `TRUE` or a `FALSE`. A vector can't store all of that together without turning it into text. You need a container that accepts pieces of different types: [**lists**](07-lists.md).
 
 ## Exercises
 

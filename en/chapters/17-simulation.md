@@ -12,11 +12,11 @@ kernelspec:
 
 ## Starting point
 
-What is the probability of getting at least one six when you roll four dice? You can calculate it with a formula. But you can also roll the four dice a thousand times, write down in how many of them a six comes up, and divide by a thousand. By hand it takes an afternoon; a computer does it in a fraction of a second, and can repeat it a million times. The idea has the name of a casino, the **Monte Carlo method**: the mathematician Stanisław Ulam came up with it in the 1940s, while playing solitaire.
+What is the probability of getting at least one six when you roll four dice? You can calculate it with a formula. But you can also roll the four dice a thousand times, write down in how many of them a six comes up, and divide by a thousand. By hand it takes an afternoon; a computer does it in a fraction of a second, and can repeat it a million times. The idea is named after a casino: the **Monte Carlo method**: the mathematician Stanisław Ulam came up with it in the 1940s, while playing solitaire.
 
 ## The question
 
-The previous chapter ended with two questions that no distribution with a name can answer. In a class of 30 students, what is the probability that two of them have their birthday on the same day? If a test takes away points for each wrong answer, what grade do you get on average by answering at random, and what is the probability of passing? Can you answer without a formula?
+The previous chapter ended with two questions that no named distribution can answer. In a class of 30 students, what is the probability that two of them have their birthday on the same day? If a test takes away points for each wrong answer, what grade do you get on average by answering at random, and what is the probability of passing? Can you answer without a formula?
 
 ## The idea
 
@@ -36,7 +36,7 @@ A simulation doesn't give the exact answer but an **estimate**, with an error th
 
 ### 1 · The birthday problem
 
-This is the star program of the chapter. It draws the birthdays of a class of 30, checks whether any of them is repeated, and then repeats the experiment with 10,000 classes.
+This is the key program of the chapter. It draws the birthdays of a class of 30, checks whether any of them is repeated, and then repeats the experiment with 10,000 classes.
 
 :::{tip} Predict
 In a class of 30 students, what do you think the probability is that at least two have their birthday on the same day? Write down a number before you go on.
@@ -62,7 +62,7 @@ Step by step:
 - `replicate(10000, ...)` repeats the whole experiment with 10,000 different classes and stores in `shared` a logical vector with a `TRUE` or a `FALSE` per class.
 - `mean(shared)` gives the proportion of classes with a repeated birthday: **0.7116**.
 
-More than 70%. Almost everyone bets on quite a bit less, because they think of their own birthday. But nobody has to share a birthday with you: any two students will do, and in a class of 30 there are 435 possible pairs.
+More than 70%. Almost everyone guesses quite a bit less, because they think of their own birthday. But nobody has to share a birthday with you: any two students will do, and in a class of 30 there are 435 possible pairs.
 
 The last line is the exact formula. The probability that the 30 birthdays are all different is $\frac{365}{365} \cdot \frac{364}{365} \cdots \frac{336}{365}$, and what we want is the opposite: **0.7063**. The simulation is off by five thousandths. We didn't need to know the formula to get that close.
 
@@ -87,11 +87,11 @@ This time you don't need `replicate()`. The number of correct answers of a stude
 - The mean grade is **0.62**. The penalty of 0.25 isn't enough to cancel out the guessing: when you answer at random, each question adds, on average, $0.25 \cdot 1 - 0.75 \cdot 0.25 = 0.0625$ points, and the 10 questions, 0.625.
 - The probability of passing is **0.0196**: 196 of the 10,000 simulated students pass. To reach 5 you need 6 correct answers, and the previous chapter calculates it exactly: `pbinom(5, size = 10, prob = 0.25, lower.tail = FALSE)` gives 0.0197.
 
-The simulation agrees with the formula, and it has one advantage too: if the rules of the test change (a minimum grade, a maximum number of questions you can answer, a different penalty per question), you only have to change one line. The formula you would have to work out again.
+The simulation agrees with the formula, and it has one advantage too: if the rules of the test change (a minimum grade, a maximum number of questions you can answer, a different penalty per question), you only have to change one line. You would have to work out the formula again.
 
 ### 3 · An experiment with a loop
 
-Some experiments can't be written in a single line. How many times do you have to roll a die until a six comes up? It depends on luck, and the experiment is a `while` loop (chapter 4): roll as long as the six doesn't come up.
+Some experiments can't be written in a single line. How many times do you have to roll a die until a six comes up? It depends on luck, and the experiment is a `while` loop (chapter 4): keep rolling as long as no six comes up.
 
 ```{code-cell} r
 set.seed(8)
@@ -131,7 +131,7 @@ On average it takes about **6** rolls, which is what intuition says for somethin
 
 ### 4 · How many repetitions do you need?
 
-A simulation with few repetitions misleads you. To see it, you can draw how the birthday estimate changes as classes are added.
+A simulation with few repetitions misleads you. To see it, you can plot how the birthday estimate changes as classes are added.
 
 ```{code-cell} r
 library(ggplot2)
@@ -148,13 +148,13 @@ ggplot(path, aes(x = n, y = estimate)) +
 {"config":{"titulo":"The estimate settles down","etiqueta":"cumsum · geom_line","idea":"Each point on the line is the proportion of classes with a shared birthday, counting only the first n. At the beginning it jumps a lot; with thousands of classes, it sticks to the exact answer, the burgundy line."},"archivo":"datos/trazas/17-simulation-4.json"}
 ```
 
-`cumsum(shared)` counts the shared birthdays so far, and dividing by `1:10000` gives the estimate after each number of classes. The horizontal axis is on a logarithmic scale (`scale_x_log10()`), so that you can see the first classes and the last ones well at the same time.
+`cumsum(shared)` counts the classes with a shared birthday so far, and dividing by `1:10000` gives the estimate after each number of classes. The horizontal axis is on a logarithmic scale (`scale_x_log10()`), so that you can see the first classes and the last ones well at the same time.
 
 - With **1** class, the estimate is 1: that class had a shared birthday, and there is no more information.
-- With **10**, you get 0.70; with **100**, 0.65, still far from the answer.
-- With **1000**, 0.707, and with **10,000**, 0.7116, now very close to the burgundy line, the exact answer.
+- With **10**, you get 0.70; with **100**, 0.66, still far from the answer.
+- With **1000**, 0.707, and with **10,000**, 0.7117, now very close to the burgundy line, the exact answer.
 
-The standard error of a proportion estimated with $n$ repetitions is $\sqrt{p(1-p)/n}$. With $p = 0.7$ and 10,000 repetitions, that is 0.0046: the difference between 0.7116 and 0.7063 is just about that size. To gain one more decimal of precision you would need a million classes.
+The standard error of a proportion estimated with $n$ repetitions is $\sqrt{p(1-p)/n}$. With $p = 0.7$ and 10,000 repetitions, that is 0.0046: the difference between 0.7117 and 0.7063 is just about that size. To gain one more decimal of precision you would need a million classes.
 
 ::::{div}
 :class: afondo
@@ -180,7 +180,7 @@ quantile(averages, c(0.025, 0.975))
 
 `sample(x, replace = TRUE)` without `size` draws as many values as `x` has, with replacement. The middle 95% of the 10,000 means goes from **3633.0** to **3782.4** g: it is a 95% **confidence interval** for the mean mass of the Adelies. In the chapter on models, the classic formula, `t.test(adelies$body_mass_g)`, will give 3631.1 to 3781.2 g, almost the same. The advantage of the bootstrap is that it works the same way with any statistic: the median, a correlation, the slope of a line.
 
-**Random numbers aren't random.** R generates **pseudorandom** numbers: a formula, the Mersenne-Twister algorithm (`RNGkind()` tells you so), that produces a sequence that looks random but is completely determined by its starting point, the seed. That is why `set.seed()` makes the results repeatable. Without a seed, R starts from the time and the process number, and each run gives different numbers.
+**Random numbers aren't random.** R generates **pseudorandom** numbers: a formula, the Mersenne-Twister algorithm (`RNGkind()` tells you so), that produces a sequence that looks random but is completely determined by its starting point, the seed. That is why `set.seed()` makes the results repeatable. Without a seed, R starts from the time and the process ID, and each run gives different numbers.
 
 **Vectorize or repeat.** `rbinom(10000, ...)` is much faster than `replicate(10000, rbinom(1, ...))`, because it does all the work in one go. `replicate()` is for when the experiment doesn't fit into a single `r…()` function, like the ones with the birthdays or the die.
 ::::
@@ -202,7 +202,7 @@ np.mean([len(set(c)) < 30 for c in classes])
 mean(length(unique(rand(1:365, 30))) < 30 for _ in 1:10_000)
 ```
 
-NumPy draws a matrix of 10,000 rows in one go, one row per class, and in each row it compares how many different days there are with the 30 students. Julia writes the experiment inside a generator, `for _ in 1:10_000`, and takes its mean (with `using Statistics`). In Python you get 0.7066; each language has its own random number generator, so the same seed doesn't give the same numbers, but they all come close to 0.7063.
+NumPy draws a matrix of 10,000 rows in one go, one row per class, and in each row it compares the number of different days with the 30 students. Julia writes the experiment inside a generator, `for _ in 1:10_000`, and takes its mean (with `using Statistics`). In Python you get 0.7066; each language has its own random number generator, so the same seed doesn't give the same numbers, but they all come close to 0.7063.
 :::
 
 ## Connections
@@ -214,7 +214,7 @@ NumPy draws a matrix of 10,000 rows in one go, one row per class, and in each ro
 
 ## What is still missing
 
-In chapter 15, a line passed between the penguins and went up about 50 grams for each millimeter of flipper. But where exactly does that line come from? How sure can we be of those 50 grams? And, above all, can we use it to predict how much a penguin will weigh when all we know is its flipper? Fitting a line to some data, measuring its uncertainty and predicting with it means building a [**model**](18-models.md).
+In chapter 15, a line passed through the penguins and went up about 50 grams for each millimeter of flipper. But where exactly does that line come from? How sure can we be of those 50 grams? And, above all, can we use it to predict how much a penguin will weigh when all we know is its flipper? Fitting a line to some data, measuring its uncertainty and predicting with it means building a [**model**](18-models.md).
 
 ## Exercises
 
@@ -226,7 +226,7 @@ In chapter 15, a line passed between the penguins and went up about 50 grams for
 
 4. **Two dice.** Simulate 10,000 rolls of two dice with `replicate()` and estimate the probability that they add up to 7. What is it exactly?
 
-5. **A six on average.** Without simulating, why does the mean number of rolls until you get a six have to be close to 6?
+5. **Six on average.** Without simulating, why does the mean number of rolls until you get a six have to be close to 6?
 
 6. **Without a seed.** Run `mean(rbinom(100, size = 10, prob = 0.25))` twice without `set.seed()`. Do you get the same numbers? What changes if you put `set.seed(1)` in front of each one?
 
@@ -249,5 +249,5 @@ In chapter 15, a line passed between the penguins and went up about 50 grams for
 :::{div}
 :class: afondo
 7. With `set.seed(2026)`, switching wins 67.4% of the time. Exactly, $\frac{2}{3}$: your first choice is right once out of every 3 times, and switching wins the other 2. It is worth switching. It is one of the problems where intuition fails the most, and the simulation settles it in one line.
-8. `replicate(10000, median(sample(adelies$body_mass_g, replace = TRUE)))` and then `quantile(..., c(0.025, 0.975))`: with `set.seed(2026)`, from 3550 to 3800 g. The masses are rounded to 25 g, and with 146 pieces of data, an even number, the median is the mean of the two middle values; that is why it takes only a few values, in multiples of 12.5 g, and almost always of 25 g.
+8. `replicate(10000, median(sample(adelies$body_mass_g, replace = TRUE)))` and then `quantile(..., c(0.025, 0.975))`: with `set.seed(2026)`, from 3550 to 3800 g. The masses are rounded to 25 g, and with 146 values, an even number, the median is the mean of the two middle values; that is why it takes only a few values, in multiples of 12.5 g, and almost always of 25 g.
 :::

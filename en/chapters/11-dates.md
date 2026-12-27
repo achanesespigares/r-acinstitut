@@ -22,7 +22,7 @@ At the end of the previous chapter, `"10/1/2024" < "9/12/2023"` gave `TRUE`: as 
 
 R has a data type for days: the **`Date`** class. On the inside, a date is **a number**: the days that have gone by since January 1, 1970. January 10, 2024 is day 19732. That is why dates can be sorted, compared and subtracted like the numbers they are. When R shows them, it translates them into the form people understand, `"2024-01-10"`.
 
-- **From text to date**: `as.Date()` reads a text. If it isn't in the year-month-day format, you tell it how to read it with `format`.
+- **From text to date**: `as.Date()` reads text. If it isn't in the year-month-day format, you tell it how to read it with `format`.
 - **From date to text**: `format()` writes it any way you like.
 - **Calculating**: a date plus a number is another date, and one date minus another is a **time difference** (`difftime`), in days.
 
@@ -61,7 +61,7 @@ weekdays(d)
 
 ### 2 · Counting the days left
 
-This is the star program of the chapter. It calculates how many days are left until each due date, counting from today.
+This is the key program of the chapter. It calculates how many days are left until each due date, counting from today.
 
 :::{tip} Predict
 Today is November 1. What sign will the result have for the due date of October 15? What number does R store, on the inside, for November 1, 2024?
@@ -91,18 +91,18 @@ The filter on the last line is the one from chapter 3: `due[left >= 0]` keeps th
 Now we can fix the problem from the previous chapter. With the dates read as dates, sorting and measuring work as you would expect:
 
 ```{code-cell} r
-texts <- c("10/1/2024", "9/12/2023", "25/3/2024")
-dates <- as.Date(texts, format = "%d/%m/%Y")
-sort(texts)
+text_dates <- c("10/1/2024", "9/12/2023", "25/3/2024")
+dates <- as.Date(text_dates, format = "%d/%m/%Y")
+sort(text_dates)
 sort(dates)
 diff(sort(dates))
 ```
 
 ```{anywidget} ../widgets/traza-r.mjs
-{"config":{"titulo":"From text to date","etiqueta":"as.Date","idea":"texts are characters, and they are sorted like words. dates are days: each box stores its number, and sorting them means sorting those numbers."},"archivo":"datos/trazas/11-dates-2.json"}
+{"config":{"titulo":"From text to date","etiqueta":"as.Date","idea":"text_dates holds strings, and they are sorted like words. dates holds days: each box stores its number, and sorting them means sorting those numbers."},"archivo":"datos/trazas/11-dates-2.json"}
 ```
 
-`sort(texts)` gives `"10/1/2024" "25/3/2024" "9/12/2023"`, in alphabetical order: December 9, 2023 ends up last. `sort(dates)` gives `"2023-12-09" "2024-01-10" "2024-03-25"`, the order of the calendar. `diff()` subtracts each date from the next one: between the first and the second there are 32 days, and between the second and the third, 75.
+`sort(text_dates)` gives `"10/1/2024" "25/3/2024" "9/12/2023"`, in alphabetical order: December 9, 2023 ends up last. `sort(dates)` gives `"2023-12-09" "2024-01-10" "2024-03-25"`, the order of the calendar. `diff()` subtracts each date from the next one: between the first and the second there are 32 days, and between the second and the third, 75.
 
 Other useful operations:
 
@@ -128,12 +128,12 @@ t1 + 3600                                  # one hour later: "2024-11-20 09:30:0
 format(t1, tz = "UTC", usetz = TRUE)       # the same time in UTC: "2024-11-20 07:30:00 UTC"
 ```
 
-Time zones and clock changes are the most famous source of errors when working with times. If you only need days, use `Date`.
+Time zones and daylight saving time are the most famous source of errors when working with times. If you only need days, use `Date`.
 
 **Age in years.** Dividing the days by 365.25 gives a good approximation: `floor(as.numeric(today - born) / 365.25)`. For the exact age you have to compare the month and the day of the birthday with today's.
 
 :::{tip} To find out more
-In part III you will meet **lubridate**, the tidyverse package for dates. It reads dates without writing formats (`dmy("10/1/2024")` understands day-month-year) and adds real months, with `%m+%`, without the jumps of January 31.
+**lubridate** is the tidyverse package for dates. It reads dates without writing formats (`dmy("10/1/2024")` understands day-month-year) and adds real months, with `%m+%`, without the jumps of January 31.
 :::
 ::::
 
@@ -145,18 +145,18 @@ In part III you will meet **lubridate**, the tidyverse package for dates. It rea
 | Read a text | `as.Date(x, format = "%d/%m/%Y")` | `datetime.strptime(x, "%d/%m/%Y")` | `Date(x, dateformat"d/m/y")` |
 | Difference | `d2 - d1` (a `difftime`) | `d2 - d1` (a `timedelta`) | `d2 - d1` (a `Day`) |
 
-All three store a date as a number of days from a reference day. Python has it in the `datetime` module and Julia in `Dates`, both built in. R's format pieces (`%d`, `%m`, `%Y`) are the same as Python's, which come from the C language.
+R and Julia store a date as a number of days from a reference day; Python stores the year, the month and the day. Python has it in the `datetime` module and Julia in `Dates`, both built in. R's format pieces (`%d`, `%m`, `%Y`) are the same as Python's, which come from the C language.
 :::
 
 ## Connections
 
 - Data with dates forms **time series**: the sales of each day, the temperature of each hour. Grouping by month or by week is `cut(dates, "month")` or `format(dates, "%Y-%m")`, and then summarizing by group as in chapter 9.
 - **ggplot2** understands dates and labels the horizontal axis with months or years.
-- **lubridate**, in part III, will make everything in this chapter easy.
+- **lubridate** makes everything in this chapter easy.
 
 ## What is still missing
 
-This chapter closes part II: you can now store and handle numbers, texts, categories, dates, lists, matrices and tables. But we have typed all the data by hand, inside the program. Real data comes in files: a CSV downloaded from a public website, an Excel sheet from the school office, thousands of rows that nobody is going to type in. That is where part III begins: [**reading data**](12-reading-data.md).
+This chapter closes part II: you can now store and handle numbers, text, categories, dates, lists, matrices and tables. But we have typed all the data by hand, inside the program. Real data comes in files: a CSV downloaded from a public website, an Excel sheet from the school office, thousands of rows that nobody is going to type in. That is where part III begins: [**reading data**](12-reading-data.md).
 
 ## Exercises
 
@@ -173,7 +173,7 @@ This chapter closes part II: you can now store and handle numbers, texts, catego
 
 4. **The Mondays of the term.** Write a line that gives the first four dates of a series that starts on Monday, September 16, 2024 and moves forward week by week.
 
-5. **Sorting texts.** With `x <- c("3/2/2024", "1/12/2023")`, day first, write a line that gives the two dates in order.
+5. **Sorting text.** With `x <- c("3/2/2024", "1/12/2023")`, day first, write a line that gives the two dates in order.
 
 6. **The age.** With `born <- as.Date("2009-05-10")` and `today <- as.Date("2024-11-20")`, calculate the age in years with the approximation of 365.25 days.
 

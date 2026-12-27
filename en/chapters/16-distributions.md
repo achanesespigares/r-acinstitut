@@ -1,6 +1,6 @@
 ---
 title: "Distributions: the shape of data"
-subtitle: Curves with a name that answer without counting
+subtitle: Named curves that answer without counting
 kernelspec:
   name: ir
   display_name: R
@@ -44,7 +44,7 @@ The scheme works for all of them: the uniform (`unif`), the Poisson (`pois`), th
 
 ### 1 · How many Adelies weigh more than 4500 g?
 
-This is the star program of the chapter. It calculates the mean and the standard deviation of the Adelies' mass, and with them it asks the normal for the proportion that goes over 4500 g. Then it counts the real Adelies, to compare.
+This is the key program of the chapter. It calculates the mean and the standard deviation of the Adelies' mass, and with them it asks the normal for the proportion that goes over 4500 g. Then it counts the real Adelies, to compare.
 
 :::{tip} Predict
 The normal is a model, not the data. Do you think the proportion it calculates will match the one you get by counting? Will it be larger or smaller?
@@ -121,7 +121,7 @@ rnorm(3)
 {"config":{"titulo":"d, p, q and r","etiqueta":"standard normal","idea":"Each line uses one letter. Notice that pnorm() and qnorm() are inverses: one goes from 1.96 to 0.975, and the other comes back. And that rnorm() gives the same numbers every time set.seed(2026) is repeated."},"archivo":"datos/trazas/16-distributions-3.json"}
 ```
 
-- `dnorm(0)` is the **height** of the bell at the center: 0.399. It is not a probability: in a continuous distribution, the probability of an exact value is 0, and what has a probability is the intervals.
+- `dnorm(0)` is the **height** of the bell at the center: 0.399. It is not a probability: in a continuous distribution, the probability of an exact value is 0, and only intervals have a probability.
 - `pnorm(1.96)` is the **area to the left** of 1.96: 0.975.
 - `qnorm(0.975)` goes the opposite way: the value that leaves 97.5% of the area to its left, **1.96**. `p` goes from a value to a probability; `q`, from a probability to a value.
 - Subtracting areas gives the probability of an interval, and with vectors you get three at once (chapter 2): between −1 and 1 there is **68.3%** of the area; between −2 and 2, **95.4%**; between −3 and 3, **99.7%**. This is the 68-95-99.7 rule: in any normal, almost everything falls less than three standard deviations from the mean.
@@ -175,7 +175,7 @@ ggplot(adelies, aes(sample = body_mass_g)) +
 {"config":{"titulo":"The Q-Q plot","etiqueta":"in depth · geom_qq","idea":"Each point is an Adelie: horizontally, where it would fall if the mass were normal; vertically, its real mass. The closer they are to the line, the more normal the distribution is."},"archivo":"datos/trazas/16-distributions-5.json"}
 ```
 
-The aesthetic here is `sample`, not `x`: the chart sorts the data and sets it against the quantiles of the standard normal. In the center, the points follow the line. On the left they are above it: the lightest Adelies weigh more than the normal would say, so that tail is shorter than the bell's. The steps are there because the masses are rounded to 25 g. The Shapiro-Wilk test, `shapiro.test(adelies$body_mass_g)`, gives a p-value of 0.042: with 146 pieces of data, it detects that the mass is **not exactly** normal. And even so, section 1 showed that the model gets it right almost to the unit. No real data is exactly normal; the useful question is whether the normal is a good enough approximation for what you want to calculate.
+The aesthetic here is `sample`, not `x`: the chart sorts the data and sets it against the quantiles of the standard normal. In the center, the points follow the line. On the left they are above it: the lightest Adelies weigh more than the normal would predict, so that tail is shorter than the bell's. The steps are there because the masses are rounded to 25 g. The Shapiro-Wilk test, `shapiro.test(adelies$body_mass_g)`, gives a p-value of 0.042: with 146 values, it detects that the mass is **not exactly** normal. And even so, section 1 showed that the model gets it right almost to the unit. No real data is exactly normal; the useful question is whether the normal is a good enough approximation for what you want to calculate.
 
 **Density is not probability.** `dnorm(0, sd = 0.1)` is 3.99, more than 1. It is not an error: a very narrow bell has to be very tall for its area to still be 1. Heights can go over 1; areas, never.
 
@@ -189,7 +189,7 @@ pnorm(30, mean = 25, sd = sqrt(100 * 0.25 * 0.75), lower.tail = FALSE)    # with
 
 With the correction, the approximation is right to the third digit; without it, it is off by 2.5 points. With R you no longer need the approximation to calculate, because `pbinom()` gives the exact value, but it explains why so many things end up being normal.
 
-**Other distributions with a name.** The **Poisson** counts rare events in an interval, such as the emails that arrive in an hour; the **exponential** measures the waiting time between them; **Student's t** is a normal with thicker tails, and it will appear in the chapter on models. All of them with their four letters: `dpois()`, `pexp()`, `qt()`…
+**Other named distributions.** The **Poisson** counts rare events in an interval, such as the emails that arrive in an hour; the **exponential** measures the waiting time between them; **Student's t** is a normal with thicker tails, and it will appear in the chapter on models. All of them with their four letters: `dpois()`, `pexp()`, `qt()`…
 ::::
 
 :::{admonition} The same idea in three languages
@@ -217,24 +217,24 @@ All three give 0.0417. In Python and in Julia, the distribution is an object wit
 
 - The `r` functions are the engine of **simulation**, in the next chapter: with `rnorm()`, `rbinom()` or `sample()` you repeat an experiment thousands of times in a second.
 - In the chapter on **models**, the errors of a line are assumed to be normal, and Student's t will say whether a slope is really different from zero.
-- The normal and binomial problems from **high school and from college entrance exams** are solved with `pnorm()`, `qnorm()` and `pbinom()`, without tables. They are good for checking solutions done by hand.
+- The normal and binomial problems from **high school and from college entrance exams** are solved with `pnorm()`, `qnorm()` and `pbinom()`, without tables. These functions are good for checking solutions done by hand.
 - `ggplot2` draws any curve with `stat_function()`, and `after_stat(density)` puts the histogram on the same scale.
 
 ## What is still missing
 
-For the normal and the binomial there is a formula, and an R function that calculates it. But many questions don't fit any distribution with a name. If a test takes away points for each wrong answer, what grade do you get on average by answering at random, and what is the probability of passing? In a class of 30, what is the probability that two students have their birthday on the same day? There is a way to answer without a formula: repeat the experiment thousands of times with random numbers and count how many times it happens. That is [**simulation**](17-simulation.md).
+For the normal and the binomial there is a formula, and an R function that calculates it. But many questions don't fit any named distribution. If a test takes away points for each wrong answer, what grade do you get on average by answering at random, and what is the probability of passing? In a class of 30, what is the probability that two students have their birthday on the same day? There is a way to answer without a formula: repeat the experiment thousands of times with random numbers and count how many times it happens. That is [**simulation**](17-simulation.md).
 
 ## Exercises
 
 1. **The males.** Repeat section 1 with the male Adelies only. What proportion goes over 4500 g according to the normal? And by counting them?
 
-2. **The heaviest 10%.** From what mass on do you find the heaviest 10% of Adelies, according to the normal? Use `qnorm()`. Compare it with `quantile(adelies$body_mass_g, 0.9)`.
+2. **The heaviest 10%.** Above what mass are the heaviest 10% of Adelies, according to the normal? Use `qnorm()`. Compare it with `quantile(adelies$body_mass_g, 0.9)`.
 
 3. **The 68-95-99.7 rule.** What proportion of Adelies is less than one standard deviation from the mean? And less than two, and three? Hint: `mean(abs(adelies$body_mass_g - m) <= s)`.
 
 4. **A longer test.** A test has 20 questions with 4 options. What is the probability of getting 10 or more right by answering at random?
 
-5. **They add up to 1.** Why is `sum(dbinom(0:10, size = 10, prob = 0.25))` exactly 1? Would the sum of `dnorm()` at many points be 1?
+5. **They add up to 1.** Why is `sum(dbinom(0:10, size = 10, prob = 0.25))` 1? Would the sum of `dnorm()` at many points be 1?
 
 6. **Few or many.** With `set.seed(1)`, calculate the mean of `rnorm(5, mean = m, sd = s)`. Repeat with `set.seed(1)` and 10,000 numbers. Which one gets closer to `m`, and why?
 
@@ -252,10 +252,10 @@ For the normal and the binomial there is a formula, and an R function that calcu
 3. 65.8% less than one standard deviation away, 96.6% less than two and 100% less than three. The rule says 68.3%, 95.4% and 99.7%: the Adelies follow it quite well.
 4. `pbinom(9, size = 20, prob = 0.25, lower.tail = FALSE)` gives 0.0139, a little more than once out of every 100. With more questions, passing at random is much harder than with 10 (0.0781).
 5. Because 0, 1, …, 10 are all the possible results, and one of them has to come up. The sum of `dnorm()` isn't: densities are heights, and what is 1 is the area under the curve, not the sum of heights.
-6. With 5 numbers, the mean comes out as 3765.5 g, 59 g away from `m`; with 10,000, it comes out as 3703.2 g, only 3 g away. With more data, the large and small values balance out better, and the mean gets closer to that of the distribution. This is the law of large numbers, which the next chapter will use in depth.
+6. With 5 numbers, the mean comes out as 3765.5 g, 59 g away from `m`; with 10,000, it comes out as 3703.2 g, only 3 g away. With more data, the large and small values balance out better, and the mean gets closer to that of the distribution. This is the law of large numbers, which the next chapter will make full use of.
 
 :::{div}
 :class: afondo
-7. Because density is not a probability: it is a height. What must be 1 at the most is the area under the curve. A normal with standard deviation 0.1 is very narrow, and for its area to be 1 it has to be very tall.
+7. Because density is not a probability: it is a height. What can't go over 1 is the area under the curve. A normal with standard deviation 0.1 is very narrow, and for its area to be 1 it has to be very tall.
 8. Because the binomial takes only whole values, and the normal is continuous. The value 30 of the binomial is spread, in the normal, over the interval from 29.5 to 30.5; to include the whole of 30, “30 or more” starts at 29.5. With 30 you would lose half of that bar, and that is why without the correction you get 0.1241 instead of 0.1495.
 :::

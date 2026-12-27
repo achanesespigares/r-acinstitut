@@ -12,7 +12,7 @@ kernelspec:
 
 ## Starting point
 
-The teacher from the previous chapter has already given the whole class half a point more. Now she wants to write to the students who are still failing. In the spreadsheet she doesn't run her finger down the column: she sets a filter, picks “less than 5”, and the sheet shows her only those rows.
+The teacher from the previous chapter has already given the whole class an extra half point. Now she wants to write to the students who are still failing. In the spreadsheet she doesn't run her finger down the column: she sets a filter, picks “less than 5”, and the sheet shows her only those rows.
 
 ## The question
 
@@ -50,7 +50,7 @@ grades[c(1, 1, 2)]
 
 What you can't do is mix positive and negative positions. `grades[c(-1, 2)]` gives an error: “only 0's may be mixed with negative subscripts”. R doesn't know whether you are asking it to pick or to take away.
 
-There is no shortcut for the last box: `grades[length(grades)]` gives `5`, because `length(grades)` is 5.
+There is no special index for the last box: `grades[length(grades)]` gives `5`, because `length(grades)` is 5.
 
 ### 2 · Indexing by name
 
@@ -74,7 +74,7 @@ This is where the two chapters meet. A comparison such as `grades < 5` gives a l
 `grades` is `4.2 7 3.5 8 5`. How many grades does `grades[grades >= 5]` give? Does the 5 get in?
 :::
 
-This is the star program of the chapter. It does by hand, with a loop, what R does on the inside in `grades[grades >= 5]`: first it builds the vector of `TRUE` and `FALSE`, box by box, and then it uses it to choose.
+This is the key program of the chapter. It does by hand, with a loop, what R does internally in `grades[grades >= 5]`: first it builds the vector of `TRUE` and `FALSE`, box by box, and then it uses it to choose.
 
 ```{code-cell} r
 grades <- c(4.2, 7, 3.5, 8, 5)
@@ -88,7 +88,7 @@ grades[grades >= 5]
 ```
 
 ```{anywidget} ../widgets/traza-r.mjs
-{"config":{"titulo":"A filter, on the inside","etiqueta":"filter · on the inside","idea":"The pointer goes along keep. On each pass, one grade is compared with 5, and TRUE or FALSE is written down. At the end, grades[keep] is left with the boxes that have TRUE: the same thing grades[grades >= 5] gives in a single line.","foco":"keep","puntero":"i","columnas":["i","grades[i]","keep[i]"],"fila_en":"fin_iteracion"},"archivo":"datos/trazas/03-indexing-and-filters-1.json"}
+{"config":{"titulo":"A filter, on the inside","etiqueta":"filter · on the inside","idea":"The pointer goes along keep. On each pass, one grade is compared with 5, and TRUE or FALSE is written down. At the end, grades[keep] keeps the boxes that have TRUE: the same thing grades[grades >= 5] gives in a single line.","foco":"keep","puntero":"i","columnas":["i","grades[i]","keep[i]"],"fila_en":"fin_iteracion"},"archivo":"datos/trazas/03-indexing-and-filters-1.json"}
 ```
 
 `logical(length(grades))` creates a logical vector with 5 boxes, all `FALSE`, and the loop fills it in. At the end, `keep` is `FALSE TRUE FALSE TRUE TRUE` and `grades[keep]` gives `7 8 5`. The 5 gets in because the condition is `>=`.
@@ -115,7 +115,7 @@ A filter can also **change** boxes. If you put the filter to the left of `<-`, t
 :class: afondo
 ### 4 · Boxes that don't exist and the `NA` values that sneak in
 
-Asking for a box that doesn't exist gives no error: it gives `NA`, the missing value (chapter 1). With a `grades` of 5 boxes, `grades[10]` gives `NA`. And if you **store** something in a box that doesn't exist, R makes the vector longer and fills the gap with `NA`.
+Asking for a box that doesn't exist gives no error: it gives `NA`, the missing value (chapter 1). When `grades` has 5 boxes, `grades[10]` gives `NA`. And if you **store** something in a box that doesn't exist, R makes the vector longer and fills the gap with `NA`.
 
 `NA` values also sneak into filters. If a grade is missing, `NA >= 5` is neither `TRUE` nor `FALSE`: it is `NA`, because R doesn't know what the grade is. And an `NA` in the brackets gives an `NA` box in the result.
 
@@ -182,7 +182,7 @@ A filter chooses boxes, but the program always does the same thing with them. Wh
 
 4. **By name.** With `ages <- c(Ana = 17, Luis = 18, Marta = 16)`, what do `ages["Luis"]` and `ages[ages >= 17]` give?
 
-5. **Is there any?** With `grades <- c(4.2, 7, 3.5, 8, 5)`, what do `any(grades == 10)` and `all(grades > 3)` give?
+5. **Are there any?** With `grades <- c(4.2, 7, 3.5, 8, 5)`, what do `any(grades == 10)` and `all(grades > 3)` give?
 
 6. **The floor.** With `grades <- c(4.2, 7, 3.5, 8, 5)`, write a line that gives a 4 to anyone with less than a 4 and leaves the rest as they are. What is `grades` afterward?
 

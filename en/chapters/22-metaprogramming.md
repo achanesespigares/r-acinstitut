@@ -12,7 +12,7 @@ kernelspec:
 
 ## Starting point
 
-On the blackboard, there are two things you can do with $(a + b)^2$. You can **calculate** it: if $a = 2$ and $b = 3$, you get 25. Or you can **work with the expression itself**, without giving it values: expand it as $a^2 + 2ab + b^2$, differentiate it with respect to $a$ or replace $b$ with something else. In the second case, the expression is the object you work with, not an order to calculate. Symbolic math programs, such as the ones that differentiate and integrate, live off that difference.
+On the blackboard, there are two things you can do with $(a + b)^2$. You can **calculate** it: if $a = 2$ and $b = 3$, you get 25. Or you can **work with the expression itself**, without giving it values: expand it as $a^2 + 2ab + b^2$, differentiate it with respect to $a$ or replace $b$ with something else. In the second case, the expression is the object you work with, not an instruction to calculate. Symbolic math programs, such as the ones that differentiate and integrate, are built on that difference.
 
 ## The question
 
@@ -26,7 +26,7 @@ A stored expression is a **tree**, with three kinds of pieces:
 
 - **calls** (class `call`): a function with its arguments. Even `x * 10 + 1` is a call: the function `+`, with two arguments, `x * 10` and `1`;
 - **symbols** (class `name`): names, such as `x`, stored just as they are, without looking up their value;
-- **constants**: numbers, texts, `TRUE`…
+- **constants**: numbers, strings, `TRUE`…
 
 Inside a function, `substitute()` captures the **code** that was passed as an argument, and `match.call()`, the whole call. With those pieces you write functions that work with code, such as `filter()`, `aes()` or `lm()`. Writing code that works with code is **metaprogramming**.
 
@@ -44,7 +44,7 @@ From this chapter on, the viewer draws stored code as a tree, with the function 
 
 ### 1 · Storing code and evaluating it later
 
-This is the star program of the chapter. `quote()` stores an expression in `e`, and `eval()` evaluates it three times, at different moments and in different environments.
+This is the key program of the chapter. `quote()` stores an expression in `e`, and `eval()` evaluates it three times, at different moments and in different environments.
 
 :::{tip} Predict
 `e` stores `x * 10 + 1` when `x` is 2. Then `x` becomes 5. What will `eval(e)` give: 21 or 51?
@@ -68,7 +68,7 @@ eval(e, list(x = 100))
 - Writing `e` shows it just as it is: `x * 10 + 1`.
 - `eval(e)` evaluates it in the program's environment, with `x = 2`: **21**.
 - After `x <- 5`, `eval(e)` gives **51**. The code is the same; the value of `x` isn't. As in chapter 19, R looks for `x` at the moment of evaluating.
-- `eval(e, list(x = 100))` evaluates the code in another environment: a list with its own names. R finds `x` in the list before the program: **1001**.
+- `eval(e, list(x = 100))` evaluates the code in another environment: a list with its own names. R finds `x` in the list before it gets to the program: **1001**.
 
 That last line is the data masking from chapter 19. If you give `eval()` a table instead of a list, the columns become names.
 
@@ -93,7 +93,7 @@ eval(rounding)
 
 - `e[[1]]` is the root of the tree, the function `` `+` ``. The backticks say that it is a function name that can't be written any other way.
 - `e[[2]]` is its first argument, another call: `x * 10`.
-- `e[[1]] <- as.name("-")` changes the root: the tree becomes `x * 10 - 1`. A program has been modified without running it. `as.name()` turns a text into a symbol.
+- `e[[1]] <- as.name("-")` changes the root: the tree becomes `x * 10 - 1`. You have changed a program without running it. `as.name()` turns a string into a symbol.
 - `call("round", 3.14159, 2)` **builds** a call from its pieces: the name of the function and the arguments. Out comes `round(3.14159, 2)`, and `eval()` runs it: **3.14**.
 
 A symbol is of class `name`, a call is of class `call`, and both are types of code. Constants, on the other hand, are the values themselves: `quote(1)` is simply the number 1.
@@ -121,14 +121,14 @@ nrow(heavy)
 
 - When `my_filter()` is called, the argument `condition` arrives as a **promise**: the code `body_mass_g > threshold`, not evaluated. In the frame of the call you see it as code, not as a value. If the function used it directly, R would evaluate it in the main program and stop, because there is no `body_mass_g` there.
 - `substitute(condition)` doesn't evaluate the promise: it returns its code. `cond` stores the tree `>` with two branches, `body_mass_g` and `threshold`.
-- `eval(cond, data, parent.frame())` evaluates that code with the table as its environment: `body_mass_g` is a column. The third argument says where to go on looking for whatever isn't in the table: `parent.frame()`, the environment `my_filter()` was called from, the main program, where `threshold` is 6000. Out comes a logical vector, `TRUE` in the rows that meet the condition.
+- `eval(cond, data, parent.frame())` evaluates that code with the table as its environment: `body_mass_g` is a column. The third argument says where to keep looking for whatever isn't in the table: `parent.frame()`, the environment `my_filter()` was called from, the main program, where `threshold` is 6000. Out comes a logical vector, `TRUE` in the rows that meet the condition.
 - `data[rows, ]` keeps those rows: **2** penguins of more than 6000 g.
 
-That is exactly what `filter()` does, more carefully and faster. This technique of capturing the code of an argument and evaluating it somewhere else is called **non-standard evaluation**, and it is what makes the tidyverse so comfortable to write.
+That is exactly what `filter()` does, more carefully and faster. This technique of capturing the code of an argument and evaluating it somewhere else is called **non-standard evaluation**, and it is what makes the tidyverse so convenient to write.
 
 ### 4 · The whole call: `match.call()`
 
-`match.call()` captures the call with which a function is being run, with the name of each argument written in front of it. That is how `lm()` remembers the code that created the model.
+`match.call()` captures the call that ran the function, with the name of each argument written in front of it. That is how `lm()` remembers the code that created the model.
 
 ```{code-cell} r
 library(tidyr)
@@ -174,7 +174,7 @@ D(quote(sin(x) * x), "x")
 
 **Putting values into code: `bquote()`.** Sometimes you want to build code with one fixed part and another that comes from a variable. `bquote()` is a `quote()` in which whatever is inside `.()` does get evaluated: with `n <- 5`, `bquote(.(n) + y)` gives `5 + y`.
 
-**Functions that use dplyr: `{{ }}`.** If you write a function that passes a column to `group_by()` or to `summarise()`, it fails with `group_by(group)`: dplyr looks for a column called `group` (and stops with a message saying that it can't find it). The rlang package, which the tidyverse rests on, has an operator for that, the double braces, known as *curly-curly*: `{{ group }}` tells dplyr to use the code the user passed in `group`.
+**Functions that use dplyr: `{{ }}`.** If you write a function that passes a column to `group_by()` or to `summarise()`, it fails with `group_by(group)`: dplyr looks for a column called `group` (and stops with a message saying that it can't find it). The rlang package, which the tidyverse is built on, has an operator for that, the double braces, known as *curly-curly*: `{{ group }}` tells dplyr to use the code the user passed in `group`.
 
 ```r
 mean_by <- function(data, group, variable) {
@@ -187,9 +187,9 @@ mean_by(penguins, species, body_mass_g)
 #> Gentoo      5092.
 ```
 
-On the inside, `{{ }}` is `enquo()` and `!!`, rlang's versions of `substitute()` and of the replacement in `bquote()`, which also take with them the environment where the code was written (what rlang calls a *quosure*).
+Internally, `{{ }}` is `enquo()` and `!!`, rlang's versions of `substitute()` and of the replacement in `bquote()`, which also take with them the environment where the code was written (what rlang calls a *quosure*).
 
-**A warning.** `eval(parse(text = "..."))` turns a text into code and runs it. It is powerful and dangerous: if the text comes from outside (a file, a form), whatever it says gets run. There is almost always a better way, with `call()`, `bquote()` or a normal function. And non-standard evaluation has a price: a function such as `my_filter()` is comfortable to write by hand, but harder to use from other functions, as we have just seen with `group_by()`.
+**A warning.** `eval(parse(text = "..."))` turns text into code and runs it. It is powerful and dangerous: if the text comes from outside (a file, a form), whatever it says gets run. There is almost always a better way, with `call()`, `bquote()` or a normal function. And non-standard evaluation has a price: a function such as `my_filter()` is convenient to write by hand, but harder to use from other functions, as we have just seen with `group_by()`.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -257,7 +257,7 @@ By now we know how to write the same calculation in many ways: with a `for` loop
 3. `e[[1]] <- as.name("*")` turns `e` into `3 * 4`, and `eval(e)` gives 12.
 4. It returns `"You passed me: 1 + 1"`. `substitute(arg)` doesn't evaluate the promise: it returns its code, the call `1 + 1`, and `deparse()` turns it into text.
 5. 47: all the Adelies on Torgersen, the only species on that island. Without the third argument, `eval()` uses the frame of `my_filter()` itself as the parent environment; from there, R goes up to the main program, where the function was defined, and in this program it would find `threshold` too. The difference appears if `my_filter()` is called from inside another function that has its own `threshold`: without `parent.frame()`, that `threshold` wouldn't be seen; with it, it would, because R looks where the condition was written.
-6. It is a call, `2 * 3`, of class `call`, and `eval()` gives 6. With `parse()`, any text becomes code that can be run: if somebody else writes it, it could contain orders to delete files or read private data.
+6. It is a call, `2 * 3`, of class `call`, and `eval()` gives 6. With `parse()`, any text becomes code that can be run: if somebody else writes it, it could contain commands to delete files or read private data.
 
 :::{div}
 :class: afondo

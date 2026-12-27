@@ -66,7 +66,7 @@ final
 
 `final` is still 34. To make it use the new price, you have to run line 3 again. Look at line 4 too: if you write just a name, R shows its value in the console. That is how you look up a variable.
 
-Names can contain letters, numbers, periods and underscores, and they can't start with a number. R tells uppercase from lowercase: `Price` and `price` are two different variables. You can also assign with `=`, but the custom in R is the arrow, which makes it clear where the value is going.
+Names can contain letters, numbers, periods and underscores, and they can't start with a number or an underscore. R tells uppercase from lowercase: `Price` and `price` are two different variables. You can also assign with `=`, but the custom in R is the arrow, which makes it clear where the value is going.
 
 ### 3 · The basic types
 
@@ -126,7 +126,7 @@ There are also three special values worth telling apart:
 
 - `Inf` and `-Inf`, infinity: `1 / 0` gives `Inf`. R doesn't stop with an error.
 - `NaN` (*not a number*), an undefined result: `0 / 0` gives `NaN`.
-- `NA`, a missing piece of data. It infects everything it touches: `NA + 1` is `NA`, and even `NA > 3` is `NA`, because nobody knows.
+- `NA`, a missing piece of data. It infects almost everything it touches: `NA + 1` is `NA`, and even `NA > 3` is `NA`, because nobody knows.
 
 `integer` values have a limit: the largest is `.Machine$integer.max`, 2,147,483,647. If you go past it, R doesn't wrap around as other languages do. It returns `NA` with the warning “NAs produced by integer overflow”.
 :::
@@ -148,7 +148,7 @@ All three languages store decimals with the same standard, so the direct compari
 
 - A single number is really a **vector** of length 1: you will see it in the next chapter, where the operations from this chapter are applied to many values at once.
 - The **logical** values that comparisons give will be the basis of filters and of decisions with `if`.
-- The `NA` that appears when you convert a text badly will come back in data analysis: real data is full of gaps.
+- The `NA` that appears when text can't be converted to a number will come back in data analysis: real data is full of gaps.
 
 ## What is still missing
 

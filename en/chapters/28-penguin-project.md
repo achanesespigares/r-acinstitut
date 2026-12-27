@@ -12,11 +12,11 @@ kernelspec:
 
 ## Starting point
 
-Since chapter 12 we have been working with `penguins.csv`, a clean, tidy table: short column names, one row for each penguin, the sex written as “male” or “female”. But the data wasn't born like that. Kristen Gorman and her team measured it between 2007 and 2009 at Palmer Station, in Antarctica, and published it in a huge sheet with seventeen columns, names such as `Culmen Length (mm)` and empty cells. Someone had to clean it. In this project we do it ourselves, and we carry on to the end: a question, an answer and a report that writes itself.
+Since chapter 12 we have been working with `penguins.csv`, a clean, tidy table: short column names, one row for each penguin, the sex written as “male” or “female”. But the data wasn't born like that. Kristen Gorman and her team measured it between 2007 and 2009 at Palmer Station, in Antarctica, and published it in a huge sheet with seventeen columns, names such as `Culmen Length (mm)` and empty cells. Someone had to clean it. In this project we do it ourselves, and we go on to the end: a question, an answer and a report that writes itself.
 
 ## The question
 
-Do the males and the females of each species weigh the same? And if they don't, how much more do some weigh than the others, and is it a real difference or the result of chance? To answer, we have to put together almost the whole book: reading data, cleaning it, checking that the cleaning is right, summarizing, drawing, running a statistical test and telling it.
+Do the males and the females of each species weigh the same? And if they don't, how much more do some weigh than the others, and is it a real difference or the result of chance? To answer, we have to put together almost the whole book: reading data, cleaning it, checking that the cleaning is right, summarizing, drawing, running a statistical test and presenting the result.
 
 ## The plan
 
@@ -35,7 +35,7 @@ penguins/
 └─ analysis.R               everything at once
 ```
 
-And we move forward in six stages, each with what we learned in one chapter: **look** at the raw data (chapter 12), **clean** it with dplyr (chapter 13), **check** the cleaning with tests (chapter 24), **explore** with summaries and charts (chapters 13 and 15), **answer** with a statistical test (chapter 18) and **tell** it in a Quarto report (chapter 25).
+And we move forward in six stages, each with what we learned in one chapter: **look** at the raw data (chapter 12), **clean** it with dplyr (chapter 13), **check** the cleaning with tests (chapter 24), **explore** with summaries and charts (chapters 13 and 15), **answer** with a statistical test (chapter 18) and **present** it in a Quarto report (chapter 25).
 
 :::{important} Raw data is not to be touched
 The original file is never edited, either by hand or from R. All the cleaning is written in code, which reads the raw file and writes a new one. That way anyone can repeat the analysis from the beginning, check each decision and, if an error turns up, fix it and generate everything again.
@@ -62,17 +62,17 @@ raw_data$`Date Egg`[1:3]
 ```
 
 ```{anywidget} ../widgets/traza-r.mjs
-{"config":{"titulo":"Look before you touch","etiqueta":"raw data","idea":"344 penguins and 17 columns. The species come with their name in English and in Latin, the sex in capital letters and the full date of the first egg. And 11 cells of the sex are empty: read.csv() reads them as empty texts, \"\", not as NA."},"archivo":"datos/trazas/28-penguin-project-1.json"}
+{"config":{"titulo":"Look before you touch","etiqueta":"raw data","idea":"344 penguins and 17 columns. The species come with their name in English and in Latin, the sex in capital letters and the full date of the first egg. And 11 cells in the Sex column are empty: read.csv() reads them as empty strings, \"\", not as NA."},"archivo":"datos/trazas/28-penguin-project-1.json"}
 ```
 
 Four things that will have to be fixed:
 
 - **The column names**, with spaces and with units in parentheses. In the code you have to write them between backticks: `` raw_data$`Date Egg` ``.
 - **The species**, with their long name: “Adelie Penguin (Pygoscelis adeliae)”. We want “Adelie”, “Chinstrap” and “Gentoo”.
-- **The sex**, in capital letters and with 11 empty cells. `table()` counts them in a column with no name: `read.csv()` reads an empty cell in a text column as `""`, an empty text, not as `NA`. It is a detail that is better discovered now than halfway through the analysis.
+- **The sex**, in capital letters and with 11 empty cells. `table()` counts them in a column with no name: `read.csv()` reads an empty cell in a text column as `""`, an empty string, not as `NA`. It is a detail that is better discovered now than halfway through the analysis.
 - **The date** of the first egg, when all we are interested in is the year.
 
-There are also columns that we aren't going to use: the code of each nest, the isotopes in the blood, the field comments. They stay in the raw file, in case another analysis needs them.
+There are also columns that we aren't going to use: the ID of each penguin, the isotopes in the blood, the field comments. They stay in the raw file, in case another analysis needs them.
 
 ### 2 · Cleaning
 
@@ -99,7 +99,7 @@ all.equal(penguins, read.csv("data/penguins.csv"))
 {"config":{"titulo":"From 17 columns to 8","etiqueta":"cleaning","idea":"The raw table goes into the pipeline and comes out clean: rename() changes five names, mutate() creates species, sex and year, and select() keeps eight columns. At the end, all.equal() compares it with the book's table: they are the same."},"archivo":"datos/trazas/28-penguin-project-2.json"}
 ```
 
-- `case_when()` works case by case: if the name of the species starts with “Adelie”, “Adelie”; if it starts with “Chinstrap”, “Chinstrap”; if with “Gentoo”, “Gentoo”. For the sex, the same. The empty cells don't meet any case, and `case_when()` gives them `NA`: the problem from the previous section fixes itself.
+- `case_when()` works case by case: if the name of the species starts with “Adelie”, “Adelie”; if it starts with “Chinstrap”, “Chinstrap”; if with “Gentoo”, “Gentoo”. For the sex, the same. The empty cells don't match any case, and `case_when()` gives them `NA`: the problem from the previous section fixes itself.
 - `substr(`` `Date Egg` ``, 1, 4)` takes the first four characters of the date, the year, and `as.integer()` turns it into a number.
 - `all.equal()` compares the result with `penguins.csv`, the table we have been using since chapter 12, and answers `TRUE`. And they aren't just alike: saved with `write.csv()`, our table is identical, byte for byte, to the one in the book. Now we know where it came from.
 
@@ -120,7 +120,7 @@ test_that("clean_penguins keeps the rows and renames the categories", {
 })
 ```
 
-Each check watches out for a typical cleaning error: losing rows along the way, leaving a species without its short name (it would come out as `NA`), a strange category turning up in the sex or an impossible year. `expect_setequal()` compares sets: the order and the repetitions don't matter. The tests live in the folder `tests/`, which is why the paths start with `../`; `testthat::test_dir("tests")` runs them all, and with the ones for `sex_difference()` they give `[ FAIL 0 | WARN 0 | SKIP 0 | PASS 8 ]`.
+Each check watches out for a typical cleaning error: losing rows along the way, leaving a species without its short name (it would come out as `NA`), a strange category turning up in the sex column or an impossible year. `expect_setequal()` compares sets: the order and the repetitions don't matter. The tests live in the folder `tests/`, which is why the paths start with `../`; `testthat::test_dir("tests")` runs them all, and with the ones for `sex_difference()` they give `[ FAIL 0 | WARN 0 | SKIP 0 | PASS 8 ]`.
 
 ### 4 · Exploring
 
@@ -143,7 +143,7 @@ ggplot(with_sex, aes(species, body_mass_g, fill = sex)) +
 {"config":{"titulo":"Six means and a chart","etiqueta":"exploring","idea":"The pipeline groups by species and sex and calculates six means. The chart puts, for each species, the box for the females and the one for the males side by side: in all three, the one for the males is higher up."},"archivo":"datos/trazas/28-penguin-project-3.json"}
 ```
 
-We take out the 11 penguins with no sex, because they are no use for comparing males and females. In all three species, the males weigh more: about 4043 g against 3369 g for the Adelies, 3939 g against 3527 g for the chinstraps and 5485 g against 4680 g for the gentoos. The chart confirms it, and shows something else: the boxes for males and females hardly overlap.
+We take out the 11 penguins with no recorded sex, because they can't be used to compare males and females. In all three species, the males weigh more: about 4043 g against 3369 g for the Adelies, 3939 g against 3527 g for the chinstraps and 5485 g against 4680 g for the gentoos. The chart confirms it, and shows something else: the boxes for males and females don't overlap, only the whiskers do.
 
 ### 5 · Answering
 
@@ -172,13 +172,13 @@ sex_difference(penguins, "Emperor")
 {"config":{"titulo":"One function for each species","etiqueta":"t-test","idea":"sex_difference() filters the species, calculates the two means with tapply(), runs the t-test and returns it all in a list. With “Emperor” it doesn't find any penguins and stops with a clear error, as in chapter 24."},"archivo":"datos/trazas/28-penguin-project-4.json"}
 ```
 
-- The function returns a **list with names**: the two means, the difference and the p-value. That way the report can use each piece of data separately.
+- The function returns a **named list**: the two means, the difference and the p-value. That way the report can use each piece of data separately.
 - For the Adelies, the difference is 674.7 g, and the p-value is less than 0.001: with the variability there is, a difference like that would be extremely rare if males and females weighed the same on average. For the chinstraps, 411.8 g, with a p-value of 0.000002; for the gentoos, 805.1 g, and an even smaller p-value.
 - With a species that isn't in the data, the function stops with a clear message, instead of returning empty means. That is the other test in `tests/test-difference.R`.
 
-The answer to the question: **yes, males weigh more than females in all three species**, between 400 and 800 g, and the difference isn't explained by chance.
+The answer to the question: **yes, males weigh more than females in all three species**, between about 400 and 800 g, and the difference isn't explained by chance.
 
-### 6 · Telling it
+### 6 · Presenting it
 
 The last step is a Quarto report with one parameter, the species, like the one in chapter 25. It uses the two pieces of the project: it reads the clean table and calls `sex_difference()`, which it brings in from `R/` with `source()`.
 
@@ -190,11 +190,11 @@ The last step is a Quarto report with one parameter, the species, like the one i
 {"config":{"titulo":"A report for each species","etiqueta":"report","idea":"The report is run from the project folder: it loads the function with source(), reads the clean table and writes the figures for the species in the parameter. Change the species with the buttons.","qmd":"datos/proyectos/penguins/report.qmd","carpeta":"datos/proyectos/penguins","parametros":{"species":["Adelie","Chinstrap","Gentoo"]}},"archivo":"datos/informes/28-penguin-project-1.json"}
 ```
 
-And `analysis.R` puts it all in a chain: it cleans the data and writes the clean table, runs the tests and generates the three reports, one for each species, with the loop from chapter 25. A single command, `source("analysis.R")`, repeats the whole project from the raw data.
+And `analysis.R` chains it all together: it cleans the data and writes the clean table, runs the tests and generates the three reports, one for each species, with the loop from chapter 25. A single command, `source("analysis.R")`, repeats the whole project from the raw data.
 
 ::::{div}
 :class: afondo
-### 7 · So that the project works tomorrow
+### 7 · Making sure the project works tomorrow
 
 **The paths.** All the paths in the project are relative to its folder: `data/penguins.csv`, not `C:/Users/ana/Desktop/…`. That way it works on any computer. In RStudio, a **project** (an `.Rproj` file in the folder) opens R directly in it. The here package helps when there are subfolders: `here::here("data", "penguins.csv")` builds the path from the root of the project, wherever the code is run from.
 
@@ -204,7 +204,7 @@ And `analysis.R` puts it all in a chain: it cleans the data and writes the clean
 
 **When the analysis grows.** If the cleaning takes a long time, or there are many reports, the targets package runs only the parts that have changed since the last time, as Shiny does with its reactive graph (chapter 27), but with the steps of an analysis.
 
-**What we leave out.** The raw data has columns that we haven't used: the nitrogen and carbon isotopes in the blood, which say what each penguin ate, or whether the nest came to have two eggs. There are questions there for other projects.
+**What we leave out.** The raw data has columns that we haven't used: the nitrogen and carbon isotopes in the blood, which say what each penguin ate, or whether the nest ended up with two eggs. There are questions there for other projects.
 ::::
 
 :::{admonition} The same idea in three languages
@@ -234,11 +234,11 @@ In R, `word(Species, 1)` (from the stringr package) takes the first word; pandas
 - **Cleaning** (chapters 10 and 13): `rename()`, `mutate()`, `case_when()`, `select()` and `substr()`, chained together in a pipeline.
 - **Functions and tests** (chapters 5 and 24): `clean_penguins()` and `sex_difference()`, with their tests and with a clear error if they are used the wrong way.
 - **Exploring and answering** (chapters 13, 15 and 18): `group_by()` and `summarise()`, a box plot and a t-test.
-- **Telling it** (chapter 25): a report with parameters that is generated for each species.
+- **Presenting it** (chapter 25): a report with parameters that is generated for each species.
 
 ## What is still missing
 
-This project answers a question and tells it. The result is a report: something you read. But often what you have to hand over isn't an answer, but a **tool** for others to use: the teacher in chapters 25 and 27 doesn't want a report about her class's grades, she wants each student to be able to calculate their own. How do you build a tool like that, from start to finish, with everything we know? That is the [second project](29-classroom-project.md).
+This project answers a question and presents the answer. The result is a report: something you read. But often what you have to hand over isn't an answer, but a **tool** for others to use: the teacher in chapters 25 and 27 doesn't want a report about her class's grades, she wants each student to be able to calculate their own. How do you build a tool like that, from start to finish, with everything we know? That is the [second project](29-classroom-project.md).
 
 ## Exercises
 
@@ -265,13 +265,13 @@ This project answers a question and tells it. The result is a report: something 
 
 1. Because `Body Mass (g)` is a numeric column: `read.csv()` reads the empty cells of a column of numbers as `NA`. Only in text columns do they stay as `""`.
 2. `full_nest = ` `` `Clutch Completion` `` `== "Yes"`, inside `mutate()`. It gives `TRUE` with `"Yes"` and `FALSE` with `"No"`; and add `full_nest` to `select()`.
-3. For example, `expect_true(all(clean$body_mass_g > 0 & clean$body_mass_g < 7000, na.rm = TRUE))`. The `na.rm = TRUE` makes `all()` ignore the two penguins with no mass.
-4. The cleaning and its tests can be used just as they are: the data is the same. The part that answers changes: instead of comparing two sexes with a t-test, you have to compare three islands, with a new function that filters the Adelies and compares the mass by island (for example, with a linear model `lm(body_mass_g ~ island)`, chapter 18). And the report, with the island instead of the sex.
+3. For example, `expect_true(all(clean$body_mass_g > 0 & clean$body_mass_g < 7000, na.rm = TRUE))`. The `na.rm = TRUE` makes `all()` ignore the two penguins with no mass data.
+4. The cleaning and its tests can be used just as they are: the data is the same. What changes is the part that answers the question: instead of comparing two sexes with a t-test, you have to compare three islands, with a new function that filters the Adelies and compares the mass by island (for example, with a linear model `lm(body_mass_g ~ island)`, chapter 18). And the report, with the island instead of the sex.
 5. Remove the parameter and, instead of one species, go through all three: for example, calculate `sex_difference()` for each species with `lapply()` or `map()` (chapter 20) and show a table with the three rows, and a chart with the three species, like the one in section 4.
 6. Add the new file to `data/`, put the two raw files together in `analysis.R` (for example, with `rbind()` before cleaning), check whether the tests still pass (you would have to change the one for the years, `2007:2010`) and run `source("analysis.R")` again. Nothing is done by hand.
 
 :::{div}
 :class: afondo
 7. In `rename()`: `delta_15n = ` `` `Delta 15 N (o/oo)` ``, `delta_13c = ` `` `Delta 13 C (o/oo)` ``, and the two columns in `select()`. There are 14 penguins with no nitrogen data, and 13 with no carbon data: `sum(is.na(penguins$delta_15n))` and `sum(is.na(penguins$delta_13c))`.
-8. To install the package, `install.packages("quarto")`, and the program Quarto, if they don't have it. renv would have prevented it: with an `renv.lock` in the project, `renv::restore()` installs all the packages that are needed, in their versions; and so would the project's `README.md`, which says what you need to run it.
+8. To install the package, `install.packages("quarto")`, and the program Quarto, if they don't have it. renv would have prevented it: with an `renv.lock` in the project, `renv::restore()` installs all the packages that are needed, in the right versions; and so would the project's `README.md`, which says what you need to run it.
 :::
