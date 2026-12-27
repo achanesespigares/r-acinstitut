@@ -168,8 +168,9 @@ sustituye <- function(e, env) {
     if (is.symbol(e)) {
       nom <- as.character(e)
       if (nzchar(nom) && exists(nom, envir = env, inherits = FALSE)) {
-        v <- get(nom, envir = env)
-        if (valor_simple(v)) return(str2lang(un_valor(v)))
+        # un argumento que no se ha dado, como el y de missing(y), se queda con su nombre
+        v <- tryCatch({ v <- get(nom, envir = env); if (valor_simple(v)) str2lang(un_valor(v)) }, error = function(err) NULL)
+        if (!is.null(v)) return(v)
       }
       return(e)
     }
@@ -262,14 +263,19 @@ reescribe <- function(e, linea, nivel, txt = NULL) {
           e[[4]] <- reescribe(otro, l2, nivel + 1)
         } else e[[4]] <- cuerpo(otro, linea, nivel + 1)
       }
-      return(call("{", call(".va", linea), e))
+      # en el programa principal, R enseña el valor de la rama: if (nota >= 5) "aprobado"
+      return(call("{", call(".va", linea), if (nivel == 0) call(".valor_si", e) else e))
     }
     if (f == "{") return(cuerpo(e, linea, nivel))
     if (f %in% c("break", "next")) return(call("{", call(".va", linea), call(".paso", linea), e))   # se fotografía antes de saltar
   }
   if (nivel == 0) return(call("{", call(".va", linea), call(".muestra", e), call(".paso", linea)))
-  # dentro de un bloque, la sentencia conserva su valor (lo necesita la última línea de una función)
-  call("{", call(".va", linea), call("<-", as.name(".valor"), e), call(".paso", linea), as.name(".valor"))
+  # dentro de un bloque, la sentencia conserva su valor (lo necesita la última línea de una función) y si R
+  # lo enseñaría: una función que acaba en print(), cat() o invisible() no se vuelve a escribir en la consola.
+  # Va con .Internal() y una promesa porque withVisible(e) añadiría una llamada, y los errores que salen
+  # directamente de la sentencia dirían «Error in withVisible(...)»
+  call("{", call(".va", linea), call("delayedAssign", ".sentencia", e), quote(.valor <- .Internal(withVisible(.sentencia))),
+       call(".paso", linea), quote(.devuelve(.valor)))
 }
 
 anonimas <- function(e, linea) {
@@ -298,6 +304,26 @@ vigila <- function(e) {
   repl <- if (f == "tryCatch") quote(doTryCatch(return(expr), name, parentenv, handler)) else e
   repl_aviso <- if (f == "try") quote(doTryCatch(return(expr), name, parentenv, handler)) else repl
   e[[j]] <- call(".vigila", e[[j]], call("quote", repl), call("quote", repl_aviso))
+  e
+}
+
+# El camino de vuelta: quita de una llamada las marcas del trazador. Un error que da R dentro de un if o de un
+# while lleva en su llamada el código entero de la sentencia, y tiene que ser el del alumno.
+limpia <- function(e) {
+  if (!is.call(e)) return(e)
+  es <- function(x, m) is.call(x) && is.symbol(x[[1]]) && as.character(x[[1]]) == m
+  if (es(e, ".cond")) return(limpia(e[[3]]))
+  if (es(e, ".vigila") || es(e, ".muestra") || es(e, ".valor_si")) return(limpia(e[[2]]))
+  if (es(e, "{") && length(e) > 1) {
+    if (es(e[[2]], ".va")) {                                      # { .va(l); sentencia; ... }
+      if (es(e[[3]], "delayedAssign")) return(limpia(e[[3]][[3]]))
+      return(if (es(e[[3]], ".paso")) e[[4]] else limpia(e[[3]]))  # .paso() delante: break o next
+    }
+    if (es(e[[2]], ".cabecera")) return(limpia(e[[3]]))           # el cuerpo de un for
+    if (es(e[[length(e)]], ".fin_vuelta")) return(limpia(e[[2]])) # el de un while
+    if (es(e[[2]], ".entra")) e <- e[-(2:3)]                      # el de una función
+  }
+  for (j in seq_along(e)) if (is.call(e[[j]])) e[[j]] <- limpia(e[[j]])
   e
 }
 
@@ -348,6 +374,9 @@ traza <- function(codigo, config) {
   senales <- list()                          # los errores y avisos ya contados con su paso «señal»
   callando <- 0                              # > 0 mientras el trazador hace sus fotos: sus avisos no cuentan
   como_promesa <- function(n, donde) {
+    # un argumento que no se ha dado y no tiene valor por omisión
+    if (tryCatch(identical(eval(call("substitute", as.name(n)), donde), quote(expr = )), error = function(e2) FALSE))
+      return(list(t = "sin valor", r = "(todavía sin valor)"))
     ex <- tryCatch(eval(call("substitute", as.name(n)), donde), error = function(e2) NULL)
     if (!is.null(ex) && !identical(ex, as.name(n)))
       list(t = "promesa", r = paste(deparse(ex, width.cutoff = 60L), collapse = "\n"), arbol = arbol(ex))
@@ -410,6 +439,7 @@ traza <- function(codigo, config) {
   }
 
   ayudas$.va <- function(l) actual <<- l
+  ayudas$.devuelve <- function(v) if (v$visible) v$value else invisible(v$value)
   ayudas$.paso <- function(l) {
     if (por_linea) fila()
     paso <- list(linea = l, tipo = "linea")
@@ -455,6 +485,16 @@ traza <- function(codigo, config) {
     }
     invisible()
   }
+  # el valor de un if del programa principal, si R lo enseña, se escribe en el paso de la rama que lo ha dado
+  ayudas$.valor_si <- function(e) {
+    v <- withVisible(eval(substitute(e), env))
+    if (v$visible) {
+      caja <- new.env(parent = env); assign(".v", v$value, envir = caja)
+      eval(quote(print(.v)), caja)
+      pasos[[length(pasos)]]$salida <<- lee_pantalla()
+    }
+    invisible()
+  }
   etapa <- function(l, k, n, texto, v, tipo = "etapa", img = NULL) {
     paso <- list(linea = l, tipo = tipo, etapa = k, total = n, texto = texto, valor = describe(v))
     if (!is.null(img)) paso$imagen <- img
@@ -471,17 +511,18 @@ traza <- function(codigo, config) {
       if (!is.call(x) || length(x) < 2) break
       etapas <- c(list(x[-2]), etapas); x <- x[[2]]
     }
-    v <- eval(x, env)
+    r <- withVisible(eval(x, env)); v <- r$value
     etapa(l, 0, length(etapas), deparse1(x), v)
     for (k in seq_along(etapas)) {
       s <- etapas[[k]]
       if (is.symbol(s)) s <- as.call(list(s))
       llamada <- as.call(c(as.list(s)[1], list(as.name(".previo")), as.list(s)[-1]))
       e2 <- new.env(parent = env); assign(".previo", v, envir = e2)
-      v <- eval(llamada, e2)
+      r <- withVisible(eval(llamada, e2)); v <- r$value
       etapa(l, k, length(etapas), deparse1(s), v)
     }
     if (!is.null(asig)) assign(asig, v, envir = env)
+    else if (!r$visible) NULL                 # ... |> print() ya ha escrito lo suyo
     else if (inherits(v, "ggplot")) img_pendiente <<- (function(g) imagen(function() print(g)))(v)
     else print(v)
     invisible()
@@ -540,23 +581,24 @@ traza <- function(codigo, config) {
   ayudas$.senal <- function(cnd, repl) {
     if (callando > 0) return(invisible())
     llamada <- conditionCall(cnd)
-    propia <- !is.null(llamada) && any(all.names(llamada) %in% c(".vigila", ".senal", "ayudas"))
-    # la que ya se ha contado pasa por los .vigila() de fuera; una propia es siempre nueva, aunque se repita
-    if (!propia) for (s in senales) if (identical(s, cnd)) return(invisible())
-    senales[[length(senales) + 1]] <<- cnd
+    propia <- is.call(llamada) && ("ayudas" %in% all.names(llamada) || any(all.names(llamada[[1]]) %in% c(".vigila", ".senal")))
     # una llamada que lleva dentro las marcas del trazador (.cond, .va...) no se enseña: no es la del alumno
     maquina <- propia || (!is.null(llamada) && any(all.names(llamada) %in% ls(ayudas, all.names = TRUE)))
+    # la que ya se ha contado pasa por los .vigila() de fuera; una con marcas es siempre nueva, aunque se repita
+    if (!maquina) for (s in senales) if (identical(s, cnd)) return(invisible())
+    senales[[length(senales) + 1]] <<- cnd
     anota(list(linea = actual, tipo = "senal", clase = if (inherits(cnd, "error")) "error" else "aviso",
                mensaje = conditionMessage(cnd), clases = as.list(class(cnd)),
                origen = if (is.null(llamada) || maquina) "" else paste(deparse(llamada, width.cutoff = 500L), collapse = " ")))
-    if (propia && inherits(cnd, "error") && !is.null(repl)) {
-      cnd$call <- repl
+    # y se lanza otra vez, sin marcas: con la llamada que habría puesto R (repl) o con la del alumno
+    if (maquina && inherits(cnd, "error")) {
+      cnd$call <- if (propia) repl else limpia(llamada)
       senales[[length(senales) + 1]] <<- cnd
       stop(cnd)
     }
-    # lo mismo con un aviso: se lanza otra vez con la llamada de R y, si nadie lo atrapa, el cálculo sigue
-    if (propia && inherits(cnd, "warning") && !is.null(repl)) {
-      cnd$call <- repl
+    # lo mismo con un aviso; si nadie lo atrapa, el cálculo sigue
+    if (maquina && inherits(cnd, "warning")) {
+      cnd$call <- if (propia) repl else limpia(llamada)
       senales[[length(senales) + 1]] <<- cnd
       warning(cnd)
       invokeRestart("muffleWarning")
