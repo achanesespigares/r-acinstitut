@@ -175,7 +175,7 @@ function dibuja(el, C, D) {
     if (p.tipo === "yaml") {
       const c = p.cabecera || {}, prm = p.params ? Object.entries(p.params).map(([n, v]) => code(n) + " vale " + code(JSON.stringify(v))) : [];
       return "Quarto empieza por la <b>cabecera YAML</b>, entre las dos líneas " + code("---") + ": el título" + (c.title ? ", «" + esc(c.title) + "»" : "") +
-        (c.lang ? ", el idioma (" + code("lang: " + c.lang) + ")" : "") + (c.format ? ", el formato del informe (" + code(typeof c.format === "string" ? c.format : Object.keys(c.format)[0]) + ")" : "") +
+        (c.lang ? ", el idioma (" + code("lang: " + c.lang) + ")" : "") + (c.format ? (prm.length ? ", " : " y ") + "el formato del informe (" + code(typeof c.format === "string" ? c.format : Object.keys(c.format)[0]) + ")" : "") +
         (prm.length ? " y los parámetros: " + lista(prm) + "." : ".") +
         " Después arranca una <b>sesión de R nueva</b>, vacía" + (prm.length ? ": solo existe " + code("params") + ", la lista con los parámetros." : ": no existe ninguna variable, aunque las tengas en tu consola.");
     }

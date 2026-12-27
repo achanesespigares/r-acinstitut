@@ -3,4 +3,5 @@ _build/
 _templates/
 .DS_Store
 .Rhistory
+Rplots.pdf
 en/_obra/

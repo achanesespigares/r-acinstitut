@@ -105,9 +105,9 @@ Las opciones `#|` deciden, bloque a bloque, qué se ejecuta y qué se ve. Las m�
 | Opción | Se ejecuta | Entra el código | Entra lo que escribe |
 |---|---|---|---|
 | ninguna | sí | sí | sí |
-| `#| echo: false` | sí | no | sí |
-| `#| eval: false` | no | sí | no |
-| `#| include: false` | sí | no | no |
+| `#\| echo: false` | sí | no | sí |
+| `#\| eval: false` | no | sí | no |
+| `#\| include: false` | sí | no | no |
 
 Este informe las prueba todas:
 
@@ -363,7 +363,7 @@ Ya sabemos escribir funciones que avisan cuando algo va mal, probarlas y contar 
 
 1. Con `echo: false`, solo lo que escribe `summary()`, el resumen de los tres números: mínimo 4, mediana 6, media 6, máximo 8, con sus cuartiles. Con `eval: false`, solo el código, `summary(c(4, 6, 8))`, sin resultado, porque no se ejecuta.
 2. Por ejemplo: «La aleta más larga mide `` `{r} max(isla$largo_aleta_mm, na.rm = TRUE)` `` mm.». Con Biscoe sale 231. El `na.rm = TRUE` hace falta porque un pingüino no tiene ese dato.
-3. Su compañero creó `datos` en la consola, pero el informe no lo crea en ningún bloque. Quarto empieza con una sesión vacía y no ve la consola. El arreglo es escribir en un bloque, antes del gráfico, cómo se obtiene `datos`: por ejemplo, `datos <- read.csv("datos/pinguinos.csv")`.
+3. Tu compañero creó `datos` en la consola, pero el informe no lo crea en ningún bloque. Quarto empieza con una sesión vacía y no ve la consola. El arreglo es escribir en un bloque, antes del gráfico, cómo se obtiene `datos`: por ejemplo, `datos <- read.csv("datos/pinguinos.csv")`.
 4. `quarto render informe.qmd -P isla:Torgersen`. Dirá que se midieron 52 pingüinos, y la tabla tendrá una sola fila: Adelia, 52.
 5. En la cabecera:
 

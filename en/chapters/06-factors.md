@@ -160,7 +160,7 @@ R has factors built in, because it was born for statistics, where categorical va
 
 - In part III, **ggplot2** draws the bars of a chart in the order of the levels. Changing the order of the levels is how you put a chart in order.
 - Statistical **models** turn a factor into one indicator variable per category, except the first. That is why it matters that a category is a factor and not a loose number.
-- The **forcats** package in part III brings together functions for reordering, grouping and renaming levels.
+- The tidyverse package **forcats** brings together functions for reordering, grouping and renaming levels.
 
 ## What is still missing
 

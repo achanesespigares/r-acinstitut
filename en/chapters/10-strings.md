@@ -144,7 +144,7 @@ To take out what matches a pattern, instead of replacing it, use `regmatches()` 
 **Characters and bytes.** R stores text in UTF-8, the encoding almost everything uses today, and in UTF-8 a letter such as “ë” takes up two bytes. `nchar("Zoë")` counts characters and gives `3`; `nchar("Zoë", type = "bytes")` counts bytes and gives `4`. Since R works with characters, `toupper("café")` gives `"CAFÉ"`. If you ever see strange letters, such as `Ã©` instead of `é`, the file was read with the wrong encoding.
 
 :::{tip} To find out more
-In part III you will meet **stringr**, the tidyverse package for strings. All its functions start with `str_` (`str_detect()`, `str_replace_all()`, `str_split()`…) and always take the text as their first argument, which makes them easier to remember. On the inside they use the same regular expressions.
+**stringr** is the tidyverse package for strings. All its functions start with `str_` (`str_detect()`, `str_replace_all()`, `str_split()`…) and always take the text as their first argument, which makes them easier to remember. On the inside they use the same regular expressions.
 :::
 ::::
 
@@ -162,7 +162,7 @@ In Python and in Julia, a string is a single value, and to work with many you ha
 
 ## Connections
 
-- In part III, cleaning up text columns is the first thing you do with real data: names, zip codes, misspelled categories. **stringr** and regular expressions will be your everyday tools.
+- Cleaning up text columns is the first thing you do with real data: names, zip codes, misspelled categories. **stringr** and regular expressions are the tools for that.
 - `sprintf()` and `paste()` are the basis of automatic reports: sentences that write themselves with each student's numbers.
 - Regular expressions aren't unique to R: the same pieces work in Python, in Julia, in text editors and on the command line.
 

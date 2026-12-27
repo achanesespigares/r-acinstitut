@@ -88,7 +88,7 @@ str(notas)
 mean(notas$nota)
 ```
 
-Aquí el CSV viene escrito dentro del propio programa, con `text =`, para que se vea entero. `\n` es el salto de línea. `read.csv2()` corta por los punto y coma y entiende `7,5` como el número 7.5: la media es `5.875`. Con `read.csv()`, la nota llegaría como texto, `"7,5"`, y no se podría operar con ella.
+Aquí el CSV viene escrito dentro del propio programa, con `text =`, para que se vea entero. `\n` es el salto de línea. `read.csv2()` corta por los punto y coma y entiende `7,5` como el número 7.5: la media es `5.875`. Con `read.csv()` y `sep = ";"`, la nota llegaría como texto, `"7,5"`, y no se podría operar con ella.
 
 Otras opciones útiles de `read.csv()`:
 
@@ -114,7 +114,7 @@ table(grandes$especie)
 {"config":{"titulo":"Una tubería, etapa a etapa","etiqueta":"|>","idea":"La tabla entra por la izquierda y pasa por tres etapas. En cada una se ve lo que sale: primero quedan 342 filas, después solo los pingüinos de 5500 gramos o más, y al final, tres columnas."},"archivo":"datos/trazas/12-leer-datos-2.json"}
 ```
 
-La tubería se lee de arriba abajo, como una receta: toma `pinguinos`, quita las filas sin masa (quedan 342), quédate con las de 5500 gramos o más (quedan 33) y elige tres columnas. `subset()` filtra filas con una condición, y con `select`, elige columnas. Los 33 pingüinos de más de 5,5 kilos son todos de la especie Papúa.
+La tubería se lee de arriba abajo, como una receta: toma `pinguinos`, quita las filas sin masa (quedan 342), quédate con las de 5500 gramos o más (quedan 33) y elige tres columnas. `subset()` filtra filas con una condición, y con `select`, elige columnas. Los 33 pingüinos de 5,5 kilos o más son todos de la especie Papúa.
 
 Sin tubería, lo mismo se escribe `subset(subset(subset(pinguinos, !is.na(masa_corporal_g)), masa_corporal_g >= 5500), select = c(especie, isla, masa_corporal_g))`, y hay que leerlo de dentro afuera. En el próximo capítulo, la tubería será la forma natural de trabajar con dplyr.
 
@@ -144,7 +144,7 @@ class(pinguinos)
 {"config":{"titulo":"Un tibble","etiqueta":"a fondo · readr","idea":"read_csv() da la misma tabla, pero como tibble: un data frame con algunas costumbres modernas. Fíjate en el tipo de las columnas: readr lee todos los números como numeric."},"archivo":"datos/trazas/12-leer-datos-3.json"}
 ```
 
-`class(pinguinos)` da `"spec_tbl_df" "tbl_df" "tbl" "data.frame"`: es un tibble, y por debajo, un data frame. Sin `show_col_types = FALSE`, `read_csv()` enseña al leer el tipo de cada columna. Si algo no encaja, como un texto en una columna de números, lo deja en `NA` y lo apunta: `problems(pinguinos)` dice en qué filas.
+`class(pinguinos)` da `"spec_tbl_df" "tbl_df" "tbl" "data.frame"`: es un tibble, y por debajo, un data frame. Sin `show_col_types = FALSE`, `read_csv()` enseña al leer el tipo de cada columna. Si le das los tipos con `col_types` y algo no encaja, como un texto en una columna de números, lo deja en `NA` y lo apunta: `problems(pinguinos)` dice en qué filas.
 
 **La carpeta de trabajo.** Cambiar de carpeta con `setwd()` dentro de un programa lo ata a tu ordenador: en otro, la ruta no existe. Lo profesional es trabajar en un **proyecto** de RStudio, que fija la carpeta de trabajo en la carpeta del proyecto, y usar rutas relativas, como `datos/pinguinos.csv`. Así el programa funciona en cualquier ordenador que tenga la misma carpeta.
 

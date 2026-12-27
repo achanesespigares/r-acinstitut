@@ -287,8 +287,8 @@ anonimas <- function(e, linea) {
 # tryCatch(), try() y withCallingHandlers(): su expresión se ejecuta dentro de .vigila(), que pone un
 # manejador propio, más interior que los del alumno. Así cada error o aviso se apunta en el momento en que
 # salta (el paso «señal»), con las llamadas todavía abiertas, antes de que tryCatch() lo atrape. Si un
-# error sale directamente de la expresión, su llamada sería la de .vigila(): se cambia por la que habría
-# puesto R sin trazador (repl), para que try() y print(e) escriban lo mismo que en una sesión normal.
+# error o un aviso sale directamente de la expresión, su llamada sería la de .vigila(): se cambia por la que
+# habría puesto R sin trazador (repl), para que try() y print(e) escriban lo mismo que en una sesión normal.
 vigila <- function(e) {
   f <- as.character(e[[1]])[1]
   if (!f %in% c("tryCatch", "withCallingHandlers", "try") || length(e) < 2) return(e)
@@ -296,7 +296,8 @@ vigila <- function(e) {
     which(if (is.null(nm)) rep(TRUE, length(e)) else !nzchar(nm))[-1][1]
   if (is.na(j) || is.null(e[[j]])) return(e)
   repl <- if (f == "tryCatch") quote(doTryCatch(return(expr), name, parentenv, handler)) else e
-  e[[j]] <- call(".vigila", e[[j]], call("quote", repl))
+  repl_aviso <- if (f == "try") quote(doTryCatch(return(expr), name, parentenv, handler)) else repl
+  e[[j]] <- call(".vigila", e[[j]], call("quote", repl), call("quote", repl_aviso))
   e
 }
 
@@ -534,14 +535,15 @@ traza <- function(codigo, config) {
     pila[[length(pila)]] <<- NULL
     actual <<- m$desde
   }
-  ayudas$.vigila <- function(expr, repl) withCallingHandlers(expr,
-    error = function(cnd) ayudas$.senal(cnd, repl), warning = function(cnd) ayudas$.senal(cnd, NULL))
+  ayudas$.vigila <- function(expr, repl, repl_aviso) withCallingHandlers(expr,
+    error = function(cnd) ayudas$.senal(cnd, repl), warning = function(cnd) ayudas$.senal(cnd, repl_aviso))
   ayudas$.senal <- function(cnd, repl) {
     if (callando > 0) return(invisible())
-    for (s in senales) if (identical(s, cnd)) return(invisible())
-    senales[[length(senales) + 1]] <<- cnd
     llamada <- conditionCall(cnd)
     propia <- !is.null(llamada) && any(all.names(llamada) %in% c(".vigila", ".senal", "ayudas"))
+    # la que ya se ha contado pasa por los .vigila() de fuera; una propia es siempre nueva, aunque se repita
+    if (!propia) for (s in senales) if (identical(s, cnd)) return(invisible())
+    senales[[length(senales) + 1]] <<- cnd
     # una llamada que lleva dentro las marcas del trazador (.cond, .va...) no se enseña: no es la del alumno
     maquina <- propia || (!is.null(llamada) && any(all.names(llamada) %in% ls(ayudas, all.names = TRUE)))
     anota(list(linea = actual, tipo = "senal", clase = if (inherits(cnd, "error")) "error" else "aviso",
@@ -551,6 +553,13 @@ traza <- function(codigo, config) {
       cnd$call <- repl
       senales[[length(senales) + 1]] <<- cnd
       stop(cnd)
+    }
+    # lo mismo con un aviso: se lanza otra vez con la llamada de R y, si nadie lo atrapa, el cálculo sigue
+    if (propia && inherits(cnd, "warning") && !is.null(repl)) {
+      cnd$call <- repl
+      senales[[length(senales) + 1]] <<- cnd
+      warning(cnd)
+      invokeRestart("muffleWarning")
     }
   }
   # lo que decide un if: TRUE o FALSE, también si la condición es un número (if (3) entra); si no se puede

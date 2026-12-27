@@ -12,7 +12,7 @@ kernelspec:
 
 ## Starting point
 
-What is the probability of getting at least one six when you roll four dice? You can calculate it with a formula. But you can also roll the four dice a thousand times, write down in how many of them a six comes up, and divide by a thousand. By hand it takes an afternoon; a computer does it in a fraction of a second, and can repeat it a million times. The idea is named after a casino: the **Monte Carlo method**: the mathematician Stanisław Ulam came up with it in the 1940s, while playing solitaire.
+What is the probability of getting at least one six when you roll four dice? You can calculate it with a formula. But you can also roll the four dice a thousand times, write down in how many of them a six comes up, and divide by a thousand. By hand it takes an afternoon; a computer does it in a fraction of a second, and can repeat it a million times. The idea is named after a casino: the **Monte Carlo method**. The mathematician Stanisław Ulam came up with it in the 1940s, while playing solitaire.
 
 ## The question
 

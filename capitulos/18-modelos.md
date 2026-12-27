@@ -12,7 +12,7 @@ kernelspec:
 
 ## Punto de partida
 
-En la práctica de la ley de Hooke se cuelgan pesas de un muelle y se mide cuánto se alarga. Los puntos caen casi en línea recta, y con una regla se traza la recta que mejor pasa entre ellos. Su pendiente es la constante del muelle, y con la recta se puede predecir el alargamiento con una pesa que nadie ha colgado todavía. Pero si dos alumnos trazan la recta a ojo, salen dos rectas un poco distintas. ¿Cuál es la buena?
+En la práctica de la ley de Hooke se cuelgan pesas de un muelle y se mide cuánto se alarga. Los puntos caen casi en línea recta, y con una regla se traza la recta que mejor pasa entre ellos. Su pendiente dice lo rígido que es el muelle, y con la recta se puede predecir el alargamiento con una pesa que nadie ha colgado todavía. Pero si dos alumnos trazan la recta a ojo, salen dos rectas un poco distintas. ¿Cuál es la buena?
 
 ## La pregunta
 
@@ -62,7 +62,7 @@ summary(modelo)$r.squared
 ```
 
 - `coef(modelo)` da la recta: una ordenada en el origen de **−5872.1** g y una pendiente de **50.15** g por milímetro. Es la recta del capítulo 15, con sus números.
-- `predict()` calcula la masa para una aleta de 200 mm: $-5872.1 + 50.15 \cdot 200 = $ **4158.6** g. `newdata` tiene que ser un data frame con una columna que se llame igual que la de la fórmula.
+- `predict()` calcula la masa para una aleta de 200 mm: $-5872.09 + 50.1533 \cdot 200 = $ **4158.6** g. `newdata` tiene que ser un data frame con una columna que se llame igual que la de la fórmula.
 - `summary(modelo)$r.squared` es el **coeficiente de determinación**, $R^2$: **0.762**. La aleta explica el 76 % de la variación de la masa entre pingüinos; el 24 % restante depende de otras cosas. En una recta con una sola variable, $R^2$ es el cuadrado de la correlación: $0.873^2 = 0.762$.
 
 La ordenada en el origen no tiene sentido por sí sola: es la masa de un pingüino con aleta de 0 mm, que pesaría −5872 g. La recta solo vale cerca de los datos, entre 172 y 231 mm de aleta. Fuera de ahí, predecir es **extrapolar**, y una recta no sabe que la masa no puede ser negativa.
@@ -116,8 +116,8 @@ La tabla de coeficientes tiene una fila por coeficiente y cuatro columnas:
 
 - `Estimate`: la estimación, 50.15 g/mm para la pendiente;
 - `Std. Error`: su **error típico**, 1.54 g/mm, lo que cambiaría la pendiente de una muestra a otra;
-- `t value`: la estimación dividida entre su error típico, 32.6. La pendiente está a 32 errores típicos de 0;
-- `Pr(>|t|)`: el **valor p**, la probabilidad de encontrar una pendiente así de grande si la aleta no tuviera nada que ver con la masa. Aquí es 3 · 10⁻¹⁰⁵, prácticamente 0: la relación no es casualidad.
+- `t value`: la estimación dividida entre su error típico, 32.6. La pendiente está a más de 32 errores típicos de 0;
+- `Pr(>|t|)`: el **valor p**, la probabilidad de encontrar una pendiente al menos así de lejos de 0 si la aleta no tuviera nada que ver con la masa. Aquí es 3 · 10⁻¹⁰⁵, prácticamente 0: la relación no es casualidad.
 
 `confint(modelo)` da el **intervalo de confianza** del 95 %: la pendiente de verdad está, con mucha seguridad, entre **47.1** y **53.2** g/mm. El *bootstrap* remuestrea los 333 pingüinos 10 000 veces, ajusta la recta en cada muestra y da el 95 % central de las pendientes: de **47.3** a **53.0**. Dos caminos muy distintos, una fórmula y una simulación, llegan casi al mismo sitio.
 
@@ -185,11 +185,11 @@ La predicción lo enseña en números: con 200 mm de aleta, una adelia hembra pe
 :class: afondo
 ### 6 · Más allá de la recta
 
-**Una recta por especie.** Con `+`, las tres especies comparten la pendiente de la aleta y solo se desplazan arriba o abajo. Con `*`, cada especie tiene su propia pendiente: `lm(masa_corporal_g ~ largo_aleta_mm * especie, data = pinguinos)` añade los términos de **interacción** `largo_aleta_mm:especieBarbijo` y `largo_aleta_mm:especiePapúa`. Las pendientes salen de 32.7 g/mm en adelias, 34.6 en barbijos (32.7 + 1.9) y 54.2 en papúas (32.7 + 21.5): son las tres rectas de color del capítulo 15. En los papúas, cada milímetro de aleta pesa mucho más.
+**Una recta por especie.** Con `+`, las tres especies comparten la pendiente de la aleta y solo se desplazan arriba o abajo. Con `*`, cada especie tiene su propia pendiente: `lm(masa_corporal_g ~ largo_aleta_mm * especie, data = pinguinos)` añade los términos de **interacción** `largo_aleta_mm:especieBarbijo` y `largo_aleta_mm:especiePapúa`. Las pendientes salen de 32.7 g/mm en adelias, 34.6 en barbijos (32.7 + 1.9) y 54.2 en papúas (32.7 + 21.5): una recta para cada nube de color del gráfico del capítulo 15. En los papúas, cada milímetro de aleta pesa mucho más.
 
 **Mirar los residuos.** Un modelo lineal supone que los residuos no tienen forma: que no siguen ninguna curva, que su dispersión es parecida en todo el rango y que son aproximadamente normales (capítulo 16). `plot(modelo)` dibuja cuatro gráficos para comprobarlo, y con ggplot2 se puede hacer el principal: `ggplot(data.frame(ajustado = fitted(modelo), residuo = residuals(modelo)), aes(ajustado, residuo)) + geom_point() + geom_hline(yintercept = 0)`. Si los puntos dibujan una curva, la relación no es una recta.
 
-**Un factor solo es una prueba t.** `lm(masa_corporal_g ~ sexo, data = pinguinos)` da una ordenada de 3862.3 g, la masa media de las hembras, y un coeficiente `sexomacho` de 683.4 g, la diferencia con la media de los machos (4545.7 g). Su valor p es el mismo que el de `t.test(masa_corporal_g ~ sexo, data = pinguinos, var.equal = TRUE)`. Muchas pruebas clásicas son modelos lineales disfrazados.
+**Un factor solo, con dos niveles, es una prueba t.** `lm(masa_corporal_g ~ sexo, data = pinguinos)` da una ordenada de 3862.3 g, la masa media de las hembras, y un coeficiente `sexomacho` de 683.4 g, la diferencia con la media de los machos (4545.7 g). Su valor p es el mismo que el de `t.test(masa_corporal_g ~ sexo, data = pinguinos, var.equal = TRUE)`. Muchas pruebas clásicas son modelos lineales disfrazados.
 
 **Correlación no es causalidad.** El modelo dice que los pingüinos con más aleta pesan más, no que alargar la aleta de un pingüino lo haga más pesado. Las dos cosas crecen juntas porque un pingüino más grande tiene más de todo. Un modelo con datos observados describe asociaciones; para hablar de causas hace falta un experimento, o un razonamiento mucho más cuidadoso.
 
@@ -242,7 +242,7 @@ Con este capítulo se cierra la parte III: leer datos, transformarlos, dibujarlo
 
 :::{div}
 :class: afondo
-7. **Pendientes por especie.** Con el modelo con interacción del apartado 6, ¿cuál es la pendiente de la aleta en los barbijos? ¿Coincide con la del capítulo 15?
+7. **Pendientes por especie.** Con el modelo con interacción del apartado 6, ¿cuál es la pendiente de la aleta en los barbijos? ¿Coincide con la que sale al ajustar una recta solo a los barbijos?
 
 8. **Un factor solo.** En `lm(masa_corporal_g ~ sexo, data = pinguinos)`, ¿qué significan la ordenada en el origen y el coeficiente `sexomacho`? Compruébalo con `tapply(pinguinos$masa_corporal_g, pinguinos$sexo, mean)`.
 :::
@@ -251,13 +251,13 @@ Con este capítulo se cierra la parte III: leer datos, transformarlos, dibujarlo
 
 1. `lm(masa_corporal_g ~ largo_pico_mm, data = pinguinos)` da una pendiente de 86.8 g por milímetro de pico y un $R^2$ de 0.347. Predice bastante peor que la aleta, que explicaba el 76 %: el pico solo explica el 35 % de la variación de la masa.
 2. $-5872.09 + 50.153 \cdot 190 = 3657.0$ g. `predict(modelo, newdata = data.frame(largo_aleta_mm = 190))` da lo mismo.
-3. El modelo le predice $-5872.09 + 50.153 \cdot 195 = 3907.8$ g. Su residuo es $3250 - 3907.8 = -657.8$ g: pesa bastante menos de lo que diría su aleta.
+3. El modelo le predice $-5872.09 + 50.1533 \cdot 195 = 3907.8$ g. Su residuo es $3250 - 3907.8 = -657.8$ g: pesa bastante menos de lo que diría su aleta.
 4. Valdría 0. El intervalo de `confint()`, de 47.1 a 53.2, está muy lejos de 0, así que la relación entre la aleta y la masa no es casualidad. Es lo mismo que dice el valor p, prácticamente 0.
 5. El intervalo de confianza solo tiene en cuenta dónde está la recta, que con 333 pingüinos está muy bien medida. El de predicción añade la variación de un pingüino a otro: dos pingüinos con la misma aleta pueden pesar cientos de gramos de diferencia, y eso no se reduce con más datos.
 6. $836.3 + 530.4 = 1366.7$ g: el coeficiente de papúa más el de macho, porque los dos se comparan con la referencia, adelia y hembra.
 
 :::{div}
 :class: afondo
-7. $32.69 + 1.88 = 34.6$ g por milímetro: la pendiente de las adelias más el término de interacción de los barbijos. Coincide con la recta de los barbijos del capítulo 15, que da lo mismo ajustando solo con los barbijos.
+7. $32.69 + 1.88 = 34.6$ g por milímetro: la pendiente de las adelias más el término de interacción de los barbijos. Coincide con la pendiente que sale al ajustar una recta solo a los barbijos.
 8. La ordenada, 3862.3 g, es la masa media de las hembras, el nivel de referencia. El coeficiente `sexomacho`, 683.4 g, es lo que pesan de más los machos de media: 4545.7 − 3862.3. `tapply()` da 3862.3 para las hembras y 4545.7 para los machos.
 :::

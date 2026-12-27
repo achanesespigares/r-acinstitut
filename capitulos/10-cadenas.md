@@ -82,7 +82,7 @@ En cada vuelta pasan tres cosas. `trimws()` quita los espacios de los lados: `"M
 
 Al final, `limpios` vale `"Marta" "Marta" "Pau" "Sara"`, y `unique()` deja **tres** nombres distintos: las dos Martas eran la misma persona.
 
-El bucle ayuda a ver los pasos, pero no hace falta: como las funciones están vectorizadas, la misma limpieza se hace en una línea con el vector entero. `x <- trimws(nombres)` y después `paste0(toupper(substr(x, 1, 1)), tolower(substr(x, 2, nchar(x))))` dan el mismo resultado.
+El bucle ayuda a ver los pasos, pero no hace falta: como las funciones están vectorizadas, la misma limpieza se hace sin bucle, con el vector entero. `x <- trimws(nombres)` y después `paste0(toupper(substr(x, 1, 1)), tolower(substr(x, 2, nchar(x))))` dan el mismo resultado.
 
 ### 3 · Partir un texto
 
@@ -144,7 +144,7 @@ Para sacar lo que encaja con un patrón, en lugar de cambiarlo, se usa `regmatch
 **Caracteres y bytes.** R guarda el texto en UTF-8, la codificación que usa casi todo hoy, y en UTF-8 una letra como la «ñ» ocupa dos bytes. `nchar("año")` cuenta caracteres y da `3`; `nchar("año", type = "bytes")` cuenta bytes y da `4`. Gracias a eso, `toupper("ñandú")` da `"ÑANDÚ"`. Si alguna vez ves letras raras, como `Ã±` en lugar de `ñ`, es un archivo leído con la codificación equivocada.
 
 :::{tip} Para saber más
-En la parte III aparecerá **stringr**, el paquete del tidyverse para cadenas. Todas sus funciones empiezan por `str_` (`str_detect()`, `str_replace_all()`, `str_split()`…) y reciben siempre el texto como primer argumento, lo que las hace más fáciles de recordar. Por dentro usan las mismas expresiones regulares.
+**stringr** es el paquete del tidyverse para cadenas. Todas sus funciones empiezan por `str_` (`str_detect()`, `str_replace_all()`, `str_split()`…) y reciben siempre el texto como primer argumento, lo que las hace más fáciles de recordar. Por dentro usan las mismas expresiones regulares.
 :::
 ::::
 
@@ -162,13 +162,13 @@ En Python y en Julia, una cadena es un solo valor, y para trabajar con muchas ha
 
 ## Conexiones
 
-- En la parte III, limpiar columnas de texto es lo primero que se hace con unos datos reales: nombres, códigos postales, categorías mal escritas. **stringr** y las expresiones regulares serán el día a día.
+- Limpiar columnas de texto es lo primero que se hace con unos datos reales: nombres, códigos postales, categorías mal escritas. Para eso están **stringr** y las expresiones regulares.
 - `sprintf()` y `paste()` son la base de los informes automáticos: frases que se escriben solas con los números de cada alumno.
 - Las expresiones regulares no son de R: las mismas piezas funcionan en Python, en Julia, en los editores de texto y en la línea de órdenes.
 
 ## La grieta
 
-En el formulario también había una fecha de nacimiento, guardada como texto: `"10/1/2024"`, `"9/12/2023"`. Prueba a compararlas: `"10/1/2024" < "9/12/2023"` da `TRUE`, porque compara carácter a carácter y el «1» va antes que el «9». Con fechas en texto no se puede ordenar, ni restar para saber cuántos días han pasado, ni saber qué día de la semana era. Hace falta un tipo de dato que entienda el calendario: las [**fechas**](11-fechas.md).
+En el formulario también estaba la fecha de inscripción, guardada como texto: `"10/1/2024"`, `"9/12/2023"`. Prueba a compararlas: `"10/1/2024" < "9/12/2023"` da `TRUE`, porque compara carácter a carácter y el «1» va antes que el «9». Con fechas en texto no se puede ordenar, ni restar para saber cuántos días han pasado, ni saber qué día de la semana era. Hace falta un tipo de dato que entienda el calendario: las [**fechas**](11-fechas.md).
 
 ## Ejercicios
 

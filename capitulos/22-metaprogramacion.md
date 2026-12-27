@@ -96,7 +96,7 @@ eval(redondeo)
 - `e[[1]] <- as.name("-")` cambia la raíz: el árbol pasa a ser `x * 10 - 1`. Se ha modificado un programa sin ejecutarlo. `as.name()` convierte un texto en un símbolo.
 - `call("round", 3.14159, 2)` **construye** una llamada a partir de sus piezas: el nombre de la función y los argumentos. Sale `round(3.14159, 2)`, y `eval()` la ejecuta: **3.14**.
 
-Un símbolo es de clase `name`, una llamada de clase `call`, y las dos son tipos de código (`typeof()` dice `"language"`). Las constantes, en cambio, son los propios valores: `quote(1)` es simplemente el número 1.
+Un símbolo es de clase `name`, una llamada de clase `call`, y los dos son tipos de código. Las constantes, en cambio, son los propios valores: `quote(1)` es simplemente el número 1.
 
 ### 3 · Funciones que ven el código: `substitute()`
 

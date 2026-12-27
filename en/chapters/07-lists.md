@@ -125,7 +125,7 @@ e$range
 
 **Flattening a list.** `unlist()` takes the boxes apart and puts everything together in an atomic vector. Since a vector only accepts one type, everything becomes the most general one. `unlist(list(a = 1, b = "x", c = TRUE))` gives three strings: `"1" "x" "TRUE"`.
 
-**A name that doesn't exist.** In a list, `l$z` or `l[["z"]]` give `NULL` if there is no element `z`, without an error. In an atomic vector with names, `x[["z"]]` does give an error: “subscript out of bounds”. A silent `NULL` can hide a typo in the name, so it is worth checking, for example with `"z" %in% names(l)`.
+**A name that doesn't exist.** In a list, `l[["z"]]` gives `NULL` if there is no element `z`, without an error. So does `l$z`, with one exception: `$` accepts partial names, and if `l` is `list(zeta = 1)`, `l$z` gives 1. In an atomic vector with names, `x[["z"]]` does give an error: “subscript out of bounds”. A silent `NULL` can hide a typo in the name, so it is worth checking, for example with `"z" %in% names(l)`.
 
 **Really storing a `NULL`.** Since `l$b <- NULL` deletes the element, to make the list store a `NULL` you have to wrap it: `l["b"] <- list(NULL)`. The element is still there, with `NULL` inside.
 :::

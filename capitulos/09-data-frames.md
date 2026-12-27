@@ -124,7 +124,7 @@ Otras dos maneras de resumir por grupos:
 **`subset()`.** Para filtrar y elegir columnas sin repetir el nombre de la tabla, existe `subset(clase, nota >= 5, select = c(nombre, nota))`. Dentro de `subset()`, `nota` se refiere a la columna de `clase`. Es cómodo para trabajar en la consola. En la parte III, dplyr llevará esta idea mucho más lejos.
 
 :::{tip} Para saber más
-En la parte III aparecerá el **tibble**, la versión moderna del data frame que usan dplyr y los demás paquetes del tidyverse. Por dentro es un data frame con algunos cambios: no pone nombre a las filas, no recicla columnas y enseña la tabla de forma más compacta.
+En la parte III aparecerá el **tibble**, la versión moderna del data frame que usan dplyr y los demás paquetes del tidyverse. Por dentro es un data frame con algunos cambios: no pone nombre a las filas, solo recicla valores sueltos y enseña la tabla de forma más compacta.
 :::
 ::::
 
@@ -147,7 +147,7 @@ R trae el data frame de serie, desde sus orígenes en la estadística. Python lo
 
 ## La grieta
 
-En una tabla real, la columna de los nombres casi nunca está limpia: `"marta"`, `"MARTA"` y `"Marta "` (con un espacio al final) son la misma persona, pero `==` dice que no. Y a veces hace falta algo más que comparar: los alumnos cuyo nombre empieza por M, o el apellido que va detrás de la coma. Para eso hay que saber trabajar con el texto por dentro: las [**cadenas**](10-cadenas.md).
+En una tabla real, la columna de los nombres casi nunca está limpia: `"marta"`, `"MARTA"` y `"Marta "` (con un espacio al final) son la misma persona, pero `==` dice que no. Y a veces hace falta algo más que comparar: los alumnos cuyo nombre empieza por M, o el apellido que va delante de la coma. Para eso hay que saber trabajar con el texto por dentro: las [**cadenas**](10-cadenas.md).
 
 ## Ejercicios
 

@@ -125,7 +125,7 @@ e$rango
 
 **Aplanar una lista.** `unlist()` deshace las cajas y junta todo en un vector atómico. Como un vector solo admite un tipo, todo pasa al más general. `unlist(list(a = 1, b = "x", c = TRUE))` da tres textos: `"1" "x" "TRUE"`.
 
-**Un nombre que no existe.** En una lista, `l$z` o `l[["z"]]` dan `NULL` si no hay ningún elemento `z`, sin error. En un vector atómico con nombres, `x[["z"]]` sí da error: «subíndice fuera de los límites». Un `NULL` callado puede esconder una errata en el nombre, así que conviene comprobarlo, por ejemplo con `"z" %in% names(l)`.
+**Un nombre que no existe.** En una lista, `l[["z"]]` da `NULL` si no hay ningún elemento `z`, sin error. `l$z` también, con una excepción: `$` acepta nombres a medias, y si `l` es `list(zeta = 1)`, `l$z` da 1. En un vector atómico con nombres, `x[["z"]]` sí da error: «subíndice fuera de los límites». Un `NULL` callado puede esconder una errata en el nombre, así que conviene comprobarlo, por ejemplo con `"z" %in% names(l)`.
 
 **Guardar un `NULL` de verdad.** Como `l$b <- NULL` borra el elemento, para que la lista guarde un `NULL` hay que envolverlo: `l["b"] <- list(NULL)`. El elemento sigue ahí, con `NULL` dentro.
 :::

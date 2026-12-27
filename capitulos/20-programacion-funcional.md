@@ -238,7 +238,7 @@ En este capítulo, `map_dbl(medidas, mean)` dio un vector con nombres, `split()`
 3. `keep(notas, \(x) x >= 5)` da `7.0 9.2 5.0`, y `discard(notas, \(x) x >= 5)` da `4.5`. `keep()` es el `Filter()` de purrr, y `discard()` se queda con las que el predicado rechaza.
 4. `` Reduce(`+`, 1:5, accumulate = TRUE) `` da `1 3 6 10 15`, la suma acumulada. `` Reduce(`*`, 1:5) `` da 120, el producto de 1 a 5: el factorial de 5.
 5. `3 4`. Primero hace la intersección de los dos primeros vectores, `2 3 4`; después, la de ese resultado con el tercero, `3 4`. Son los números que están en los tres.
-6. La primera pasa la función `mean` y `map_dbl()` la llama con cada columna. La segunda llama a `mean()` en ese momento, sin argumentos, y R se para antes de que `map_dbl()` empiece: `mean()` necesita un argumento `x`.
+6. La primera pasa la función `mean` y `map_dbl()` la llama con cada columna. La segunda llama a `mean()` en ese momento, sin argumentos, y R se para antes de que `map_dbl()` llegue a la primera columna: `mean()` necesita un argumento `x`.
 
 :::{div}
 :class: afondo

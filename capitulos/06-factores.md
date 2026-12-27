@@ -70,7 +70,7 @@ as.integer(f)
 
 `which(niveles == calif[i])` da la posición de cada categoría en la lista: `"aprobado"` está en la 2, `"suspendido"` en la 1 y `"sobresaliente"` en la 3. Así, `codigos` acaba valiendo `2 1 2 3`. Cuando se crea `f`, el visualizador dibuja cada etiqueta con su número pequeño encima y, debajo, la lista de niveles numerada: son los mismos `2 1 2 3`, como confirma `as.integer(f)`.
 
-Por eso los factores ocupan poco: cada etiqueta se escribe una sola vez, en la lista de niveles, aunque se repita miles de veces en los datos.
+Por eso los factores ocupan poco: cada casilla guarda solo un número entero pequeño, aunque la etiqueta se repita miles de veces en los datos.
 
 ### 3 · Una lista cerrada
 
@@ -159,8 +159,8 @@ R trae los factores de serie, porque nació para la estadística, donde las vari
 ## Conexiones
 
 - En la parte III, **ggplot2** dibuja las barras de un gráfico en el orden de los niveles. Cambiar el orden de los niveles es la manera de ordenar un gráfico.
-- Los **modelos** estadísticos convierten un factor en una variable indicadora por categoría. Por eso es importante que una categoría sea un factor y no un número suelto.
-- El paquete **forcats** de la parte III reúne funciones para reordenar, agrupar y renombrar niveles.
+- Los **modelos** estadísticos convierten un factor en una variable indicadora por categoría, menos la primera. Por eso es importante que una categoría sea un factor y no un número suelto.
+- El paquete **forcats**, del tidyverse, reúne funciones para reordenar, agrupar y renombrar niveles.
 
 ## La grieta
 

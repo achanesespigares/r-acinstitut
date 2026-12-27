@@ -169,7 +169,7 @@ for (i in 1:length(x)) {
 {"config":{"titulo":"El bucle que no debía empezar","etiqueta":"a fondo · 1:length(x)","idea":"x está vacío, pero 1:length(x) vale 1 0. El for da dos vueltas, con i = 1 y con i = 0, y en cada una imprime NULL. Con seq_along(x) no daría ninguna.","columnas":["i"],"fila_en":"fin_iteracion"},"archivo":"datos/trazas/04-decidir-repetir-4.json"}
 ```
 
-`1:length(x)` da `1 0`, y `seq_along(x)` da `integer(0)`, un vector vacío de enteros. El bucle imprime `NULL` dos veces. Con `seq_along()`, que es lo que usan todos los programas de este libro, no habría dado ninguna vuelta.
+`1:length(x)` da `1 0`, y `seq_along(x)` da `integer(0)`, un vector vacío de enteros. El bucle imprime `NULL` dos veces. Con `seq_along()`, que es lo que usa este libro para recorrer un vector por posiciones, no habría dado ninguna vuelta.
 
 **El `NA` en la condición.** `if (NA > 5)` no sabe qué camino tomar y se detiene: «valor ausente donde TRUE/FALSE es necesario». Si los datos pueden traer `NA`, compruébalo antes con `is.na()`, como en el `next` del apartado anterior.
 

@@ -234,7 +234,7 @@ Para la normal y la binomial hay una fórmula y una función de R que la calcula
 
 4. **Un test más largo.** Un test tiene 20 preguntas de 4 opciones. ¿Qué probabilidad hay de acertar 10 o más contestando al azar?
 
-5. **Suman 1.** ¿Por qué `sum(dbinom(0:10, size = 10, prob = 0.25))` vale exactamente 1? ¿Valdría 1 la suma de `dnorm()` en muchos puntos?
+5. **Suman 1.** ¿Por qué `sum(dbinom(0:10, size = 10, prob = 0.25))` vale 1? ¿Valdría 1 la suma de `dnorm()` en muchos puntos?
 
 6. **Pocos o muchos.** Con `set.seed(1)`, calcula la media de `rnorm(5, mean = m, sd = s)`. Repite con `set.seed(1)` y 10 000 números. ¿Cuál se acerca más a `m`, y por qué?
 
@@ -256,6 +256,6 @@ Para la normal y la binomial hay una fórmula y una función de R que la calcula
 
 :::{div}
 :class: afondo
-7. Porque la densidad no es una probabilidad: es una altura. Lo que debe valer como máximo 1 es el área bajo la curva. Una normal con desviación típica 0.1 es muy estrecha, y para que su área valga 1 tiene que ser muy alta.
+7. Porque la densidad no es una probabilidad: es una altura. Lo que no puede pasar de 1 es el área bajo la curva. Una normal con desviación típica 0.1 es muy estrecha, y para que su área valga 1 tiene que ser muy alta.
 8. Porque la binomial solo toma valores enteros, y la normal es continua. El valor 30 de la binomial se reparte en la normal por el intervalo de 29.5 a 30.5; para incluir el 30 entero, «30 o más» empieza en 29.5. Con 30 se perdería la mitad de esa barra, y por eso sin corrección sale 0.1241 en lugar de 0.1495.
 :::

@@ -27,7 +27,7 @@ R tiene un tipo de dato para los días: la clase **`Date`**. Por dentro, una fec
 - **Operar**: una fecha más un número es otra fecha, y una fecha menos otra es una **diferencia de tiempos** (`difftime`), en días.
 
 :::{important} Año-mes-día
-El formato `2024-01-10` es la norma internacional ISO 8601, y es el que R entiende sin ayuda. Tiene una ventaja: ordenado como texto, queda también en orden de fechas. `10/1/2024` es ambiguo, porque en Estados Unidos sería el 1 de octubre, y por eso R no lo lee si no le das el formato.
+El formato `2024-01-10` es la norma internacional ISO 8601, y es el que R entiende sin ayuda. Tiene una ventaja: ordenado como texto, queda también en orden de fechas. `10/1/2024` es ambiguo, porque en Estados Unidos sería el 1 de octubre. Por eso hay que darle el formato a R: sin él, lee otra fecha, y sin avisar.
 :::
 
 ## Construcción
@@ -133,7 +133,7 @@ Las zonas horarias y los cambios de hora son la fuente de errores más famosa de
 **Edad en años.** Dividir los días entre 365.25 da una buena aproximación: `floor(as.numeric(hoy - nacimiento) / 365.25)`. Para la edad exacta hay que comparar el mes y el día del cumpleaños con los de hoy.
 
 :::{tip} Para saber más
-En la parte III aparecerá **lubridate**, el paquete del tidyverse para fechas. Lee fechas sin escribir formatos (`dmy("10/1/2024")` entiende día-mes-año) y suma meses de verdad, con `%m+%`, sin los saltos del 31 de enero.
+**lubridate** es el paquete del tidyverse para fechas. Lee fechas sin escribir formatos (`dmy("10/1/2024")` entiende día-mes-año) y suma meses de verdad, con `%m+%`, sin los saltos del 31 de enero.
 :::
 ::::
 
@@ -145,14 +145,14 @@ En la parte III aparecerá **lubridate**, el paquete del tidyverse para fechas. 
 | Leer un texto | `as.Date(x, format = "%d/%m/%Y")` | `datetime.strptime(x, "%d/%m/%Y")` | `Date(x, dateformat"d/m/y")` |
 | Diferencia | `d2 - d1` (un `difftime`) | `d2 - d1` (un `timedelta`) | `d2 - d1` (un `Day`) |
 
-Los tres guardan una fecha como un número de días a partir de un día de referencia. Python la tiene en el módulo `datetime` y Julia en `Dates`, los dos de serie. Las piezas de formato de R (`%d`, `%m`, `%Y`) son las mismas que las de Python, que vienen del lenguaje C.
+R y Julia guardan una fecha como un número de días a partir de un día de referencia; Python guarda el año, el mes y el día. Python la tiene en el módulo `datetime` y Julia en `Dates`, los dos de serie. Las piezas de formato de R (`%d`, `%m`, `%Y`) son las mismas que las de Python, que vienen del lenguaje C.
 :::
 
 ## Conexiones
 
-- Los datos con fechas forman **series temporales**: las ventas de cada día, la temperatura de cada hora. Agrupar por mes o por semana es `cut(fechas, "month")` o `format(fechas, "%Y-%m")`, y después, resumir por grupos como en el capítulo 9.
+- Los datos con fechas forman **series temporales**: las ventas de cada día, la temperatura de cada hora. Agrupar por mes es `cut(fechas, "month")` o `format(fechas, "%Y-%m")`, y por semana, `cut(fechas, "week")`; después, resumir por grupos como en el capítulo 9.
 - **ggplot2** entiende las fechas y pone el eje horizontal con meses o años.
-- **lubridate**, en la parte III, hará fácil todo lo de este capítulo.
+- **lubridate** hace fácil todo lo de este capítulo.
 
 ## La grieta
 

@@ -150,7 +150,7 @@ R and Julia store a date as a number of days from a reference day; Python stores
 
 ## Connections
 
-- Data with dates forms **time series**: the sales of each day, the temperature of each hour. Grouping by month or by week is `cut(dates, "month")` or `format(dates, "%Y-%m")`, and then summarizing by group as in chapter 9.
+- Data with dates forms **time series**: the sales of each day, the temperature of each hour. Grouping by month is `cut(dates, "month")` or `format(dates, "%Y-%m")`, and by week, `cut(dates, "week")`; then you summarize by group as in chapter 9.
 - **ggplot2** understands dates and labels the horizontal axis with months or years.
 - **lubridate** makes everything in this chapter easy.
 

@@ -18,7 +18,7 @@ HELPER <- c(
 
 pasos <- list(
   list(orden = "# the package from section 1: function, documentation and tests", mostrar = NULL, rotulo = NULL,
-       nota = "We start from the package in section 1, already finished: `final_grade()`, its documentation and its four checks.",
+       nota = "We start from the package in section 1, already finished: `final_grade()`, its documentation and its two tests.",
        hacer = function() {
          invisible(capture.output(for (k in c(1:4, 6:8)) suppressMessages(p1[[k]]$hacer())))
          invisible()

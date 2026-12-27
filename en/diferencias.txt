@@ -2,29 +2,21 @@
 # Con «qué» = una de las cuentas de compara.py (cifras, avisos…), esa cuenta deja de comprobarse en ese capítulo; con «texto», solo se anota.
 lab.md | texto | «una pista en español» → «a hint in plain words».
 02-vectors.md | texto | Se dice que las notas van de cero a diez, como en España, y que cinco es aprobado. El IVA se explica como el impuesto sobre las ventas de España.
-02-vectors.md | texto | Apartado 4: la copia aparece «en la última línea, no en y <- x»; el original dice «en la tercera línea, no en la segunda», y son la cuarta y la tercera.
-03-indexing-and-filters.md | texto | Ejercicio 7: se aclara que la que no avisa es la primera de las dos últimas líneas.
 04-deciding-and-repeating.md | texto | Se quita «este mensaje R no lo traduce»: en inglés no hay nada que traducir. Igual en los capítulos 6, 7 y 9.
 05-functions.md | texto | El sofrito se explica en unas palabras, y también «Bon dia» (catalán).
 05-functions.md | texto | El orden alfabético de las tres palabras es excellent, fail, pass: tampoco es el natural, que es lo que se quiere enseñar.
 06-factors.md | texto | La errata «aprovado» → «excelent». Ejercicio 3: bus, bici, a pie → bus, bike, walk. Ejercicio 6: la tilde (si / sí) → la mayúscula (yes / Yes).
-09-data-frames.md | texto | «el apellido que va detrás de la coma» → «delante»: en «García, Marta» (capítulo 10) el apellido va delante (errata del original).
 10-strings.md | texto | «año» y «ñandú» → «Zoë» y «café» (3 caracteres y 4 bytes también; Ã© en vez de Ã±). «Hola mundo» (10) → «Good night» (10). «aula 12, planta 3» → «room 12, floor 3».
 10-strings.md | texto | Se dice que las fechas van con el día delante, como en España. Igual en el capítulo 11.
-11-dates.md | texto | El original dice que R no lee "10/1/2024" si no le das el formato; sí lo lee, y mal (el 20 de enero del año 10). En inglés se dice que lee otra fecha sin avisar.
 12-reading-data.md | texto | El archivo es data/penguins.csv, con los nombres originales del paquete palmerpenguins (mismos valores que pinguinos.csv; comprobado contra el paquete). Se quita lo de la versión en español del paquete datos.
 12-reading-data.md | texto | «El CSV a la española» → «European-style CSV files». Los portales de datos (INE, Idescat, Open Data) se dicen que son de España.
 13-dplyr.md | texto | El mensaje de carga de dplyr: se quita «en inglés».
 14-tidyr.md | texto | «Barcelona (Barcelonès)», «2024-T3» → «Barcelona (Spain)», «2024-Q3». INE y Eurostat se explican en unas palabras.
 15-ggplot2.md | texto | "azul" → "blue". Se quita que el mensaje de ggplot2 está en inglés.
 16-distributions.md | texto | «En Bachillerato» → «In high school»; «Bachillerato y PAU» → «high school and college entrance exams».
-17-simulation.md | cifras | La media de un vector lógico (TRUE cuenta como 1) está en el capítulo 2, no en el 3, como dice el original dos veces.
-18-models.md | cifras | Las tres rectas de color del capítulo 15 son las del pico, no las de la aleta y la masa: el apartado 6 y el ejercicio 7 comparan ahora con la recta ajustada solo con los barbijos.
-18-models.md | texto | Ley de Hooke: con el alargamiento frente al peso, la pendiente no es la constante del muelle, sino su inversa; en inglés, «dice lo rígido que es».
+17-simulation.md | cifras | «En los años cuarenta» → in the 1940s.
 19-environments.md | texto | Se quita «el aviso está en inglés» de los mensajes de dplyr. Igual en los capítulos 13 y 15.
 21-objects.md | texto | «delegado» → la clase president (class president); la clase S4 Alumna → Student.
-22-metaprogramming.md | texto | Apartado 2: se quita el paréntesis que dice que typeof() de un símbolo es "language"; es "symbol" (errata del original).
-23-performance.md | texto | «esta colección tendrá un libro de Julia» → «has»: ya está publicado.
 24-errors-and-testing.md | texto | Los mensajes de testthat son los de la versión 3.3.2, la que hay al traducir (el original se grabó con una anterior): «Test passed with 2 successes».
 24-errors-and-testing.md | texto | Suficiente, bien, notable… → fail, pass, excellent y, donde hacen falta más, fair y good.
 25-quarto-reports.md | texto | El .qmd lleva lang: en y dice Figure y Table; se añade que en la edición en español es lang: es, y dice Figura. El parámetro isla → island, y el archivo informe.qmd → report.qmd.
@@ -32,24 +24,3 @@ lab.md | texto | «una pista en español» → «a hint in plain words».
 28-penguin-project.md | texto | Los nombres originales de las columnas y las especies ya están en inglés: se limpian los nombres largos y las unidades, no se traducen. En «The same idea in three languages» sobra traducir la especie: basta con la primera palabra.
 29-classroom-project.md | cifras | El carácter que no es ASCII: la «ú» y la «¿» → el apóstrofo tipográfico (’), que se escribe \u2019 (de ahí la cifra de más).
 29-classroom-project.md | texto | Se dice que con un 5 se aprueba en España.
-01-calculator.md | texto | NA contagia «casi» todo lo que toca (NA & FALSE es FALSE), y un nombre tampoco puede empezar por guion bajo.
-03-indexing-and-filters.md | texto | «Para la última casilla no hay atajo» → no hay un índice especial: tail(grades, 1) sí es un atajo.
-04-deciding-and-repeating.md | texto | «seq_along(), que es lo que usan todos los programas de este libro» → para recorrer un vector: el capítulo 23 usa for (i in 1:n).
-06-factors.md | texto | Se convierte en una variable indicadora por categoría, «menos la primera», como dice el capítulo 18.
-09-data-frames.md | texto | Un tibble sí recicla los valores sueltos: «no recicla columnas» → solo recicla valores sueltos.
-10-strings.md | texto | La fecha de nacimiento del formulario ("10/1/2024") → la de inscripción. La limpieza «en una línea» son dos pasos: se dice «sin bucle».
-11-dates.md | texto | Python guarda el año, el mes y el día, no un número de días. lubridate no vuelve a salir en el libro: se quita «en la parte III».
-12-reading-data.md | texto | Para que la nota llegue como texto, read.csv() lleva sep = ";"; y read_csv() solo deja NA y lo apunta si se le dan los tipos con col_types.
-12-reading-data.md | texto | «De más de 5,5 kilos» → de 5,5 kilos o más: son 33 con ese límite y 28 sin él.
-13-dplyr.md | texto | mean(body_mass_g) dentro de mutate() lleva na.rm = TRUE: sin él, Adelie y Gentoo dan NA.
-14-tidyr.md | texto | El ejemplo de separate_wider_delim() parte de places, que se crea en la línea de antes: con table no se podía ejecutar.
-15-ggplot2.md | texto | «El grueso de los pingüinos entre 3250 y 4000 g» (son el 42 %) → las barras más altas. «Estas cuatro capas» son tres, y los títulos, las escalas y los temas no son capas. seaborn sí conecta columnas con propiedades.
-17-simulation.md | texto | Apartado 4: 0.65 y 0.7116 → 0.66 y 0.7117, lo que da su programa.
-18-models.md | texto | Las dos cuentas del apartado 1 llevan la pendiente con cuatro decimales (50.1533): con menos no dan 4158.6 ni 3907.8. «A 32 errores típicos» → a más de 32. Un factor solo es una prueba t si tiene dos niveles.
-23-performance.md | texto | La primera vuelta no copia ningún elemento: 1 en la segunda, 2 en la tercera, 3 en la cuarta.
-24-errors-and-testing.md | texto | final_grade() tiene nueve líneas, no seis.
-25-quarto-reports.md | texto | La tabla de opciones lleva \| en `#\| echo`: con | a secas, la columna se parte en la web.
-27-shiny.md | texto | 5 · 0.3 + 5 · 0.7 da 5 exacto también con +: el caso delicado es con otros números, no con otras operaciones.
-28-penguin-project.md | texto | Las cajas de machos y hembras no se solapan en ninguna especie, solo los bigotes. «El código de cada nido» es el de cada pingüino.
-29-classroom-project.md | texto | (5 - 3) / 0.4 da 5 exacto: se dice que una cuenta con decimales puede no dar el resultado exacto.
-06-factors.md | texto | Un factor ocupa poco porque cada casilla guarda un entero, no porque la etiqueta se escriba una sola vez: con un vector de textos también pasa (capítulo 23).

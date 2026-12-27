@@ -66,7 +66,7 @@ final
 
 `final` sigue valiendo 34. Para que use el precio nuevo hay que volver a ejecutar la línea 3. Fíjate también en la línea 4: escribir solo un nombre hace que R muestre su valor en la consola. Así se consulta una variable.
 
-Los nombres pueden llevar letras, números, puntos y guiones bajos, y no pueden empezar por número. R distingue mayúsculas de minúsculas: `Precio` y `precio` son dos variables distintas. También se puede asignar con `=`, pero la costumbre en R es la flecha, que deja claro hacia dónde va el valor.
+Los nombres pueden llevar letras, números, puntos y guiones bajos, y no pueden empezar ni por número ni por guion bajo. R distingue mayúsculas de minúsculas: `Precio` y `precio` son dos variables distintas. También se puede asignar con `=`, pero la costumbre en R es la flecha, que deja claro hacia dónde va el valor.
 
 ### 3 · Los tipos básicos
 
@@ -126,7 +126,7 @@ Hay además tres valores especiales que conviene distinguir:
 
 - `Inf` y `-Inf`, el infinito: `1 / 0` da `Inf`. R no se detiene con un error.
 - `NaN` (*not a number*), un resultado indefinido: `0 / 0` da `NaN`.
-- `NA`, un dato que falta. Contagia todo lo que toca: `NA + 1` es `NA`, e incluso `NA > 3` es `NA`, porque no se sabe.
+- `NA`, un dato que falta. Contagia casi todo lo que toca: `NA + 1` es `NA`, e incluso `NA > 3` es `NA`, porque no se sabe.
 
 Los `integer` tienen un límite: el mayor es `.Machine$integer.max`, 2 147 483 647. Si lo sobrepasas, R no da la vuelta como otros lenguajes. Devuelve `NA` con el aviso «NAs producidos por enteros excedidos».
 :::

@@ -72,7 +72,7 @@ Cuatro cosas que habrá que arreglar:
 - **El sexo**, en mayúsculas y en inglés, con 11 casillas vacías. `table()` las cuenta en una columna sin nombre: `read.csv()` lee una casilla vacía de una columna de texto como `""`, un texto vacío, no como `NA`. Es un detalle que conviene descubrir ahora y no en mitad del análisis.
 - **La fecha** del primer huevo, cuando solo nos interesa el año.
 
-Además, hay columnas que no vamos a usar: el código de cada nido, los isótopos de la sangre, los comentarios de campo. Se quedan en el archivo crudo, por si otro análisis las necesita.
+Además, hay columnas que no vamos a usar: el código de cada pingüino, los isótopos de la sangre, los comentarios de campo. Se quedan en el archivo crudo, por si otro análisis las necesita.
 
 ### 2 · Limpiar
 
@@ -143,7 +143,7 @@ ggplot(con_sexo, aes(especie, masa_corporal_g, fill = sexo)) +
 {"config":{"titulo":"Seis medias y un gráfico","etiqueta":"exploración","idea":"La tubería agrupa por especie y sexo y calcula seis medias. El gráfico pone, para cada especie, la caja de las hembras y la de los machos lado a lado: en las tres, la de los machos está más arriba."},"archivo":"datos/trazas/28-proyecto-pinguinos-3.json"}
 ```
 
-Quitamos los 11 pingüinos sin sexo, porque no sirven para comparar machos y hembras. En las tres especies, los machos pesan más: unos 4043 g frente a 3369 g en las adelias, 3939 g frente a 3527 g en las barbijo y 5485 g frente a 4680 g en las papúa. El gráfico lo confirma, y enseña algo más: las cajas de machos y hembras apenas se solapan.
+Quitamos los 11 pingüinos sin sexo, porque no sirven para comparar machos y hembras. En las tres especies, los machos pesan más: unos 4043 g frente a 3369 g en las adelias, 3939 g frente a 3527 g en las barbijo y 5485 g frente a 4680 g en las papúa. El gráfico lo confirma, y enseña algo más: las cajas de machos y hembras no se solapan, solo los bigotes.
 
 ### 5 · Responder
 
@@ -176,7 +176,7 @@ diferencia_sexos(pinguinos, "Emperador")
 - Para las adelias, la diferencia es de 674.7 g, y el valor p es menor que 0.001: con la variabilidad que hay, una diferencia así sería rarísima si machos y hembras pesaran lo mismo de media. Para las barbijo, 411.8 g, con un valor p de 0.000002; para las papúa, 805.1 g, y un valor p todavía más pequeño.
 - Con una especie que no está en los datos, la función se para con un mensaje claro, en lugar de devolver medias vacías. Esa es la otra prueba de `tests/test-diferencia.R`.
 
-La respuesta a la pregunta: **sí, los machos pesan más que las hembras en las tres especies**, entre 400 y 800 g, y la diferencia no se explica por el azar.
+La respuesta a la pregunta: **sí, los machos pesan más que las hembras en las tres especies**, entre unos 400 y unos 800 g, y la diferencia no se explica por el azar.
 
 ### 6 · Contarlo
 

@@ -17,7 +17,7 @@ AYUDANTE <- c(
 
 pasos <- list(
   list(orden = "# el paquete del apartado 1: función, documentación y pruebas", mostrar = NULL, rotulo = NULL,
-       nota = "Partimos del paquete del apartado 1, ya terminado: `nota_final()`, su documentación y sus cuatro pruebas.",
+       nota = "Partimos del paquete del apartado 1, ya terminado: `nota_final()`, su documentación y sus dos pruebas.",
        hacer = function() {
          invisible(capture.output(for (k in c(1:4, 6:8)) suppressMessages(p1[[k]]$hacer())))
          invisible()

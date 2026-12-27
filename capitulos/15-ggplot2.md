@@ -26,7 +26,7 @@ El paquete **ggplot2** construye los gráficos siguiendo la **gramática de los 
 - las **estéticas**, dentro de `aes()`: qué columna va a cada propiedad visual, como la posición horizontal (`x`), la vertical (`y`), el color o el tamaño;
 - las **geometrías**, las funciones `geom_…()`: qué marca se dibuja, como puntos, barras, líneas o cajas.
 
-Las piezas se suman con `+`, como las capas del gráfico de laboratorio. Después pueden venir más capas: títulos (`labs()`), paneles (`facet_wrap()`), escalas (`scale_…()`) y temas (`theme_…()`).
+Las piezas se suman con `+`, como las capas del gráfico de laboratorio. Después pueden venir más piezas: títulos (`labs()`), paneles (`facet_wrap()`), escalas (`scale_…()`) y temas (`theme_…()`).
 
 :::{important} Un gráfico, tres preguntas
 1. ¿Qué **datos** se dibujan?
@@ -100,7 +100,7 @@ ggplot(pinguinos, aes(x = masa_corporal_g)) +
 
 - `geom_bar()` **cuenta** por su cuenta: no hace falta `count()`. Salen tres barras con 146 adelias, 68 barbijos y 119 papúas.
 - `geom_histogram(binwidth = 250)` corta el eje de la masa en **intervalos** de 250 gramos y levanta en cada uno una barra tan alta como los pingüinos que caen dentro. El intervalo con más pingüinos es el que va de 3375 a 3625 g, con 47.
-- `aes(fill = especie)` rellena cada barra por especie, apilando los trozos. Sin el relleno se vería una sola montaña, con el grueso de los pingüinos entre 3250 y 4000 g y una cola larga hacia la derecha. Con el relleno se ve de quién es la cola: de los papúas.
+- `aes(fill = especie)` rellena cada barra por especie, apilando los trozos. Sin el relleno se vería una sola montaña, con las barras más altas entre 3250 y 4000 g y una cola larga hacia la derecha. Con el relleno se ve de quién es la cola: de los papúas.
 
 La anchura de los intervalos, `binwidth`, se elige a ojo, y cambia el dibujo. Con intervalos muy estrechos, el histograma sale lleno de dientes; con intervalos muy anchos, se borra la forma. Prueba varios antes de quedarte con uno.
 
@@ -161,7 +161,7 @@ Los paneles enseñan lo que en el capítulo anterior decía la tabla de ceros. E
 :class: afondo
 ### 5 · Lo que esconde un gráfico sin color
 
-Un gráfico de puntos sin grupos puede engañar. Estas cuatro capas dibujan el largo del pico frente a su alto, primero con una recta para todos los pingüinos y después con una recta para cada especie:
+Un gráfico de puntos sin grupos puede engañar. Este gráfico dibuja el alto del pico frente a su largo, primero con una recta para todos los pingüinos y después con una recta para cada especie:
 
 ```{code-cell} r
 library(ggplot2)
@@ -179,7 +179,7 @@ ggplot(pinguinos, aes(x = largo_pico_mm, y = alto_pico_mm)) +
 
 La recta negra **baja**: con todos los pingüinos juntos, a más largo de pico, menos alto (la correlación es −0.23). Pero las tres rectas de color **suben**: dentro de cada especie, a más largo, más alto (correlaciones de 0.39 en adelias y de 0.65 en barbijos y papúas). Las dos cosas son ciertas a la vez. Los papúas tienen el pico largo y estrecho, y las adelias corto y alto: al juntarlos, la diferencia entre especies tapa la relación de dentro de cada una. Es la **paradoja de Simpson**, y solo se ve cuando se colorea por grupo.
 
-**Un gráfico es un objeto.** `ggplot()` no dibuja nada: devuelve un objeto de clase `ggplot`, una lista con los datos, las estéticas, las capas y el tema. R lo dibuja cuando lo imprime, como cualquier otro valor. Por eso se puede guardar y seguir retocando:
+**Un gráfico es un objeto.** `ggplot()` no dibuja nada: devuelve un objeto de clase `ggplot`, que guarda los datos, las estéticas, las capas y el tema. R lo dibuja cuando lo imprime, como cualquier otro valor. Por eso se puede guardar y seguir retocando:
 
 ```r
 p <- ggplot(pinguinos, aes(x = largo_aleta_mm, y = masa_corporal_g)) + geom_point()
@@ -212,7 +212,7 @@ ggplot(pinguinos, aes("largo_aleta_mm", "masa_corporal_g", color="especie")) + g
 draw(data(pinguinos) * mapping(:largo_aleta_mm, :masa_corporal_g, color = :especie) * visual(Scatter))
 ```
 
-plotnine copia la gramática de ggplot2 casi palabra por palabra; la diferencia es que en Python los nombres de las columnas van entre comillas. AlgebraOfGraphics usa las mismas piezas, datos, estéticas y geometría, pero las combina con `*`. En Python, lo más habitual son matplotlib y seaborn, que no siguen la gramática: allí se dice directamente qué dibujar, no cómo traducir columnas a marcas.
+plotnine copia la gramática de ggplot2 casi palabra por palabra; la diferencia es que en Python los nombres de las columnas van entre comillas. AlgebraOfGraphics usa las mismas piezas, datos, estéticas y geometría, pero las combina con `*`. En Python, lo más habitual son matplotlib y seaborn. El primero no sigue la gramática: allí se dice directamente qué dibujar, no cómo traducir columnas a marcas.
 :::
 
 ## Conexiones

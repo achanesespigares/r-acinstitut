@@ -173,7 +173,7 @@ Una herramienta que nadie sabe usar no sirve. El paquete lleva tres capas de doc
 - una **viñeta**, `vignette("notas")`, que cuenta en una página qué hace el paquete, con ejemplos que se ejecutan al construirla;
 - y la propia **app**, que explica el resultado con palabras.
 
-Y antes de darlo por terminado, `check()`. En este proyecto encontró un problema que no se ve al usar el paquete en nuestro ordenador: el código tenía caracteres que no son ASCII, la «ú» de «último» y la «¿» del título de la app. En un ordenador con otra codificación de caracteres podrían salir mal, y por eso un paquete los escribe con su código, `ú` y `¿`, que R convierte al leerlos. Con ese cambio, `check()` da 0 errores, 0 avisos y 0 notas. Es exactamente para lo que sirve: encontrar lo que el autor no ve.
+Y antes de darlo por terminado, `check()`. En este proyecto encontró un problema que no se ve al usar el paquete en nuestro ordenador: el código tenía caracteres que no son ASCII, como la «ú» de «último» y la «¿» del título de la app. En un ordenador con otra codificación de caracteres podrían salir mal, y por eso un paquete los escribe con su código, `\u00fa` y `\u00bf`, que R convierte al leerlos. Con ese cambio, `check()` da 0 errores, 0 avisos y 0 notas. Es exactamente para lo que sirve: encontrar lo que el autor no ve.
 
 Para compartirla, el paquete se instala desde GitHub con `pak::pak("usuario/notas")`, y la app, convertida con Shinylive, se cuelga en cualquier web, sin servidor: es lo que hace el botón del apartado anterior.
 
@@ -237,7 +237,7 @@ En Python, `zip()` empareja cada nota con su peso y se para en la lista más cor
 - **Paquetes** (capítulo 26): la función, su ayuda, sus pruebas, la viñeta y la app, en el paquete `notas`, con `check()` sin avisos.
 - **Informes** (capítulo 25): la viñeta es un documento de R Markdown que se ejecuta al construir el paquete.
 - **Shiny** (capítulo 27): la calculadora, con una expresión reactiva, y publicada con Shinylive.
-- **Decimales** (capítulo 1): `expect_equal()` compara con tolerancia, porque $(5 - 3)/0.4$ puede no dar 5 exacto en coma flotante.
+- **Decimales** (capítulo 1): `expect_equal()` compara con tolerancia, porque una cuenta con decimales puede no dar el resultado exacto en coma flotante.
 
 ## Y ahora
 

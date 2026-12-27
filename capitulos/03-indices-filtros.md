@@ -50,7 +50,7 @@ notas[c(1, 1, 2)]
 
 Lo que no se puede hacer es mezclar posiciones positivas y negativas. `notas[c(-1, 2)]` da un error: «solamente 0's pueden ser mezclados con subscritos negativos». R no sabe si le pides que elija o que quite.
 
-Para la última casilla no hay atajo: `notas[length(notas)]` da `5`, porque `length(notas)` vale 5.
+Para la última casilla no hay un índice especial: `notas[length(notas)]` da `5`, porque `length(notas)` vale 5.
 
 ### 2 · Índices por nombre
 
@@ -188,7 +188,7 @@ Un filtro elige casillas, pero el programa hace siempre lo mismo con ellas. ¿Y 
 
 :::{div}
 :class: afondo
-7. **El índice corto.** Predice qué dan las dos líneas y explica por qué la segunda no avisa.
+7. **El índice corto.** Predice qué dan las dos últimas líneas y explica por qué la primera de las dos no avisa.
 
    ```r
    x <- c(10, 20, 30, 40, 50)

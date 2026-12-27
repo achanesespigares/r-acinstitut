@@ -169,7 +169,7 @@ for (i in 1:length(x)) {
 {"config":{"titulo":"The loop that should never have started","etiqueta":"in depth · 1:length(x)","idea":"x is empty, but 1:length(x) is 1 0. The for makes two passes, with i = 1 and with i = 0, and prints NULL on each one. With seq_along(x) it would make none.","columnas":["i"],"fila_en":"fin_iteracion"},"archivo":"datos/trazas/04-deciding-and-repeating-4.json"}
 ```
 
-`1:length(x)` gives `1 0`, and `seq_along(x)` gives `integer(0)`, an empty vector of integers. The loop prints `NULL` twice. With `seq_along()`, which is what this book uses to go through a vector, it wouldn't have made any passes.
+`1:length(x)` gives `1 0`, and `seq_along(x)` gives `integer(0)`, an empty vector of integers. The loop prints `NULL` twice. With `seq_along()`, which is what this book uses to go through a vector by position, it wouldn't have made any passes.
 
 **The `NA` in the condition.** `if (NA > 5)` doesn't know which path to take and stops: “missing value where TRUE/FALSE needed”. If the data may contain `NA`, check first with `is.na()`, as in the `next` of the previous section.
 

@@ -367,14 +367,14 @@ function dibujaTraza(el, C, D) {
     const frases = [];
     if (prev && prev.tipo === "senal" && prev.clase === "error" && /\btry\(/.test(L[p.linea - 1] || "")) {
       const quedan = (p.marcos || []).map(x => x.id), deshechas = (prev.marcos || []).filter(x => !quedan.includes(x.id));
-      frases.push(code("try()") + " atrapa el error" + (deshechas.length ? ": R deshace " + deshechas.map(x => code(x.llamada)).join(", ") + ", que se queda a medias" : "") +
+      frases.push(code("try()") + " atrapa el error" + (deshechas.length ? ": R deshace " + deshechas.map(x => code(x.llamada)).join(", ") + (deshechas.length === 1 ? ", que se queda a medias" : ", que se quedan a medias") : "") +
         ", escribe el error en la consola y, en lugar de detener el programa, devuelve un objeto de clase " + code("try-error") + ".");
     }
     if (prev && !["devuelve", "senal", "error"].includes(prev.tipo) && p.tipo !== "devuelve") {
       const quedan = (p.marcos || []).map(x => x.id), cortadas = (prev.marcos || []).filter(x => !quedan.includes(x.id));
       if (cortadas.length) {
         const expErr = L.some(l => /expect_error\(/.test(l));
-        frases.push(cortadas.map(x => code(x.llamada)).join(", ") + " no termina: dentro salta un error" +
+        frases.push(cortadas.map(x => code(x.llamada)).join(", ") + (cortadas.length === 1 ? " no termina" : " no terminan") + ": dentro salta un error" +
           (expErr ? ", y lo atrapa " + code("expect_error()") + ", que comprueba justamente que la función se pare, y con qué mensaje." : ", y lo atrapa quien esperaba fuera."));
       }
     }
@@ -467,7 +467,7 @@ function dibujaTraza(el, C, D) {
         continue;
       }
       if (!a && b.u) { frases.push("Se crea " + code(n) + ", una diferencia de tiempos (" + code("difftime") + ") medida " + ({ days: "en días", weeks: "en semanas", hours: "en horas", mins: "en minutos", secs: "en segundos" }[b.u] || "en " + b.u) + "."); continue; }
-      if (!a && b.niveles) { frases.push("Se crea " + code(n) + ", un factor de " + (b.v.length === 1 ? "un elemento" : longitud(b) + " elementos") + " con " + b.niveles.length + " niveles" + (b.ord ? " ordenados" : "") + ". Por dentro guarda un número en cada casilla, el de su nivel (el número pequeño de cada casilla)."); continue; }
+      if (!a && b.niveles) { frases.push("Se crea " + code(n) + ", un factor de " + (b.v.length === 1 ? "un elemento" : longitud(b) + " elementos") + " con " + b.niveles.length + (b.niveles.length === 1 ? " nivel" : " niveles") + (b.ord ? (b.niveles.length === 1 ? " ordenado" : " ordenados") : "") + ". Por dentro guarda un número en cada casilla, el de su nivel (el número pequeño de cada casilla)."); continue; }
       if (!a && b.t === "NULL") { frases.push("Se crea " + code(n) + ", que vale " + code("NULL") + ": un vector vacío, sin ningún elemento."); continue; }
       if (!a) { frases.push("Se crea " + code(n) + (b.v ? ", un vector " + code(b.t) + " de " + (longitud(b) === 1 ? "un elemento" : longitud(b).toLocaleString("es-ES") + " elementos") + (b.nv ? ". Aquí se ven los " + b.v.length + " primeros" : "") : OTROS[b.t] ? ", " + OTROS[b.t] + (b.ent ? ". Además, recuerda el entorno donde nació, el de " + code(b.ent) : "") : ", de tipo " + code(b.t)) + "."); continue; }
       if (igual(a, b)) continue;
@@ -560,7 +560,7 @@ function dibujaTraza(el, C, D) {
       (v.d.length === 2 ? " (filas × columnas)" : " (filas × columnas × capas)") + " · " + esc(TIPOS[v.tipo] || v.tipo) + "</span>";
     const UNID = { days: "en días", weeks: "en semanas", hours: "en horas", mins: "en minutos", secs: "en segundos" };
     const lon = v.ref ? "objeto nº " + v.ref + " · por referencia" : v.el ? v.el.length + (v.el.length === 1 ? " elemento" : " elementos")
-      : v.v ? "longitud " + (v.nv || v.v.length).toLocaleString("es-ES") + (v.u ? " · " + (UNID[v.u] || v.u) : "") + (v.niveles ? " · " + v.niveles.length + (v.niveles.length === 1 ? " nivel" : " niveles") + (v.ord ? ", ordenados" : "") : "") : "";
+      : v.v ? "longitud " + (v.nv || v.v.length).toLocaleString("es-ES") + (v.u ? " · " + (UNID[v.u] || v.u) : "") + (v.niveles ? " · " + v.niveles.length + (v.niveles.length === 1 ? " nivel" : " niveles") + (v.ord ? (v.niveles.length === 1 ? ", ordenado" : ", ordenados") : "") : "") : "";
     return (v.clase ? '<span class="tipo clase">clase ' + esc(v.clase.join(" · ")) + "</span>" : "") +
       '<span class="tipo">' + esc(v.t) + "</span>" + (lon ? '<span class="lon">' + lon + "</span>" : "");
   }

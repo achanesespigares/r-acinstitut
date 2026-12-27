@@ -123,8 +123,8 @@ pinguinos |> count(isla, especie) |> pivot_wider(names_from = especie, values_fr
 **Juntar y separar columnas.** `unite()` junta varias columnas en una, y `separate_wider_delim()` hace lo contrario, cortando por un separador:
 
 ```r
-pinguinos |> unite("lugar", especie, isla, sep = "-")        # una columna lugar: "Adelia-Torgersen"…
-tabla |> separate_wider_delim(lugar, delim = "-", names = c("especie", "isla"))   # y de vuelta a dos
+lugares <- pinguinos |> unite("lugar", especie, isla, sep = "-")   # una columna lugar: "Adelia-Torgersen"…
+lugares |> separate_wider_delim(lugar, delim = "-", names = c("especie", "isla"))   # y de vuelta a dos
 ```
 
 Separar es muy frecuente con datos reales, donde una columna trae dos cosas pegadas: «Barcelona (Barcelonès)», «2024-T3», «García, Marta» (capítulo 10).

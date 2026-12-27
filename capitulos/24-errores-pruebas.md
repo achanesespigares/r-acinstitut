@@ -188,7 +188,7 @@ Cada `test_that()` tiene una descripción, que dice qué se prueba, y un bloque 
 - `expect_warning(x, "texto")` comprueba que `x` da un aviso, y que su mensaje contiene ese texto;
 - `expect_error(x, "texto")` comprueba que `x` lanza un error con ese texto. Aquí el error es **lo que queremos**: una prueba también comprueba que la función se para cuando debe.
 
-Si todo va bien, testthat escribe «Test passed» con un emoji que cambia cada vez. Las pruebas parecen poca cosa con una función de seis líneas, pero son las que permiten cambiarla sin miedo: si un día reescribimos `nota_final()` para que vaya más rápida, basta con volver a pasar las pruebas para saber si sigue haciendo lo mismo.
+Si todo va bien, testthat escribe «Test passed» con un emoji que cambia cada vez. Las pruebas parecen poca cosa con una función de nueve líneas, pero son las que permiten cambiarla sin miedo: si un día reescribimos `nota_final()` para que vaya más rápida, basta con volver a pasar las pruebas para saber si sigue haciendo lo mismo.
 
 ### 5 · Una prueba que falla
 

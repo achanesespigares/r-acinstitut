@@ -282,5 +282,5 @@ Con este capítulo se cierra la parte V, y con ella el recorrido por R: de la ca
    })
    ```
 
-   Es una prueba en la **frontera**, como la de `aprobado()` en el capítulo 24: la nota es exactamente 5, y el veredicto depende de que la app use `>=` y no `>`. Además, la nota sale de multiplicar y sumar decimales, $5 \cdot 0.3 + 5 \cdot 0.7$: aquí da 5 exacto, porque `sum()` suma con mucho cuidado, pero con otras operaciones podría quedar a un pelo por debajo (capítulo 1), y la prueba lo descubriría.
+   Es una prueba en la **frontera**, como la de `aprobado()` en el capítulo 24: la nota es exactamente 5, y el veredicto depende de que la app use `>=` y no `>`. Además, la nota sale de multiplicar y sumar decimales, $5 \cdot 0.3 + 5 \cdot 0.7$: aquí da 5 exacto, pero con otros números podría quedar a un pelo por debajo (capítulo 1), y la prueba lo descubriría.
 :::

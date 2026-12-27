@@ -25,7 +25,7 @@ El capítulo anterior terminó con dos preguntas sin una distribución con nombr
 :::{important} La receta de la simulación
 1. **Un experimento.** Escribe el experimento una vez, con números al azar: `sample()` para sortear entre unos valores, `rbinom()`, `rnorm()` o `runif()` para las distribuciones del capítulo anterior.
 2. **Muchas veces.** Repítelo con `replicate(10000, experimento)`. Si el experimento es una sola función `r…()`, basta con pedirle 10 000 números de golpe.
-3. **Contar.** Resume los resultados. La proporción de veces que pasa algo es la media de un vector lógico, `mean(resultados)`, porque `TRUE` cuenta como 1 y `FALSE` como 0 (capítulo 3).
+3. **Contar.** Resume los resultados. La proporción de veces que pasa algo es la media de un vector lógico, `mean(resultados)`, porque `TRUE` cuenta como 1 y `FALSE` como 0 (capítulo 2).
 
 Y antes de empezar, `set.seed()`, para que cualquiera pueda repetir exactamente tus números.
 :::
@@ -151,10 +151,10 @@ ggplot(camino, aes(x = n, y = estimacion)) +
 `cumsum(coincide)` cuenta las coincidencias acumuladas, y al dividir entre `1:10000` sale la estimación tras cada número de clases. El eje horizontal va en escala logarítmica (`scale_x_log10()`), para que se vean bien a la vez las primeras clases y las últimas.
 
 - Con **1** clase, la estimación es 1: esa clase tenía coincidencia, y no hay más información.
-- Con **10**, sale 0.70; con **100**, 0.65, todavía lejos de la respuesta.
-- Con **1000**, 0.707, y con **10 000**, 0.7116, ya muy cerca de la línea granate, la respuesta exacta.
+- Con **10**, sale 0.70; con **100**, 0.66, todavía lejos de la respuesta.
+- Con **1000**, 0.707, y con **10 000**, 0.7117, ya muy cerca de la línea granate, la respuesta exacta.
 
-El error típico de una proporción estimada con $n$ repeticiones es $\sqrt{p(1-p)/n}$. Con $p = 0.7$ y 10 000 repeticiones, sale 0.0046: la diferencia entre 0.7116 y 0.7063 es justo de ese tamaño. Para ganar una cifra decimal más de precisión harían falta un millón de clases.
+El error típico de una proporción estimada con $n$ repeticiones es $\sqrt{p(1-p)/n}$. Con $p = 0.7$ y 10 000 repeticiones, sale 0.0046: la diferencia entre 0.7117 y 0.7063 es justo de ese tamaño. Para ganar una cifra decimal más de precisión harían falta un millón de clases.
 
 ::::{div}
 :class: afondo
@@ -209,7 +209,7 @@ NumPy sortea de una vez una matriz de 10 000 filas, una por clase, y en cada fil
 
 - Las funciones `r` de las **distribuciones** del capítulo anterior son el motor de la simulación, y la simulación permite comprobar sus fórmulas.
 - En los **modelos**, el *bootstrap* dará la incertidumbre de la pendiente de una recta, y se comparará con la que calcula `lm()`.
-- Los bucles del capítulo 4, las funciones del capítulo 5 y la media de un vector lógico del capítulo 3 son exactamente las piezas de una simulación.
+- Los bucles del capítulo 4, las funciones del capítulo 5 y la media de un vector lógico del capítulo 2 son exactamente las piezas de una simulación.
 - Fuera de la estadística, simular es la manera de estudiar lo que no tiene fórmula: colas en un supermercado, epidemias, carteras de inversión, el tráfico de una ciudad.
 
 ## La grieta

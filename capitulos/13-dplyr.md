@@ -162,7 +162,7 @@ pinguinos |>
 
 Da la media de las tres medidas en milímetros para cada especie. `\(x) mean(x, na.rm = TRUE)` es una función sin nombre, escrita en corto: `\(x)` es lo mismo que `function(x)` (capítulo 5).
 
-**Agrupar sin resumir.** `group_by()` seguido de `mutate()` calcula grupo a grupo, pero conserva todas las filas: `group_by(especie) |> mutate(dif = masa_corporal_g - mean(masa_corporal_g))` compara a cada pingüino con la media de **su** especie. Después conviene `ungroup()`, para que los verbos siguientes vuelvan a trabajar con la tabla entera.
+**Agrupar sin resumir.** `group_by()` seguido de `mutate()` calcula grupo a grupo, pero conserva todas las filas: `group_by(especie) |> mutate(dif = masa_corporal_g - mean(masa_corporal_g, na.rm = TRUE))` compara a cada pingüino con la media de **su** especie. Después conviene `ungroup()`, para que los verbos siguientes vuelvan a trabajar con la tabla entera.
 ::::
 
 :::{admonition} La misma idea en tres lenguajes

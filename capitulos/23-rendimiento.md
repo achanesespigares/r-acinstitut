@@ -65,7 +65,7 @@ for (i in 1:n) {
 - En el primer bucle, `crece <- c(crece, i^2)` no añade un elemento al vector que había: **crea uno nuevo**, un elemento más largo, copia en él los anteriores y pone el nuevo al final. El visualizador lo cuenta en cada vuelta: «`crece` se crea de nuevo, un elemento más largo: R copia los 2 elementos anteriores en un vector nuevo y añade 9 al final».
 - En el segundo, `numeric(n)` crea de una vez un vector con cinco ceros. Cada vuelta cambia **una casilla**, sin copiar nada: «Cambia `reserva[2]`: valía 0 y ahora vale 4».
 
-Con cinco elementos no hay diferencia. Pero la versión que crece copia 1 elemento en la primera vuelta, 2 en la segunda, 3 en la tercera… Con $n$ elementos copia en total unos $n^2/2$: con 100 000, unos cinco mil millones de copias. Medido con `bench::mark()`:
+Con cinco elementos no hay diferencia. Pero la versión que crece copia 1 elemento en la segunda vuelta, 2 en la tercera, 3 en la cuarta… Con $n$ elementos copia en total unos $n^2/2$: con 100 000, unos cinco mil millones de copias. Medido con `bench::mark()`:
 
 | Versión | Tiempo, con n = 100 000 | Memoria pedida |
 |---|---|---|
@@ -211,7 +211,7 @@ total = 0.0; for v in x; total += v; end          # rápido, dentro de una funci
 sum(x)                                            # igual de rápido
 ```
 
-R y Python son lenguajes **interpretados**: un bucle se ejecuta paso a paso, y lo rápido es delegar en funciones escritas en C (las de R base, las de NumPy). Julia **compila** cada función a código máquina la primera vez que se usa: allí un bucle bien escrito, dentro de una función, es tan rápido como `sum()`. Es la razón de ser de Julia, y uno de los motivos por los que esta colección tendrá un libro dedicado a él.
+R y Python son lenguajes **interpretados**: un bucle se ejecuta paso a paso, y lo rápido es delegar en funciones escritas en C (las de R base, las de NumPy). Julia **compila** cada función a código máquina la primera vez que se usa: allí un bucle bien escrito, dentro de una función, es tan rápido como `sum()`. Es la razón de ser de Julia, y uno de los motivos por los que esta colección tiene un libro dedicado a él.
 :::
 
 ## Conexiones

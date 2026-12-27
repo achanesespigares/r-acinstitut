@@ -121,7 +121,7 @@ y <- x         # nada: y apunta al mismo sitio
 y[1] <- 99     # tracemem[0x556b2e7c1858 -> 0x556b2e7c17b8]: aquí se copia
 ```
 
-Las direcciones cambian en cada ordenador y en cada sesión. Lo que importa es que la copia aparece en la tercera línea, no en la segunda. Esto explica por qué hacer crecer un vector dentro de un bucle es lento: cada `z <- c(z, nuevo)` crea un vector nuevo y copia todo lo anterior. Por eso en el programa del reciclado `z` se crea entero desde el principio, con `numeric(length(x))`.
+Las direcciones cambian en cada ordenador y en cada sesión. Lo que importa es que la copia aparece en la última línea, no en `y <- x`. Esto explica por qué hacer crecer un vector dentro de un bucle es lento: cada `z <- c(z, nuevo)` crea un vector nuevo y copia todo lo anterior. Por eso en el programa del reciclado `z` se crea entero desde el principio, con `numeric(length(x))`.
 :::
 
 :::{admonition} La misma idea en tres lenguajes
