@@ -39,6 +39,12 @@ jobs:
           mkdir -p _build/html/datos
           cp herramientas/trazar.R _build/html/datos/
           cp -r datos/. _build/html/datos/     # los CSV, los gráficos y las trazas de los visualizadores
+      - name: Edición en inglés, en /en
+        # Un solo código: en/construye.py genera los visualizadores en inglés y construye la web con la
+        # dirección /en. Si el inglés va atrasado, en/publica.py deja un aviso y no para el español.
+        run: |
+          python3 en/publica.py
+          sed -i "s#http://pre.render#${SITIO}/en#g" _build/html/en/sitemap.xml _build/html/en/robots.txt
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./_build/html

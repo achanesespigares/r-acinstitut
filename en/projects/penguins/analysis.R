@@ -4,8 +4,8 @@ library(dplyr)
 source("R/clean.R")
 source("R/sex_difference.R")
 
-raw <- read.csv("data/penguins_raw.csv", check.names = FALSE)
-penguins <- clean_penguins(raw)
+raw_data <- read.csv("data/penguins_raw.csv", check.names = FALSE)
+penguins <- clean_penguins(raw_data)
 write.csv(penguins, "data/penguins.csv", row.names = FALSE, na = "NA")
 
 testthat::test_dir("tests")

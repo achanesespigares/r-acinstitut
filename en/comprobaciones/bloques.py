@@ -5,7 +5,7 @@
 De cada bloque (los que llevan visualizador y los que no) mira si da error, cuántos avisos y qué números escribe: tienen
 que ser los mismos en español y en inglés. No ejecuta los que instalan paquetes, crean carpetas o abren una app.
 """
-import json, os, re, subprocess, sys, tempfile
+import json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
@@ -23,9 +23,12 @@ def bloques(p):
     return [re.sub(r"^" + m[1], "", m[2], flags=re.M) for m in re.finditer(r"^( *)```(?:r|\{code-cell\} r)\n(.*?)^\1```$", t, re.S | re.M)]
 
 
-def corre(lista, donde, locale):
-    with tempfile.TemporaryDirectory() as d:
-        a, b = Path(d) / "a.json", Path(d) / "b.json"
+def corre(lista, datos, locale):
+    with tempfile.TemporaryDirectory() as d:                         # en una carpeta aparte: hay bloques que escriben archivos
+        a, b, donde = Path(d) / "a.json", Path(d) / "b.json", Path(d) / "aqui"
+        (donde / datos.name).mkdir(parents=True)
+        for f in datos.glob("*.csv"):
+            shutil.copy(f, donde / datos.name)
         a.write_text(json.dumps(lista), encoding="utf-8")
         subprocess.run(["Rscript", AQUI / "bloques.R", a, b], cwd=donde, check=True, capture_output=True,
                        env={**os.environ, "LANG": locale, "LC_ALL": locale, "LANGUAGE": locale[:2]})
@@ -41,7 +44,7 @@ for n in elegidos:
     a, b = bloques(ES[n]), bloques(EN[n])
     if len(a) != len(b):
         print(f"✗ {EN[n].name}: {len(a)} bloques en español y {len(b)} en inglés"); malos += 1; continue
-    ra, rb = corre(a, RAIZ, "es_ES.UTF-8"), corre(b, OBRA, "en_US.UTF-8")
+    ra, rb = corre(a, RAIZ / "datos", "es_ES.UTF-8"), corre(b, OBRA / "data", "en_US.UTF-8")
     total += len(a)
     for i, (x, y) in enumerate(zip(ra, rb), 1):
         dif = [k for k in ("estado", "avisos") if x.get(k) != y.get(k)] + (["números"] if numeros(x["salida"]) != numeros(y["salida"]) else [])

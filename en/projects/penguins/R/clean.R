@@ -1,7 +1,7 @@
 # Turns the raw data from Palmer Station into the clean table: short column names,
 # species and sex in one word, and the year instead of the date.
-clean_penguins <- function(raw) {
-  raw |>
+clean_penguins <- function(raw_data) {
+  raw_data |>
     rename(island = Island, bill_length_mm = `Culmen Length (mm)`,
            bill_depth_mm = `Culmen Depth (mm)`, flipper_length_mm = `Flipper Length (mm)`,
            body_mass_g = `Body Mass (g)`) |>

@@ -54,11 +54,11 @@ The column `Sex` has 344 cells: 165 say `FEMALE` and 168, `MALE`. What is in the
 :::
 
 ```{code-cell} r
-raw <- read.csv("data/penguins_raw.csv", check.names = FALSE)
-dim(raw)
-raw$Species[c(1, 153, 277)]
-table(raw$Sex)
-raw$`Date Egg`[1:3]
+raw_data <- read.csv("data/penguins_raw.csv", check.names = FALSE)
+dim(raw_data)
+raw_data$Species[c(1, 153, 277)]
+table(raw_data$Sex)
+raw_data$`Date Egg`[1:3]
 ```
 
 ```{anywidget} ../widgets/traza-r.mjs
@@ -67,7 +67,7 @@ raw$`Date Egg`[1:3]
 
 Four things that will have to be fixed:
 
-- **The column names**, with spaces and with units in parentheses. In the code you have to write them between backticks: `` raw$`Date Egg` ``.
+- **The column names**, with spaces and with units in parentheses. In the code you have to write them between backticks: `` raw_data$`Date Egg` ``.
 - **The species**, with their long name: “Adelie Penguin (Pygoscelis adeliae)”. We want “Adelie”, “Chinstrap” and “Gentoo”.
 - **The sex**, in capital letters and with 11 empty cells. `table()` counts them in a column with no name: `read.csv()` reads an empty cell in a text column as `""`, an empty text, not as `NA`. It is a detail that is better discovered now than halfway through the analysis.
 - **The date** of the first egg, when all we are interested in is the year.
@@ -80,8 +80,8 @@ The cleaning is a pipeline with three steps: change the column names with `renam
 
 ```{code-cell} r
 library(dplyr)
-raw <- read.csv("data/penguins_raw.csv", check.names = FALSE)
-penguins <- raw |>
+raw_data <- read.csv("data/penguins_raw.csv", check.names = FALSE)
+penguins <- raw_data |>
   rename(island = Island, bill_length_mm = `Culmen Length (mm)`,
          bill_depth_mm = `Culmen Depth (mm)`, flipper_length_mm = `Flipper Length (mm)`,
          body_mass_g = `Body Mass (g)`) |>
@@ -111,9 +111,9 @@ The clean table matching the one in the book is an excellent check, but we only 
 
 ```r
 test_that("clean_penguins keeps the rows and renames the categories", {
-  raw <- read.csv("../data/penguins_raw.csv", check.names = FALSE)
-  clean <- clean_penguins(raw)
-  expect_equal(nrow(clean), nrow(raw))
+  raw_data <- read.csv("../data/penguins_raw.csv", check.names = FALSE)
+  clean <- clean_penguins(raw_data)
+  expect_equal(nrow(clean), nrow(raw_data))
   expect_setequal(unique(clean$species), c("Adelie", "Chinstrap", "Gentoo"))
   expect_setequal(unique(clean$sex), c("male", "female", NA))
   expect_true(all(clean$year %in% 2007:2009))
@@ -212,14 +212,14 @@ And `analysis.R` puts it all in a chain: it cleans the data and writes the clean
 The cleaning, on a small scale (species, island, mass and sex), in R with dplyr and in Python with pandas:
 
 ```r
-raw |>
+raw_data |>
   rename(island = Island, body_mass_g = `Body Mass (g)`) |>
   mutate(species = word(Species, 1),
          sex = case_when(Sex == "MALE" ~ "male", Sex == "FEMALE" ~ "female"))
 ```
 
 ```python
-(raw
+(raw_data
   .rename(columns={"Island": "island", "Body Mass (g)": "body_mass_g"})
   .assign(species=lambda d: d["Species"].str.split().str[0],
           sex=lambda d: d["Sex"].map({"MALE": "male", "FEMALE": "female"})))
