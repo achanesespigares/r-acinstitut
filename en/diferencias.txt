@@ -52,3 +52,4 @@ lab.md | texto | «una pista en español» → «a hint in plain words».
 27-shiny.md | texto | 5 · 0.3 + 5 · 0.7 da 5 exacto también con +: el caso delicado es con otros números, no con otras operaciones.
 28-penguin-project.md | texto | Las cajas de machos y hembras no se solapan en ninguna especie, solo los bigotes. «El código de cada nido» es el de cada pingüino.
 29-classroom-project.md | texto | (5 - 3) / 0.4 da 5 exacto: se dice que una cuenta con decimales puede no dar el resultado exacto.
+06-factors.md | texto | Un factor ocupa poco porque cada casilla guarda un entero, no porque la etiqueta se escriba una sola vez: con un vector de textos también pasa (capítulo 23).

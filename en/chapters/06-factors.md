@@ -70,7 +70,7 @@ as.integer(f)
 
 `which(categories == words[i])` gives the position of each category in the list: `"pass"` is at 2, `"fail"` at 1 and `"excellent"` at 3. So `codes` ends up as `2 1 2 3`. When `f` is created, the viewer draws each label with its small number above it and, below, the numbered list of levels: they are the same `2 1 2 3`, as `as.integer(f)` confirms.
 
-That is why factors take up little space: each label is written just once, in the list of levels, even if it is repeated thousands of times in the data.
+That is why factors take up little space: each box stores just a small whole number, even if the label is repeated thousands of times in the data.
 
 ### 3 · A closed list
 
