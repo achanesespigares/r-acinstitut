@@ -16,7 +16,7 @@ Between 2007 and 2009, the ecologist Kristen Gorman and her team at Palmer Stati
 
 :::{admonition} The data for this chapter
 :class: note
-We use the file [`penguins.csv`](https://r.antonychanes.com/en/data/penguins.csv): the penguin data from Palmer Station, as published by the *palmerpenguins* package (Horst, Hill and Gorman). It is in the public domain (CC0 license). Download it and save it in a folder called `data` inside the folder where you work with R. In the book's lab it is already available under that same name.
+We use the file [`penguins.csv`](https://r.antonychanes.com/en/datos/penguins.csv): the penguin data from Palmer Station, as published by the *palmerpenguins* package (Horst, Hill and Gorman). It is in the public domain (CC0 license). Download it and save it in a folder called `data` inside the folder where you work with R. In the book's lab it is already available under that same name.
 :::
 
 ## The question

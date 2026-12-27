@@ -106,3 +106,8 @@ if "--web" in sys.argv:
     shutil.copytree(OBRA / "datos", web)
     shutil.copy(OBRA / "herramientas" / "trazar.R", web)                               # los dos los pide el laboratorio
     shutil.copy(OBRA / "data" / "penguins.csv", web)
+    # las descargas que enlazan los capítulos tienen que estar en la web
+    enlaces = {(c.name, e) for c in (EN / "chapters").glob("*.md")
+               for e in re.findall(r"\(https://[a-z]+\.antonychanes\.com/en/([^)#]+\.\w+)\)", c.read_text(encoding="utf-8"))}
+    if rotos := [f"{c}: {e}" for c, e in sorted(enlaces) if not (web.parent / e).exists()]:
+        raise SystemExit("descargas que no están en la web: " + ", ".join(rotos))
