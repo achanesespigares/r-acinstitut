@@ -117,7 +117,7 @@ In mathematics, the product of matrices is not done box by box. For the matrix p
 :class: afondo
 ### 5 · What lies beneath a matrix
 
-**A matrix is a vector with an attribute.** If you give a vector dimensions, it becomes a matrix:
+**A matrix is a vector with an attribute.** If you give a vector dimensions, it becomes a matrix, without copying anything:
 
 ```r
 v <- 1:6

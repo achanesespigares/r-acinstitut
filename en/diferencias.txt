@@ -21,3 +21,10 @@ lab.md | texto | «una pista en español» → «a hint in plain words».
 17-simulation.md | cifras | La media de un vector lógico (TRUE cuenta como 1) está en el capítulo 2, no en el 3, como dice el original dos veces.
 18-models.md | cifras | Las tres rectas de color del capítulo 15 son las del pico, no las de la aleta y la masa: el apartado 6 y el ejercicio 7 comparan ahora con la recta ajustada solo con los barbijos.
 18-models.md | texto | Ley de Hooke: con el alargamiento frente al peso, la pendiente no es la constante del muelle, sino su inversa; en inglés, «dice lo rígido que es».
+19-environments.md | texto | Se quita «el aviso está en inglés» de los mensajes de dplyr. Igual en los capítulos 13 y 15.
+21-objects.md | texto | «delegado» → la clase president (class president); la clase S4 Alumna → Student.
+22-metaprogramming.md | texto | Apartado 2: se quita el paréntesis que dice que typeof() de un símbolo es "language"; es "symbol" (errata del original).
+23-performance.md | texto | «esta colección tendrá un libro de Julia» → «has»: ya está publicado.
+24-errors-and-testing.md | texto | Los mensajes de testthat son los de la versión 3.3.2, la que hay al traducir (el original se grabó con una anterior): «Test passed with 2 successes».
+24-errors-and-testing.md | texto | Suficiente, bien, notable… → fail, pass, excellent y, donde hacen falta más, fair y good.
+25-quarto-reports.md | texto | El .qmd lleva lang: en y dice Figure y Table; se añade que en la edición en español es lang: es, y dice Figura. El parámetro isla → island, y el archivo informe.qmd → report.qmd.
