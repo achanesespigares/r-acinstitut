@@ -1,0 +1,13 @@
+# herramientas/informe.R · una frase por línea: español⟹inglés.
+sprintf("una tabla de %d %s y %d columnas", nrow(x), if (nrow(x) == 1) "fila" else "filas", ncol(x))⟹sprintf("a table with %d %s and %d columns", nrow(x), if (nrow(x) == 1) "row" else "rows", ncol(x))
+"una función"⟹"a function"
+"un gráfico de ggplot2"⟹"a ggplot2 chart"
+sprintf("una lista de %d %s", length(x), if (length(x) == 1) "elemento" else "elementos")⟹sprintf("a list with %d %s", length(x), if (length(x) == 1) "element" else "elements")
+sprintf("un vector %s de %d elementos", class(x)[1], length(x))⟹sprintf("%s %s vector with %d elements", if (grepl("^[aeiou]", class(x)[1])) "an" else "a", class(x)[1], length(x))
+"un objeto de clase"⟹"an object of class"
+"los parámetros: "⟹"the parameters: "
+>Figura %d<⟹>Figure %d<
+>Tabla %d<⟹>Table %d<
+paste0("Figura ", num⟹paste0("Figure ", num
+<caption>Tabla ⟹<caption>Table 
+" informes"⟹" reports"

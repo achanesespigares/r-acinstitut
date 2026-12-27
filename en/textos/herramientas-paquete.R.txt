@@ -1,0 +1,2 @@
+# herramientas/paquete.R · una frase por línea: español⟹inglés. Lo demás que enseña viene de los guiones (en/scripts).
+" paquetes"⟹" packages"

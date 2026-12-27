@@ -1,0 +1,284 @@
+# widgets/traza-r.mjs · una frase por línea: español⟹inglés. Los trozos son del código fuente tal cual, espacios incluidos.
+# ── La plantilla ──
+=<div class="fila-cas
+<span>Código</span>⟹<span>Code</span>
+aria-label="Paso anterior"⟹aria-label="Previous step"
+>Paso ▶<⟹>Step ▶<
+>Reproducir<⟹>Play<
+>Reiniciar<⟹>Restart<
+title="Pantalla completa para proyectar en clase (tecla F)">Proyectar<⟹title="Full screen, for showing it in class (F key)">Present<
+→ paso · ← atrás · P reproducir · Inicio reiniciar · Esc salir⟹→ step · ← back · P play · Home restart · Esc exit
+<span>Memoria</span><span>en R todo es un vector</span>⟹<span>Memory</span><span>in R everything is a vector</span>
+<span>Consola</span>⟹<span>Console</span>
+<span>Tabla de traza</span>⟹<span>Trace table</span>
+"Falta la traza: ejecuta herramientas/trazar.R sobre este capítulo."⟹"The trace is missing: run herramientas/trazar.R on this chapter."
+Cargando el visualizador…⟹Loading the viewer…
+"No se ha podido cargar el visualizador ("⟹"The viewer could not be loaded ("
+"una fila por línea" : "una fila por vuelta"⟹"one row per line" : "one row per pass"
+"Cada fila es el estado justo después de ejecutar esa línea." : "La fila de cada vuelta se escribe al terminarla."⟹"Each row is the state right after running that line." : "The row for each pass is written when the pass ends."
+# ── Qué es cada objeto ──
+"un modelo lineal (" + code("lm") + "). Por dentro es una lista con los coeficientes, los valores ajustados, los residuos y más; al imprimirlo, R enseña la fórmula y los coeficientes"⟹"a linear model (" + code("lm") + "). Inside, it is a list with the coefficients, the fitted values, the residuals and more; when you print it, R shows the formula and the coefficients"
+"el resultado de una prueba estadística (" + code("htest") + "), con su valor p y su intervalo de confianza"⟹"the result of a statistical test (" + code("htest") + "), with its p-value and its confidence interval"
+"una tabla de frecuencias ("⟹"a frequency table ("
+"código guardado sin ejecutar: una llamada (" + code("call") + "). Se dibuja como un árbol, con la función arriba y sus argumentos colgando"⟹"code stored without being run: a call (" + code("call") + "). It is drawn as a tree, with the function at the top and its arguments hanging from it"
+promesa: "una promesa: el código que se pasó como argumento, que R todavía no ha evaluado. R solo evalúa un argumento cuando la función lo usa; esta lo captura como código y no lo evalúa nunca"⟹promise: "a promise: the code passed as an argument, which R hasn't evaluated yet. R only evaluates an argument when the function uses it; this one captures it as code and never evaluates it"
+"un símbolo (" + code("name") + "): un nombre guardado como tal, sin buscar su valor"⟹"a symbol (" + code("name") + "): a name stored as such, without looking up its value"
+"el generador de una clase R6: el molde. Cada llamada a su " + code("$new()") + " fabrica un objeto nuevo"⟹"the generator of an R6 class: the mold. Each call to its " + code("$new()") + " makes a new object"
+"una función: guarda sus instrucciones, que no se ejecutan hasta que alguien la llame"⟹"a function: it stores its instructions, which don't run until someone calls it"
+# ── Un nombre que no está en el marco ──
+"Programa principal"⟹"Main program"
+", que vale " + esc(v.v[0])⟹", which is " + esc(v.v[0])
+"R necesita " + fuera[0] + ": no está en el marco de la llamada, así que la busca en su entorno padre, " : "R necesita " + fuera.join(" y ") + ": no están en el marco de la llamada, así que los busca en su entorno padre, "⟹"R needs " + fuera[0] + ": it isn't in the call's frame, so R looks for it in its parent environment, " : "R needs " + fuera.join(" and ") + ": they aren't in the call's frame, so R looks for them in its parent environment, "
+"el programa principal, y allí la encuentra." : "el de " + code(m.padre) + ", y allí la encuentra.").replace("la encuentra", fuera.length === 1 ? "la encuentra" : "los encuentra")⟹"the main program, and finds it there." : "that of " + code(m.padre) + ", and finds it there.").replace("finds it", fuera.length === 1 ? "finds it" : "finds them")
+"un objeto de clase " + v.clase[0]⟹"an object of class " + v.clase[0]
+v.el ? "una lista de " + v.el.length + (v.el.length === 1 ? " elemento" : " elementos")⟹v.el ? "a list with " + v.el.length + (v.el.length === 1 ? " element" : " elements")
+# ── La narración: el bucle, las tuberías y los gráficos ──
+"El programa está listo. Pulsa «Paso ▶» para ejecutar la primera línea."⟹"The program is ready. Press “Step ▶” to run the first line."
+"R se detiene en la línea " + p.linea + " con un error" + (p.marcos && p.marcos.length ? ", dentro de "⟹"R stops at line " + p.linea + " with an error" + (p.marcos && p.marcos.length ? ", inside "
+". Lo que viene detrás ya no se ejecuta."⟹". What comes after it isn't run."
+"Vuelta " + p.vuelta + " del <code>for</code>: " + code(v) + " toma el elemento " + p.vuelta + " de " + code(sec) + ", que vale "⟹"Pass " + p.vuelta + " of the <code>for</code>: " + code(v) + " takes element " + p.vuelta + " of " + code(sec) + ", which is "
+"Vuelta " + p.vuelta + " del bucle."⟹"Pass " + p.vuelta + " of the loop."
+"El <code>break</code> ha cortado el bucle" + (p.vuelta ? " en la vuelta " + p.vuelta : "") + ": las vueltas que quedaban ya no se dan y el programa sigue después del bucle."⟹"The <code>break</code> has cut the loop short" + (p.vuelta ? " on pass " + p.vuelta : "") + ": the passes that were left aren't made, and the program goes on after the loop."
+"La condición del <code>while</code> ya es <code>FALSE</code>: el bucle termina" + (p.vuelta ? " después de " + p.vuelta + (p.vuelta === 1 ? " vuelta" : " vueltas") : "") + " y el programa sigue después de él."⟹"The condition of the <code>while</code> is now <code>FALSE</code>: the loop ends" + (p.vuelta ? " after " + p.vuelta + (p.vuelta === 1 ? " pass" : " passes") : "") + " and the program goes on after it."
+"El <code>for</code> ya ha recorrido todos los elementos (" + p.vuelta + (p.vuelta === 1 ? " vuelta" : " vueltas") + "): el programa sigue después del bucle."⟹"The <code>for</code> has gone through all the elements (" + p.vuelta + (p.vuelta === 1 ? " pass" : " passes") + "): the program goes on after the loop."
+"El bucle termina: el programa sigue después de él."⟹"The loop ends: the program goes on after it."
+"Se ejecuta <code>break</code>: R sale del bucle en este mismo momento, sin terminar la vuelta."⟹"<code>break</code> runs: R leaves the loop right away, without finishing the pass."
+"Se ejecuta <code>next</code>: R deja esta vuelta a medias y salta a la siguiente."⟹"<code>next</code> runs: R leaves this pass half done and jumps to the next one."
+"Empieza una tubería de " + p.total + (p.total === 1 ? " etapa" : " etapas") + ". Entra " + code(p.texto) + ": "⟹"A pipeline with " + p.total + (p.total === 1 ? " stage" : " stages") + " begins. What goes in is " + code(p.texto) + ": "
+"Etapa " + p.etapa + " de " + p.total + ": " + code(p.texto) + " recibe lo que sale de la etapa anterior y devuelve "⟹"Stage " + p.etapa + " of " + p.total + ": " + code(p.texto) + " receives what comes out of the previous stage and returns "
+" Es el resultado de la tubería."⟹" It is the result of the pipeline."
+" prepara el lienzo: los datos y qué columna va a cada eje. Todavía no hay nada dibujado; cada capa que se suma con " + code("+") + " añade algo."⟹" sets up the canvas: the data and which column goes on each axis. Nothing has been drawn yet; each layer you add with " + code("+") + " puts something on it."
+"Capa " + p.etapa + " de " + p.total + ": se suma " + code(p.texto) + (hace ? ", que " + hace : "")⟹"Layer " + p.etapa + " of " + p.total + ": we add " + code(p.texto) + (hace ? ", which " + hace : "")
+" El gráfico está completo."⟹" The chart is complete."
+# ── Los errores y los avisos, y quien los atrapa ──
+dentro = M.length ? ", dentro de "⟹dentro = M.length ? ", inside "
+propia.length ? " de clase "⟹propia.length ? " of class "
+"Salta un <b>error</b>" + clase + dentro + ": «" + esc(p.mensaje) + "». R deja de ejecutar todo lo que venía detrás y busca quién lo atrape, de dentro afuera: un " + code("tryCatch()") + " o un " + code("try()") + " que esté esperando. Si nadie lo atrapa, el programa se detiene aquí."⟹"An <b>error</b>" + clase + " is raised" + dentro + ": “" + esc(p.mensaje) + "”. R stops running everything that came after it and looks for someone to catch it, from the inside out: a " + code("tryCatch()") + " or a " + code("try()") + " that is waiting. If nobody catches it, the program stops here."
+"Salta un <b>aviso</b>" + clase + dentro + ": «" + esc(p.mensaje) + "». Un aviso no detiene nada por sí solo: si nadie lo atrapa, el cálculo sigue y R lo enseña en la consola. Pero aquí hay un " + code("tryCatch()") + " esperando un aviso."⟹"A <b>warning</b>" + clase + " is raised" + dentro + ": “" + esc(p.mensaje) + "”. A warning doesn't stop anything by itself: if nobody catches it, the calculation carries on and R shows it in the console. But here there is a " + code("tryCatch()") + " waiting for a warning."
+"el error" : "el aviso"⟹"the error" : "the warning"
+" ve pasar " + que + " y llama al manejador que va en " + code(m.nombre + " =") + (arg ? ", que lo recibe en " + code(arg) : "") + ". Este manejador no deshace nada: cuando termine, " + que + " sigue su camino."⟹" sees " + que + " go by and calls the handler in " + code(m.nombre + " =") + (arg ? ", which receives it in " + code(arg) : "") + ". This handler doesn't undo anything: when it finishes, " + que + " goes on its way."
+" atrapa " + que + ". "⟹" catches " + que + ". "
+"Antes de nada, R deshace las llamadas que se habían quedado a medias (" + llamante.map(x => code(x.llamada)).join(", ") + ": su espacio en la memoria desaparece)"⟹"First of all, R undoes the calls that were left half done (" + llamante.map(x => code(x.llamada)).join(", ") + ": their space in memory disappears)"
+"La expresión que se estaba ejecutando se queda sin terminar"⟹"The expression that was running is left unfinished"
+"; después llama al manejador que va en " + code(m.nombre + " =") + (arg ? ", que recibe " + que + " en su argumento " + code(arg) + ", " + esc(muestra(m.vars[arg])) : "") + ". Lo que devuelva el manejador será lo que devuelva "⟹"; then it calls the handler in " + code(m.nombre + " =") + (arg ? ", which receives " + que + " in its argument " + code(arg) + ", " + esc(muestra(m.vars[arg])) : "") + ". What the handler returns will be what is returned by "
+# ── Las llamadas ──
+" pasa el trabajo al método de la clase siguiente del objeto, " + code(m.nombre + "()") + ", con el mismo argumento. "⟹" passes the work to the method for the object's next class, " + code(m.nombre + "()") + ", with the same argument. "
+" es una función genérica: mira la clase de su argumento y le pasa el trabajo al método de esa clase, "⟹" is a generic function: it looks at the class of its argument and passes the work to the method for that class, "
+", el método por defecto, porque no hay ninguno para esa clase. "⟹", the default method, because there is none for that class. "
+" es una función genérica de R: mira la clase del objeto, " + code(cls) + ", y le pasa el trabajo a su método, "⟹" is one of R's generic functions: it looks at the class of the object, " + code(cls) + ", and passes the work to its method, "
+"Para mostrar el objeto, R llama a " + code(g + "()") + ", que mira su clase, " + code(cls) + ", y encuentra un método propio, "⟹"To show the object, R calls " + code(g + "()") + ", which looks at its class, " + code(cls) + ", and finds a method of its own, "
+(m.nombre === "anónima" ? "Se llama a la función anónima de la línea " + p.linea : "Se llama a " + code(m.llamada)) + ". R le da a la función un espacio propio en la memoria"⟹(m.nombre === "anonymous" ? "The anonymous function on line " + p.linea + " is called" : code(m.llamada) + " is called") + ". R gives the function a space of its own in memory"
+", con sus argumentos: " + args.map(a => code(a) + " vale " + esc(muestra(m.vars[a])))⟹", with its arguments: " + args.map(a => code(a) + " is " + esc(muestra(m.vars[a])))
+". El programa salta a la función" + (m.desde ? " y la línea " + m.desde + " se queda esperando el resultado."⟹". The program jumps to the function" + (m.desde ? " and line " + m.desde + " is left waiting for the result."
+" Si la función usa un nombre que no está en su espacio, R lo busca en su entorno padre: "⟹" If the function uses a name that isn't in its space, R looks for it in its parent environment: "
+"el programa principal, donde se definió la función."⟹"the main program, where the function was defined."
+/^objeto nº/⟹/^object no\./
+"el del " + m.padre + ", el objeto al que pertenece este método. Allí está " + code("self") + ", el propio objeto: con " + code("self$") + " el método lee y cambia sus campos."⟹"that of " + m.padre + ", the object this method belongs to. That is where " + code("self") + " is, the object itself: with " + code("self$") + " the method reads and changes its fields."
+"el de " + code(m.padre) + ", la llamada donde nació la función. Esa llamada ya terminó, pero su entorno sigue vivo porque la función lo recuerda."⟹"that of " + code(m.padre) + ", the call where the function was born. That call has already finished, but its environment is still alive because the function remembers it."
+"el de " + code(m.padre) + ", la llamada donde se definió la función."⟹"that of " + code(m.padre) + ", the call where the function was defined."
+"El manejador " + code(p.funcion) + " termina y devuelve " + code(p.valor) + ": es el valor de todo el " + code("tryCatch()") + ". El programa sigue en la línea " + p.desde + " como si nada hubiera fallado."⟹"The handler " + code(p.funcion) + " finishes and returns " + code(p.valor) + ": it is the value of the whole " + code("tryCatch()") + ". The program goes on at line " + p.desde + " as if nothing had failed."
+"Antes de salir, el " + code("finally") + " del " + code("tryCatch()") + " escribe en la consola " + code(txt) + ": se ejecuta siempre, haya habido error o no. "⟹"Before leaving, the " + code("finally") + " of the " + code("tryCatch()") + " writes " + code(txt) + " in the console: it always runs, whether there has been an error or not. "
+code(p.funcion) + " termina y devuelve " + code(p.valor) + ", y el programa vuelve a la línea "⟹code(p.funcion) + " finishes and returns " + code(p.valor) + ", and the program goes back to line "
+(p.funcion === "anónima" ? "La función anónima" : code(p.funcion)) + " termina y devuelve una función, " + code(p.valor) + ". Esta vez su espacio en la memoria no desaparece: la función que devuelve nació ahí dentro y lo recuerda, con sus variables. El programa vuelve a la línea "⟹(p.funcion === "anonymous" ? "The anonymous function" : code(p.funcion)) + " finishes and returns a function, " + code(p.valor) + ". This time its space in memory doesn't disappear: the function it returns was born in there and remembers it, with its variables. The program goes back to line "
+(p.funcion === "anónima" ? "La función anónima" : code(p.funcion)) + (p.valor === "NULL" ? " termina sin devolver nada útil (" + code("NULL") + ")" : " termina y devuelve " + code(p.valor)) + ". Su espacio en la memoria desaparece, con todas sus variables, y el programa vuelve a la línea " + p.desde + ", que usa ese resultado."⟹(p.funcion === "anonymous" ? "The anonymous function" : code(p.funcion)) + (p.valor === "NULL" ? " finishes without returning anything useful (" + code("NULL") + ")" : " finishes and returns " + code(p.valor)) + ". Its space in memory disappears, with all its variables, and the program goes back to line " + p.desde + ", which uses that result."
+# ── Las condiciones ──
+"Se comprueba " + code(p.cond.texto) + (p.cond.valores !== p.cond.texto ? ": con los valores de ahora, " + code(p.cond.valores) : "") + ", que es " + code(p.cond.valor) + ". Pero "⟹"R checks " + code(p.cond.texto) + (p.cond.valores !== p.cond.texto ? ": with the values it has now, " + code(p.cond.valores) : "") + ", which is " + code(p.cond.valor) + ". But "
+"un <code>while</code>" : "un <code>if</code>") + " necesita " + code("TRUE") + " o " + code("FALSE") + ": con " + code(p.cond.valor) + " no sabe por dónde seguir."⟹"a <code>while</code>" : "an <code>if</code>") + " needs " + code("TRUE") + " or " + code("FALSE") + ": with " + code(p.cond.valor) + " it doesn't know where to go."
+"Se comprueba " + code(p.cond.texto) + (p.cond.valores !== p.cond.texto ? ": con los valores de ahora, " + code(p.cond.valores) : "") + ", que es " + code(p.cond.valor) + ". " +⟹"R checks " + code(p.cond.texto) + (p.cond.valores !== p.cond.texto ? ": with the values it has now, " + code(p.cond.valores) : "") + ", which is " + code(p.cond.valor) + ". " +
+"El <code>while</code> da otra vuelta." : "El <code>while</code> se detiene."⟹"The <code>while</code> makes another pass." : "The <code>while</code> stops."
+"Se entra en el bloque del <code>if</code>." : "Se salta el bloque del <code>if</code>"⟹"The program goes into the <code>if</code> block." : "The program skips the <code>if</code> block"
+" y se va al <code>else</code>."⟹" and goes to the <code>else</code>."
+# ── try(), warning() y on.exit() ──
+" atrapa el error" + (deshechas.length ? ": R deshace " + deshechas.map(x => code(x.llamada)).join(", ") + ", que se queda a medias" : "")⟹" catches the error" + (deshechas.length ? ": R undoes " + deshechas.map(x => code(x.llamada)).join(", ") + ", which is left half done" : "")
+", escribe el error en la consola y, en lugar de detener el programa, devuelve un objeto de clase "⟹", writes the error in the console and, instead of stopping the program, returns an object of class "
+" no termina: dentro salta un error"⟹" doesn't finish: an error is raised inside"
+", y lo atrapa " + code("expect_error()") + ", que comprueba justamente que la función se pare, y con qué mensaje." : ", y lo atrapa quien esperaba fuera."⟹", and it is caught by " + code("expect_error()") + ", which checks precisely that the function stops, and with what message." : ", and it is caught by whoever was waiting outside."
+" lanza el aviso. Esta vez no llega a la consola: lo recoge "⟹" raises the warning. This time it doesn't reach the console: it is picked up by "
+", que comprueba justamente que el aviso llegue, y con qué mensaje." : "quien ha llamado a la función."⟹", which checks precisely that the warning arrives, and with what message." : "whoever called the function."
+" apunta algo para hacer al salir de la función: " + code(m[1]) + ". Todavía no se ejecuta; se ejecutará cuando la función termine, tanto si termina bien como si sale por un error."⟹" notes down something to do when the function is left: " + code(m[1]) + ". It doesn't run yet; it will run when the function ends, whether it ends well or because of an error."
+# ── Qué ha cambiado: tablas y matrices ──
+" y $1"⟹" and $1"
+(b.nf === 1 ? " fila" : " filas") + " y " + b.cols.length + (b.cols.length === 1 ? " columna" : " columnas")⟹(b.nf === 1 ? " row" : " rows") + " and " + b.cols.length + (b.cols.length === 1 ? " column" : " columns")
+"Se crea " + code(n) + ", " + (b.tibble ? "un tibble (un data frame a la manera del tidyverse)" : "un data frame") + " de " + forma⟹code(n) + " is created, " + (b.tibble ? "a tibble (a data frame the tidyverse way)" : "a data frame") + " with " + forma
+". Cada columna es un vector con su propio tipo."⟹". Each column is a vector with its own type."
+" gana " + (nuevas.length === 1 ? "la columna " : "las columnas ")⟹" gains " + (nuevas.length === 1 ? "the column " : "the columns ")
+" pierde " + (idas.length === 1 ? "la columna " : "las columnas ")⟹" loses " + (idas.length === 1 ? "the column " : "the columns ")
+" pasa de " + a.nf + " a " + b.nf + (b.nf === 1 ? " fila." : " filas.")⟹" goes from " + a.nf + " to " + b.nf + (b.nf === 1 ? " row." : " rows.")
+"Las filas de " + code(n) + " cambian de orden."⟹"The rows of " + code(n) + " change order."
+"Cambia " + code(n + "$" + c.nombre + "[" + (k + 1) + "]") + ": valía " + esc(ca.v.v[k]) + " y ahora vale "⟹code(n + "$" + c.nombre + "[" + (k + 1) + "]") + " changes: it was " + esc(ca.v.v[k]) + " and now it is "
+"una matriz de " + b.d[0] + (b.d[0] === 1 ? " fila" : " filas") + " y " + b.d[1] + (b.d[1] === 1 ? " columna" : " columnas")⟹"a matrix with " + b.d[0] + (b.d[0] === 1 ? " row" : " rows") + " and " + b.d[1] + (b.d[1] === 1 ? " column" : " columns")
+"un array de " + b.d.join(" × ")⟹"an array of " + b.d.join(" × ")
+"Se crea " + code(n) + ", " + desc + "."⟹code(n) + " is created, " + desc + "."
+" cambia de forma: ahora es "⟹" changes shape: it is now "
+"Cambia " + code(n + pos(camb[0])) + ": valía " + esc(a.v[camb[0]]) + " y ahora vale "⟹code(n + pos(camb[0])) + " changes: it was " + esc(a.v[camb[0]]) + " and now it is "
+"Cambian " + camb.length + " casillas de " + code(n) + "."⟹camb.length + " boxes of " + code(n) + " change."
+# ── Qué ha cambiado: objetos y listas ──
+"Se crea " + code(n) + ", pero no es una copia: apunta al mismo objeto nº " + b.ref + " que " + code(otro) + ". Lo que le pase a uno, lo verá el otro."⟹code(n) + " is created, but it isn't a copy: it points to the same object no. " + b.ref + " as " + code(otro) + ". Whatever happens to one, the other will see it."
+"Se crea " + code(n) + ", un objeto R6 de clase " + code(b.clase[0]) + ", el objeto nº " + b.ref + ". A diferencia de una lista, no se copia nunca: quien lo tenga, tiene el mismo objeto."⟹code(n) + " is created, an R6 object of class " + code(b.clase[0]) + ", object no. " + b.ref + ". Unlike a list, it is never copied: whoever has it has the same object."
+"Se crea " + code(n) + ", un objeto de clase " + b.clase.map(code).join(" y ") + ". Por dentro es una lista con "⟹code(n) + " is created, an object of class " + b.clase.map(code).join(" and ") + ". Inside, it is a list with "
+", con la etiqueta de su clase encima."⟹", with the label of its class on top."
+"Se crea " + code(n) + ", una lista " + (b.el.length === 1 ? "con un solo elemento"⟹code(n) + " is created, a list " + (b.el.length === 1 ? "with a single element"
+"de " + b.el.length + " elementos" + (lista ? ": " + lista : "") + ". Cada uno puede ser de un tipo distinto."⟹"with " + b.el.length + " elements" + (lista ? ": " + lista : "") + ". Each one can be of a different type."
+" gana " + nuevos.map(x => code(x)).join(" y ") + ": ahora tiene " + b.el.length + (b.el.length === 1 ? " elemento." : " elementos.")⟹" gains " + nuevos.map(x => code(x)).join(" and ") + ": now it has " + b.el.length + (b.el.length === 1 ? " element." : " elements.")
+" pierde " + idos.map(x => code(x)).join(" y ") + ": ahora tiene " + b.el.length + (b.el.length === 1 ? " elemento." : " elementos.")⟹" loses " + idos.map(x => code(x)).join(" and ") + ": now it has " + b.el.length + (b.el.length === 1 ? " element." : " elements.")
+" recibe la clase " + b.clase.map(code).join(" y ") + ". Sus datos no cambian, pero ahora es un objeto de esa clase: las funciones genéricas, como " + code("print()") + ", lo tratarán según ella."⟹" is given the class " + b.clase.map(code).join(" and ") + ". Its data doesn't change, but now it is an object of that class: generic functions, such as " + code("print()") + ", will treat it accordingly."
+" pierde su clase: vuelve a ser una lista corriente."⟹" loses its class: it is an ordinary list again."
+"Cambia " + code(ruta + (ev.v.length > 1 ? "[" + (camb[0] + 1) + "]" : "")) + ": valía " + esc(av.v[camb[0]]) + " y ahora vale "⟹code(ruta + (ev.v.length > 1 ? "[" + (camb[0] + 1) + "]" : "")) + " changes: it was " + esc(av.v[camb[0]]) + " and now it is "
+"Cambia " + code(ruta) + "."⟹code(ruta) + " changes."
+# ── Qué ha cambiado: vectores, fechas y factores ──
+"Se crea " + code(n) + ", una fecha (" + code("Date") + "). Por dentro es un número, " + esc(b.k[0]) + ": los días que han pasado desde el 1 de enero de 1970."⟹code(n) + " is created, a date (" + code("Date") + "). Inside, it is a number, " + esc(b.k[0]) + ": the days that have gone by since January 1, 1970."
+"Se crea " + code(n) + ", un vector de " + b.v.length + " fechas (" + code("Date") + "). Por dentro, cada fecha es un número: los días que han pasado desde el 1 de enero de 1970 (el número pequeño de cada casilla)."⟹code(n) + " is created, a vector of " + b.v.length + " dates (" + code("Date") + "). Inside, each date is a number: the days that have gone by since January 1, 1970 (the small number in each box)."
+"Se crea " + code(n) + ", una diferencia de tiempos (" + code("difftime") + ") medida "⟹code(n) + " is created, a time difference (" + code("difftime") + ") measured "
+days: "en días", weeks: "en semanas", hours: "en horas", mins: "en minutos", secs: "en segundos"⟹days: "in days", weeks: "in weeks", hours: "in hours", mins: "in minutes", secs: "in seconds"
+|| "en " + b.u⟹|| "in " + b.u
+"Se crea " + code(n) + ", un factor de " + (b.v.length === 1 ? "un elemento" : longitud(b) + " elementos") + " con " + b.niveles.length + " niveles" + (b.ord ? " ordenados" : "") + ". Por dentro guarda un número en cada casilla, el de su nivel (el número pequeño de cada casilla)."⟹code(n) + " is created, a factor with " + (b.v.length === 1 ? "one element" : longitud(b) + " elements") + " and " + b.niveles.length + (b.ord ? " ordered" : "") + " levels. Inside, it stores a number in each box, the one for its level (the small number in each box)."
+"Se crea " + code(n) + ", que vale " + code("NULL") + ": un vector vacío, sin ningún elemento."⟹code(n) + " is created, and it is " + code("NULL") + ": an empty vector, with no elements."
+"Se crea " + code(n) + (b.v ? ", un vector " + code(b.t) + " de " + (longitud(b) === 1 ? "un elemento" : longitud(b).toLocaleString("es-ES") + " elementos") + (b.nv ? ". Aquí se ven los " + b.v.length + " primeros" : "") : OTROS[b.t] ? ", " + OTROS[b.t] + (b.ent ? ". Además, recuerda el entorno donde nació, el de " + code(b.ent) : "") : ", de tipo " + code(b.t))⟹code(n) + " is created" + (b.v ? (/^[aeiou]/.test(b.t) ? ", an " : ", a ") + code(b.t) + " vector with " + (longitud(b) === 1 ? "one element" : longitud(b).toLocaleString("en-US") + " elements") + (b.nv ? ". Here you see the first " + b.v.length : "") : OTROS[b.t] ? ", " + OTROS[b.t] + (b.ent ? ". It also remembers the environment where it was born, that of " + code(b.ent) : "") : ", of type " + code(b.t))
+" recibe nombres: "⟹" is given names: "
+". Los valores no cambian; ahora cada casilla se puede pedir por su nombre."⟹". The values don't change; now you can ask for each box by its name."
+"Cambia " + code(n + "[" + pos(camb[0]) + "]") + ": valía " + esc(a.v[camb[0]]) + " y ahora vale "⟹code(n + "[" + pos(camb[0]) + "]") + " changes: it was " + esc(a.v[camb[0]]) + " and now it is "
+code(n) + " valía " + esc(a.v[0]) + " y ahora vale "⟹code(n) + " was " + esc(a.v[0]) + " and now it is "
+"Cambian " + camb.length + " elementos de " + code(n) + "."⟹camb.length + " elements of " + code(n) + " change."
+" se crea de nuevo, un elemento más largo: R " + (a.v.length ? "copia " + (a.v.length === 1 ? "el elemento anterior" : "los " + a.v.length + " elementos anteriores") + " en un vector nuevo y añade " : "pone ")⟹" is created again, one element longer: R " + (a.v.length ? "copies " + (a.v.length === 1 ? "the previous element" : "the previous " + a.v.length + " elements") + " into a new vector and adds " : "puts ")
+" al final. Ahora tiene " + b.v.length + (b.v.length === 1 ? " elemento." : " elementos.")⟹" at the end. Now it has " + b.v.length + (b.v.length === 1 ? " element." : " elements.")
+code(n) + " cambia" + (b.arbol ? ": ahora guarda el código " + code(b.r) + "." : b.v ? ": ahora tiene " + longitud(b).toLocaleString("es-ES") + (longitud(b) === 1 ? " elemento." : " elementos.") : ".")⟹code(n) + " changes" + (b.arbol ? ": now it stores the code " + code(b.r) + "." : b.v ? ": now it has " + longitud(b).toLocaleString("en-US") + (longitud(b) === 1 ? " element." : " elements.") : ".")
+# ── La flecha doble y los objetos R6 ──
+"Cambia " + code(n) + " en el entorno de " + code(mp.padre) + ": valía " + esc(a.v[0]) + " y ahora vale "⟹code(n) + " changes in the environment of " + code(mp.padre) + ": it was " + esc(a.v[0]) + " and now it is "
+"Cambia " + code(n) + " en el entorno de " + code(mp.padre) + "."⟹code(n) + " changes in the environment of " + code(mp.padre) + "."
+" La flecha doble " + code("<<-") + " no crea una variable local: busca " + code(n) + " en los entornos padre y la cambia allí, donde sigue guardada para la próxima llamada."⟹" The double arrow " + code("<<-") + " doesn't create a local variable: it looks for " + code(n) + " in the parent environments and changes it there, where it stays stored for the next call."
+" La flecha doble " + code("<<-") + " no crea una variable local: busca " + code(n) + " en los entornos padre y la cambia allí."⟹" The double arrow " + code("<<-") + " doesn't create a local variable: it looks for " + code(n) + " in the parent environments and changes it there."
+"Cambia el objeto nº " + b.ref + (camp⟹"Object no. " + b.ref + " changes" + (camp
+": su campo " + code(camp.nombre) + " valía " + esc(a.el.find(x => x.nombre === camp.nombre).v.v[0]) + " y ahora vale "⟹": its field " + code(camp.nombre) + " was " + esc(a.el.find(x => x.nombre === camp.nombre).v.v[0]) + " and now it is "
+" Se ve el cambio en " + noms.map(code).join(" y ") + " a la vez, porque son el mismo objeto."⟹" You see the change in " + noms.map(code).join(" and ") + " at the same time, because they are the same object."
+"Cambia " + code(n) + " en el programa principal: valía " + esc(a.v[0]) + " y ahora vale "⟹code(n) + " changes in the main program: it was " + esc(a.v[0]) + " and now it is "
+(a ? "Cambia " : "Se crea ") + code(n) + " en el programa principal."⟹code(n) + (a ? " changes" : " is created") + " in the main program."
+# ── La consola y lo demás ──
+"varias líneas"⟹"several lines"
+"Escribir solo " + code(linea) + " hace que R muestre su valor en la consola: "⟹"Writing just " + code(linea) + " makes R show its value in the console: "
+" El <code>[1]</code> del principio indica que la fila empieza en el elemento 1."⟹" The <code>[1]</code> at the beginning says that the row starts at element 1."
+"R escribe en la consola " + muestra1 + "."⟹"R writes " + muestra1 + " in the console."
+"Se carga el paquete " + code(m[1]) + ": desde ahora, sus funciones se pueden usar en el programa."⟹"The package " + code(m[1]) + " is loaded: from now on, you can use its functions in the program."
+"R dibuja el gráfico."⟹"R draws the chart."
+"Y R da un <b>aviso</b>: el cálculo se hace, pero algo no encaja."⟹"And R gives a <b>warning</b>: the calculation is done, but something doesn't add up."
+"El gráfico terminado." : "La tubería ha terminado."⟹"The finished chart." : "The pipeline has finished."
+"Se ejecuta la línea " + p.linea + "."⟹"Line " + p.linea + " runs."
+… y ' + (v.nv - v.v.length).toLocaleString("es-ES") + ' más</span>⟹… and ' + (v.nv - v.v.length).toLocaleString("en-US") + ' more</span>
+"(vacío)"⟹"(empty)"
+# ── Las cabeceras y los dibujos ──
+v.nf.toLocaleString("es-ES") + (v.nf === 1 ? " fila" : " filas") + " × " + v.cols.length + (v.cols.length === 1 ? " columna" : " columnas")⟹v.nf.toLocaleString("en-US") + (v.nf === 1 ? " row" : " rows") + " × " + v.cols.length + (v.cols.length === 1 ? " column" : " columns")
+>agrupada por ⟹>grouped by 
+(v.ngrupos === 1 ? " grupo" : " grupos")⟹(v.ngrupos === 1 ? " group" : " groups")
+" (filas × columnas)" : " (filas × columnas × capas)"⟹" (rows × columns)" : " (rows × columns × layers)"
+"objeto nº " + v.ref + " · por referencia"⟹"object no. " + v.ref + " · by reference"
+v.el ? v.el.length + (v.el.length === 1 ? " elemento" : " elementos")⟹v.el ? v.el.length + (v.el.length === 1 ? " element" : " elements")
+"longitud " + (v.nv || v.v.length).toLocaleString("es-ES")⟹"length " + (v.nv || v.v.length).toLocaleString("en-US")
+(v.niveles.length === 1 ? " nivel" : " niveles") + (v.ord ? ", ordenados" : "")⟹(v.niveles.length === 1 ? " level" : " levels") + (v.ord ? ", ordered" : "")
+<span class="tipo clase">clase ⟹<span class="tipo clase">class 
+Lista vacía.⟹Empty list.
+"(0), vacío"⟹"(0), empty"
+<span class="que">niveles</span>⟹<span class="que">levels</span>
+>recuerda el entorno de ⟹>remembers the environment of 
+… y ' + (v.nf - mostradas).toLocaleString("es-ES") + " filas más</td>⟹… and ' + (v.nf - mostradas).toLocaleString("en-US") + " more rows</td>
+# ── Qué hace cada capa de ggplot2 ──
+". Su " + code("aes()") + " conecta columnas de la tabla con propiedades del dibujo"⟹". Its " + code("aes()") + " connects columns of the table with properties of the drawing"
+"dibuja un punto por cada fila de la tabla"⟹"draws one point for each row of the table"
+"dibuja un punto por fila, movido un poco al azar para que no se tapen unos a otros"⟹"draws one point per row, moved a little at random so that they don't cover each other"
+"une los puntos con una línea, en el orden del eje horizontal"⟹"joins the points with a line, in the order of the horizontal axis"
+"cuenta cuántas filas hay de cada valor y dibuja una barra para cada uno"⟹"counts how many rows there are of each value and draws a bar for each one"
+"dibuja una barra por fila, con la altura que ya trae la tabla"⟹"draws one bar per row, with the height the table already gives"
+"reparte los valores en intervalos y levanta una barra en cada uno, en escala de densidad: el área de todas las barras juntas vale 1"⟹"splits the values into intervals and raises a bar on each one, on a density scale: the area of all the bars together is 1"
+"reparte los valores en intervalos y levanta una barra en cada uno, tan alta como los valores que caen dentro"⟹"splits the values into intervals and raises a bar on each one, as tall as the number of values that fall inside"
+"dibuja una curva suave con la forma de la distribución"⟹"draws a smooth curve with the shape of the distribution"
+"dibuja una caja por grupo: la raya de dentro es la mediana y la caja abarca la mitad central de los datos"⟹"draws one box per group: the line inside is the median and the box covers the middle half of the data"
+"calcula la recta que mejor se ajusta a los puntos y la dibuja, con una banda gris de incertidumbre"⟹"calculates the line that best fits the points and draws it, with a gray band of uncertainty"
+"dibuja una curva que resume la tendencia de los puntos"⟹"draws a curve that sums up the trend of the points"
+"traza una línea horizontal de referencia"⟹"draws a horizontal reference line"
+"traza una línea vertical de referencia"⟹"draws a vertical reference line"
+"escribe un texto en cada punto"⟹"writes a text at each point"
+"cambia los títulos de los ejes y de la leyenda, sin tocar ningún dato"⟹"changes the titles of the axes and the legend, without touching any data"
+"parte el gráfico en paneles, uno por cada valor de la variable"⟹"splits the chart into panels, one for each value of the variable"
+"parte el gráfico en una rejilla de paneles"⟹"splits the chart into a grid of panels"
+"intercambia los ejes"⟹"swaps the axes"
+"pone un título al gráfico"⟹"gives the chart a title"
+"dibuja la curva de una función encima del gráfico"⟹"draws the curve of a function on top of the chart"
+"coloca cada dato frente al valor que le tocaría si la distribución fuera normal"⟹"places each piece of data against the value it would have if the distribution were normal"
+"traza la recta de referencia: si los datos fueran normales, los puntos caerían sobre ella"⟹"draws the reference line: if the data were normal, the points would fall on it"
+"cambia la escala: cómo se traduce una columna a posición, color o tamaño"⟹"changes the scale: how a column is translated into position, color or size"
+"cambia el aspecto (fondo, letra, rejilla) sin tocar los datos"⟹"changes the look (background, lettering, grid) without touching the data"
+"cambia el sistema de coordenadas"⟹"changes the coordinate system"
+# ── El resumen de un valor ──
+return "algo"⟹return "something"
+"una tabla de " + v.nf.toLocaleString("es-ES") + (v.nf === 1 ? " fila" : " filas") + " y " + v.cols.length + (v.cols.length === 1 ? " columna" : " columnas")⟹"a table with " + v.nf.toLocaleString("en-US") + (v.nf === 1 ? " row" : " rows") + " and " + v.cols.length + (v.cols.length === 1 ? " column" : " columns")
+", agrupada por " + v.grupos.map(code).join(" y ")⟹", grouped by " + v.grupos.map(code).join(" and ")
+"): las filas no cambian, pero desde aquí cada verbo trabaja grupo a grupo"⟹"): the rows don't change, but from here on each verb works group by group"
+return "un gráfico"⟹return "a chart"
+return "un modelo lineal"⟹return "a linear model"
+return "una matriz de " + v.d.join(" × ")⟹return "a matrix of " + v.d.join(" × ")
+return "una lista de " + v.el.length + (v.el.length === 1 ? " elemento" : " elementos")⟹return "a list with " + v.el.length + (v.el.length === 1 ? " element" : " elements")
+"el valor " + code(v.v[0]) : "un vector " + code(v.t) + " de " + (v.nv || v.v.length).toLocaleString("es-ES") + " elementos"⟹"the value " + code(v.v[0]) : (/^[aeiou]/.test(v.t) ? "an " : "a ") + code(v.t) + " vector with " + (v.nv || v.v.length).toLocaleString("en-US") + " elements"
+"un valor de tipo " + code(v.t)⟹"a value of type " + code(v.t)
+"Gráfico por capas · capa " : "Tubería · etapa ") + p.etapa + " de " + p.total⟹"Chart in layers · layer " : "Pipeline · stage ") + p.etapa + " of " + p.total
+alt="El gráfico después de esta capa"⟹alt="The chart after this layer"
+Lo que sale de esta etapa⟹What comes out of this stage
+# ── La memoria ──
+alt="El gráfico que dibuja esta línea"⟹alt="The chart this line draws"
+Todavía no hay ninguna variable.⟹There are no variables yet.
+<span class="tz-ambito">Programa principal</span>⟹<span class="tz-ambito">Main program</span>
+Sin variables.⟹No variables.
+"llamada en curso" : "esperando a " + esc(M[i + 1].nombre)⟹"running now" : "waiting for " + esc(M[i + 1].nombre)
+>entorno padre: <⟹>parent environment: <
+>entorno padre · <⟹>parent environment · <
+"</b> · la llamada ya terminó, pero " + esc(m.nombre) + " lo recuerda</span>"⟹"</b> · the call has already finished, but " + esc(m.nombre) + " remembers it</span>"
+<span class="devuelve">devuelve ⟹<span class="devuelve">returns 
+<b>Aviso de R</b>⟹<b>R warning</b>
+<b>Error de R</b>⟹<b>R error</b>
+"Salta un error" : "Salta un aviso"⟹"An error is raised" : "A warning is raised"
+<span class="origen">en ⟹<span class="origen">in 
+"línea " + lineaVis⟹"line " + lineaVis
+"paso " + k + " de " + (P.length - 1)⟹"step " + k + " of " + (P.length - 1)
+"Reproducir"⟹"Play"
+"Pausa"⟹"Pause"
+"Salir de la proyección" : "Proyectar"⟹"Exit full screen" : "Present"
+# ── El laboratorio ──
+"acinstitut-laboratorio-r"⟹"acinstitut-lab-r-en"
+{ nombre: "Vectorizar", codigo: 'notas <- c(4.2, 7, 3.5, 8)\nsubidas <- notas + 0.5\naprobado <- subidas >= 5\nsum(aprobado)' }⟹{ nombre: "Working on the whole vector", codigo: 'grades <- c(4.2, 7, 3.5, 8)\nraised <- grades + 0.5\npassed <- raised >= 5\nsum(passed)' }
+nombre: "El reciclado"⟹nombre: "Recycling"
+{ nombre: "Sumar con un for", codigo: 'notas <- c(7, 4, 9, 6)\ntotal <- 0\nfor (k in seq_along(notas)) {\n  total <- total + notas[k]\n}\ntotal / length(notas)' }⟹{ nombre: "Adding up with a for", codigo: 'grades <- c(7, 4, 9, 6)\ntotal <- 0\nfor (k in seq_along(grades)) {\n  total <- total + grades[k]\n}\ntotal / length(grades)' }
+{ nombre: "Un while que cuenta", codigo: 'n <- 1\npasos <- 0\nwhile (n < 100) {\n  n <- n * 3\n  pasos <- pasos + 1\n}\npasos' }⟹{ nombre: "A while that counts", codigo: 'n <- 1\nsteps <- 0\nwhile (n < 100) {\n  n <- n * 3\n  steps <- steps + 1\n}\nsteps' }
+{ nombre: "Una función", codigo: 'iva <- function(precio, tipo = 0.21) {\n  impuesto <- precio * tipo\n  precio + impuesto\n}\np <- iva(100)\nq <- iva(50, tipo = 0.10)\np + q' }⟹{ nombre: "A function", codigo: 'add_vat <- function(price, rate = 0.21) {\n  tax <- price * rate\n  price + tax\n}\np <- add_vat(100)\nq <- add_vat(50, rate = 0.10)\np + q' }
+nombre: "Recursión"⟹nombre: "Recursion"
+{ nombre: "Una lista", codigo: 'alumno <- list(nombre = "Marta", notas = c(7, 8.5, 6))\nalumno$notas[2] <- 9\nalumno$grupo <- "1ºB"\nmedia <- mean(alumno$notas)\nstr(alumno)' }⟹{ nombre: "A list", codigo: 'student <- list(name = "Marta", grades = c(7, 8.5, 6))\nstudent$grades[2] <- 9\nstudent$group <- "1B"\naverage <- mean(student$grades)\nstr(student)' }
+{ nombre: "Una tabla", codigo: 'clase <- data.frame(\n  nombre = c("Marta", "Pau", "Sara"),\n  nota = c(7.2, 4.1, 9.5)\n)\nclase$aprobado <- clase$nota >= 5\nmejores <- clase[order(clase$nota, decreasing = TRUE), ]\nmean(clase$nota)' }⟹{ nombre: "A table", codigo: 'students <- data.frame(\n  name = c("Marta", "Pau", "Sara"),\n  grade = c(7.2, 4.1, 9.5)\n)\nstudents$passed <- students$grade >= 5\nbest <- students[order(students$grade, decreasing = TRUE), ]\nmean(students$grade)' }
+{ nombre: "Limpiar textos", codigo: 'nombres <- c("marta", "MARTA ", " Pau")\nx <- trimws(nombres)\nlimpios <- paste0(toupper(substr(x, 1, 1)), tolower(substr(x, 2, nchar(x))))\nunique(limpios)' }⟹{ nombre: "Cleaning texts", codigo: 'names <- c("marta", "MARTA ", " Pau")\nx <- trimws(names)\nclean <- paste0(toupper(substr(x, 1, 1)), tolower(substr(x, 2, nchar(x))))\nunique(clean)' }
+{ nombre: "Fechas", codigo: 'entregas <- as.Date(c("2024-10-15", "2024-11-04", "2024-12-20"))\nhoy <- as.Date("2024-11-01")\nfaltan <- as.integer(entregas - hoy)\nentregas[faltan >= 0]' }⟹{ nombre: "Dates", codigo: 'due_dates <- as.Date(c("2024-10-15", "2024-11-04", "2024-12-20"))\ntoday <- as.Date("2024-11-01")\ndays_left <- as.integer(due_dates - today)\ndue_dates[days_left >= 0]' }
+{ nombre: "Leer datos", codigo: 'pinguinos <- read.csv("datos/pinguinos.csv")\ndim(pinguinos)\nsummary(pinguinos$masa_corporal_g)' }⟹{ nombre: "Reading data", codigo: 'penguins <- read.csv("data/penguins.csv")\ndim(penguins)\nsummary(penguins$body_mass_g)' }
+{ nombre: "Una tubería", codigo: 'library(dplyr)\npinguinos <- read.csv("datos/pinguinos.csv")\npinguinos |>\n  filter(!is.na(masa_corporal_g)) |>\n  group_by(especie) |>\n  summarise(media = mean(masa_corporal_g))' }⟹{ nombre: "A pipeline", codigo: 'library(dplyr)\npenguins <- read.csv("data/penguins.csv")\npenguins |>\n  filter(!is.na(body_mass_g)) |>\n  group_by(species) |>\n  summarise(average = mean(body_mass_g))' }
+{ nombre: "Un gráfico por capas", codigo: 'library(ggplot2)\npinguinos <- read.csv("datos/pinguinos.csv")\nggplot(pinguinos, aes(largo_aleta_mm, masa_corporal_g, colour = especie)) +\n  geom_point() +\n  labs(x = "Aleta (mm)", y = "Masa (g)")' }⟹{ nombre: "A chart in layers", codigo: 'library(ggplot2)\npenguins <- read.csv("data/penguins.csv")\nggplot(penguins, aes(flipper_length_mm, body_mass_g, colour = species)) +\n  geom_point() +\n  labs(x = "Flipper (mm)", y = "Mass (g)")' }
+{ nombre: "Tipos y conversión", codigo: 'edad <- 17L\naltura <- 1.74\nnombre <- "Lucía"\nmayor <- edad >= 18\nas.numeric("hola")' }⟹{ nombre: "Types and conversion", codigo: 'age <- 17L\nheight <- 1.74\nname <- "Lucía"\nadult <- age >= 18\nas.numeric("hello")' }
+const DATOS = ["pinguinos.csv"]⟹const DATOS = ["penguins.csv"]
+"Descargando R para el navegador. La primera vez tarda un poco; después queda en caché."⟹"Downloading R for the browser. The first time it takes a while; after that, it stays in the cache."
+"Instalando jsonlite…"⟹"Installing jsonlite…"
+"No encuentro herramientas/trazar.R en la web"⟹"trazar.R isn't on the website"
+"El código termina antes de tiempo: falta cerrar un paréntesis, una llave o unas comillas."⟹"The code ends too soon: a parenthesis, a brace or a quotation mark is missing."
+"Hay dos cosas seguidas sin nada entre ellas. ¿Falta un operador, una coma o un paréntesis?"⟹"There are two things in a row with nothing between them. Is an operator, a comma or a parenthesis missing?"
+"Sobra un paréntesis, una llave o una coma (o falta lo que debería ir antes)."⟹"There is one parenthesis, brace or comma too many (or what should go before it is missing)."
+"R no entiende esta parte del código: revisa la línea que marca el mensaje."⟹"R doesn't understand this part of the code: check the line the message points to."
+"R no encuentra la variable «" + (m[1] || m[2]) + "». ¿Está bien escrita? ¿La has creado antes de usarla?"⟹"R can't find the variable “" + (m[1] || m[2]) + "”. Is it spelled right? Did you create it before using it?"
+"R no conoce la función «" + (m[1] || m[2]) + "». ¿Está bien escrita?"⟹"R doesn't know the function “" + (m[1] || m[2]) + "”. Is it spelled right?"
+"Estás operando con algo que no es un número. ¿Hay un texto entre comillas?"⟹"You are calculating with something that isn't a number. Is there a text in quotation marks?"
+/demasiados pasos/i⟹/too many steps/i
+"El programa no termina (o da muchísimas vueltas). ¿La condición del while llega a ser FALSE alguna vez?"⟹"The program doesn't end (or it makes a huge number of passes). Does the while condition ever become FALSE?"
+"Laboratorio de R"⟹"R lab"
+aria-label="Ejemplos"><option value="">Ejemplos…<⟹aria-label="Examples"><option value="">Examples…<
+aria-label="Tu código de R"⟹aria-label="Your R code"
+>Ejecutar paso a paso<⟹>Run step by step<
+"Instalando " + p + " (solo la primera vez, tarda unos segundos)…"⟹"Installing " + p + " (only the first time, it takes a few seconds)…"
+"/home/web_user/datos"⟹"/home/web_user/data"
+"/home/web_user/datos/" + f⟹"/home/web_user/data/" + f
+"Ejecutando…"⟹"Running…"
+"TIEMPO"⟹"TIMEOUT"
+<b>R no ha podido ejecutar el programa.</b>⟹<b>R couldn\'t run the program.</b>
+"R se ha detenido con un error. "⟹"R has stopped with an error. "
+" pasos. Pulsa «Paso ▶» o «Reproducir»."⟹" steps. Press “Step ▶” or “Play”."
+<b>El programa tarda demasiado.</b> Puede que tenga un bucle que no termina. He reiniciado R: revisa el código y vuelve a probar.⟹<b>The program takes too long.</b> It may have a loop that never ends. R has been restarted: check the code and try again.
+<b>No he podido arrancar R en este navegador.</b> Comprueba la conexión y vuelve a probar.⟹<b>R couldn\'t be started in this browser.</b> Check your connection and try again.

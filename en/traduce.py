@@ -125,6 +125,24 @@ def textos_py(s):
             anterior = t.type
 
 
+def textos_r(s):
+    """Los literales de un .R, sin los comentarios."""
+    i, n = 0, len(s)
+    while i < n:
+        c = s[i]
+        if c == "#":
+            i = s.find("\n", i) if "\n" in s[i:] else n
+        elif c in "\"'`":
+            j = i + 1
+            while s[j] != c:
+                j += 2 if s[j] == "\\" and c != "`" else 1
+            if c != "`":
+                yield s.count("\n", 0, i) + 1, s[i + 1:j]
+            i = j + 1
+        else:
+            i += 1
+
+
 def parece_español(t):
     limpio = re.sub(r"/\*.*?\*/", "", t, flags=re.S)                 # comentarios dentro del CSS
     limpio = re.sub(r"\$\{[^}]*\}|<[^>]*>", " ", limpio)
@@ -146,7 +164,7 @@ def traduce(origen, tab, destino):
         marcas[k] = en
         s = s.replace(es, k)
     s = re.sub(r"\x00\d+\x01", lambda m: marcas[m.group()], s)
-    lee = {".py": textos_py, ".html": textos_html, ".typ": textos_typ}.get(Path(origen).suffix, textos_js)
+    lee = {".py": textos_py, ".html": textos_html, ".typ": textos_typ, ".R": textos_r}.get(Path(origen).suffix, textos_js)
     for n, t in lee(s):
         if parece_español(t) and not any(d in t for d in dejados):
             fallos.append(f"{origen} (línea {n} del resultado): sin traducir: {' '.join(t.split())[:140]}")

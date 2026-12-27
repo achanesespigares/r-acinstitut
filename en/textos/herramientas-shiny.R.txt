@@ -1,0 +1,2 @@
+# herramientas/shiny.R · una frase por línea: español⟹inglés.
+"el cambio ", k - 1, ": se esperaba ", paste(esperado, collapse = ", "), " y se ejecutó "⟹"change ", k - 1, ": expected ", paste(esperado, collapse = ", "), " and what ran was "

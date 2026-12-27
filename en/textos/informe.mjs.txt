@@ -1,0 +1,54 @@
+# widgets/informe.mjs · una frase por línea: español⟹inglés. Los trozos son del código fuente tal cual, espacios incluidos.
+" y " + xs[xs.length - 1]⟹" and " + xs[xs.length - 1]
+"Faltan los datos del informe: ejecuta herramientas/informe.R sobre este capítulo."⟹"The report's data is missing: run herramientas/informe.R on this chapter."
+Cargando el visualizador…⟹Loading the viewer…
+"No se ha podido cargar el visualizador ("⟹"The viewer could not be loaded ("
+<span>informe.qmd</span>⟹<span>report.qmd</span>
+aria-label="Paso anterior"⟹aria-label="Previous step"
+>Paso ▶<⟹>Step ▶<
+>Reproducir<⟹>Play<
+>Reiniciar<⟹>Restart<
+>Proyectar<⟹>Present<
+<span>El informe</span>⟹<span>The report</span>
+<span>Sesión de R</span><span>la del documento</span>⟹<span>R session</span><span>the document\'s own</span>
+"Es como escribir en la terminal: quarto render informe.qmd -P "⟹"It is like typing in the terminal: quarto render report.qmd -P "
+": el código se ejecuta, pero no entra nada en el informe, ni el código ni lo que escribe. Sirve para preparar lo que se usará después: cargar paquetes, leer los datos, calcular valores para el texto"⟹": the code is run, but nothing goes into the report, neither the code nor what it writes. It is for preparing what will be used later: loading packages, reading the data, calculating values for the text"
+": el código entra en el informe, pero no se ejecuta"⟹": the code goes into the report, but it isn't run"
+": en el informe entra el resultado, pero no el código"⟹": the result goes into the report, but not the code"
+": se ejecuta y se enseña el código, pero no lo que escribe"⟹": the code is run and shown, but not what it writes"
+": si R da un aviso, no entra en el informe"⟹": if R gives a warning, it doesn't go into the report"
+": los mensajes de R no entran en el informe"⟹": R's messages don't go into the report"
+" y " + code("#| tbl-cap") + ": la tabla lleva número y pie, encima, y el texto puede citarla con "⟹" and " + code("#| tbl-cap") + ": the table has a number and a caption, above it, and the text can refer to it with "
+" y " + code("#| fig-cap") + ": el gráfico lleva número y pie, y el texto puede citarlo con "⟹" and " + code("#| fig-cap") + ": the chart has a number and a caption, and the text can refer to it with "
+"la línea " + p.ini : "las líneas " + p.ini + " a " + p.fin⟹"line " + p.ini : "lines " + p.ini + " to " + p.fin
+" vale " + code(JSON.stringify(v))⟹" is " + code(JSON.stringify(v))
+"Quarto empieza por la <b>cabecera YAML</b>, entre las dos líneas " + code("---") + ": el título" + (c.title ? ", «" + esc(c.title) + "»" : "")⟹"Quarto begins with the <b>YAML header</b>, between the two " + code("---") + " lines: the title" + (c.title ? ", “" + esc(c.title) + "”" : "")
+", el idioma ("⟹", the language ("
+", el formato del informe ("⟹", the format of the report ("
+" y los parámetros: "⟹" and the parameters: "
+" Después arranca una <b>sesión de R nueva</b>, vacía"⟹" Then it starts a <b>new R session</b>, empty"
+": solo existe " + code("params") + ", la lista con los parámetros." : ": no existe ninguna variable, aunque las tengas en tu consola."⟹": only " + code("params") + " exists, the list with the parameters." : ": no variable exists, even if you have some in your console."
+"el gráfico" : /<table/.test(p.html || "") ? "la tabla" : /<pre><code>/.test(p.html || "") ? "lo que escribe"⟹"the chart" : /<table/.test(p.html || "") ? "the table" : /<pre><code>/.test(p.html || "") ? "what it writes"
+" En el informe aparece solo el código, sin ejecutar."⟹" Only the code appears in the report, without being run."
+" En el informe aparece " + sale + "."⟹" In the report you see " + sale + "."
+" En el informe aparecen el código y " + sale + (sale === "lo que escribe" ? ", uno debajo del otro." : ".") : " En el informe aparece el código; no escribe nada."⟹" In the report you see the code and " + sale + (sale === "what it writes" ? ", one below the other." : ".") : " In the report you see the code; it doesn't write anything."
+"Quarto le pasa a R el <b>bloque de código</b> de " + lineas + (o.eval === false ? "." : ", y R lo ejecuta en la sesión del documento.")⟹"Quarto passes R the <b>code block</b> on " + lineas + (o.eval === false ? "." : ", and R runs it in the document's session.")
+" Sus opciones, las líneas que empiezan por " + code("#|") + ", dicen qué hacer con él. "⟹" Its options, the lines that start with " + code("#|") + ", say what to do with it. "
+" No tiene opciones."⟹" It has no options."
+" En la sesión " + (nuevas.length === 1 ? "aparece " : "aparecen ") + lista(nuevas) + "."⟹" In the session, " + lista(nuevas) + (nuevas.length === 1 ? " appears." : " appear.")
+"Un <b>título</b> en Markdown: " + code("##") + " es un título de segundo nivel." : "Un <b>párrafo de texto</b> en Markdown: pasa al informe tal cual, con su formato."⟹"A <b>heading</b> in Markdown: " + code("##") + " is a second-level heading." : "A <b>paragraph of text</b> in Markdown: it goes into the report just as it is, with its formatting."
+" Pero antes, Quarto calcula el <b>código en línea</b>: " + lista(inl.map(x => code("{r} " + x.codigo) + " vale " + code(x.valor))) + ". En el informe se escribe el valor, no el código."⟹" But first, Quarto calculates the <b>inline code</b>: " + lista(inl.map(x => code("{r} " + x.codigo) + " is " + code(x.valor))) + ". What is written in the report is the value, not the code."
+" Y la referencia "⟹" And the reference "
+" se convierte en «" + ((p.html.match(/class="ref">([^<]+)</) || [])[1] || "") + "», con su número."⟹" becomes “" + ((p.html.match(/class="ref">([^<]+)</) || [])[1] || "") + "”, with its number."
+"R da un <b>error</b> en " + lineas + ": «" + esc(p.error) + "». Quarto se detiene: escribe en la terminal en qué líneas estaba y cuál es el error, y <b>no genera el informe</b>. Lo que había hasta aquí no se guarda."⟹"R gives an <b>error</b> on " + lineas + ": “" + esc(p.error) + "”. Quarto stops: it writes in the terminal which lines it was on and what the error is, and it <b>doesn't generate the report</b>. What there was up to here isn't saved."
+"Ya está todo. Quarto le pasa el resultado a <b>pandoc</b>, que lo convierte en el formato pedido: una página HTML, que se abre en cualquier navegador. Si cambian los datos, basta con volver a generarlo."⟹"That's everything. Quarto passes the result to <b>pandoc</b>, which turns it into the format you asked for: an HTML page, which opens in any browser. If the data changes, all you have to do is generate it again."
+" Prueba a cambiar el parámetro con los botones de arriba: el mismo documento da otro informe."⟹" Try changing the parameter with the buttons above: the same document gives another report."
+"línea " + p.ini : "líneas " + p.ini⟹"line " + p.ini : "lines " + p.ini
+Todavía no hay nada: Quarto acaba de leer la cabecera.⟹There is nothing yet: Quarto has just read the header.
+Quarto se ha detenido y no hay informe.⟹Quarto has stopped and there is no report.
+El informe aún no tiene contenido.⟹The report has no content yet.
+Sesión vacía.⟹Empty session.
+"paso " + k + " de " + (P.length - 1)⟹"step " + k + " of " + (P.length - 1)
+"Reproducir"⟹"Play"
+"Pausa"⟹"Pause"
+"Salir de la proyección" : "Proyectar"⟹"Exit full screen" : "Present"

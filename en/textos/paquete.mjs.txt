@@ -1,0 +1,24 @@
+# widgets/paquete.mjs · una frase por línea: español⟹inglés. Los trozos son del código fuente tal cual, espacios incluidos.
+"Faltan los datos: ejecuta herramientas/paquete.R sobre este capítulo."⟹"The data is missing: run herramientas/paquete.R on this chapter."
+Cargando el visualizador…⟹Loading the viewer…
+"No se ha podido cargar el visualizador ("⟹"The viewer could not be loaded ("
+<span>Lo que escribes</span>⟹<span>What you write</span>
+aria-label="Paso anterior"⟹aria-label="Previous step"
+>Paso ▶<⟹>Step ▶<
+>Reproducir<⟹>Play<
+>Reiniciar<⟹>Restart<
+>Proyectar<⟹>Present<
+<span>La carpeta del paquete</span>⟹<span>The package folder</span>
+<span class="pq-rot">Archivo</span>⟹<span class="pq-rot">File</span>
+<span>Consola</span>⟹<span>Console</span>
+"paso " + (k + 1) : ""⟹"step " + (k + 1) : ""
+"Cada paso es una orden que escribes en la consola de R. Pulsa «Paso ▶» y mira qué archivos aparecen en la carpeta del paquete."⟹"Each step is a command that you type in the R console. Press “Step ▶” and see which files appear in the package folder."
+Todavía no hay carpeta.⟹There is no folder yet.
+<span class="marca">nuevo</span>⟹<span class="marca">new</span>
+<span class="marca">cambia</span>⟹<span class="marca">changed</span>
+p.rotulo || "Archivo"⟹p.rotulo || "File"
+"(vacío)"⟹"(empty)"
+"paso " + (k + 1) + " de " + P.length⟹"step " + (k + 1) + " of " + P.length
+"Reproducir"⟹"Play"
+"Pausa"⟹"Pause"
+"Salir de la proyección" : "Proyectar"⟹"Exit full screen" : "Present"

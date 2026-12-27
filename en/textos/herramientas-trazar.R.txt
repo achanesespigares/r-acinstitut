@@ -1,0 +1,18 @@
+# herramientas/trazar.R · una frase por línea: español⟹inglés. Lo usa también el laboratorio, en el navegador.
+paste0("clase ", x$classname,⟹paste0("class ", x$classname,
+"\ncampos: "⟹"\nfields: "
+"\nmétodos: "⟹"\nmethods: "
+paste0("una tabla de ", nrow(x), " filas")⟹paste0("a table with ", nrow(x), if (nrow(x) == 1) " row" else " rows")
+"un objeto de clase "⟹"an object of class "
+" … (", length(x), " valores)"⟹" … (", length(x), " values)"
+"anónima"⟹"anonymous"
+"Programa principal"⟹"Main program"
+"objeto nº "⟹"object no. "
+"otro entorno"⟹"another environment"
+list(t = "promesa",⟹list(t = "promise",
+d$t == "promesa"⟹d$t == "promise"
+list(t = "sin valor", r = "(todavía sin valor)")⟹list(t = "no value", r = "(no value yet)")
+"el programa da demasiados pasos (más de "⟹"the program takes too many steps (more than "
+": un visualizador sin celda de código delante"⟹": a viewer with no code cell before it"
+" trazas"⟹" traces"
+titulo = "Tu programa", etiqueta = "laboratorio"⟹titulo = "Your program", etiqueta = "lab"
