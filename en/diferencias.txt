@@ -28,3 +28,7 @@ lab.md | texto | «una pista en español» → «a hint in plain words».
 24-errors-and-testing.md | texto | Los mensajes de testthat son los de la versión 3.3.2, la que hay al traducir (el original se grabó con una anterior): «Test passed with 2 successes».
 24-errors-and-testing.md | texto | Suficiente, bien, notable… → fail, pass, excellent y, donde hacen falta más, fair y good.
 25-quarto-reports.md | texto | El .qmd lleva lang: en y dice Figure y Table; se añade que en la edición en español es lang: es, y dice Figura. El parámetro isla → island, y el archivo informe.qmd → report.qmd.
+26-packages.md | texto | El paquete notas → grades; nota_final → final_grade; comprueba_pesos → check_weights. Grabado con usethis 3.2, devtools 2.5 y roxygen2 8.1 (el original, con versiones anteriores): el DESCRIPTION lleva Config/roxygen2/version en vez de RoxygenNote.
+28-penguin-project.md | texto | Los nombres originales de las columnas y las especies ya están en inglés: se limpian los nombres largos y las unidades, no se traducen. En «The same idea in three languages» sobra traducir la especie: basta con la primera palabra.
+29-classroom-project.md | cifras | El carácter que no es ASCII: la «ú» y la «¿» → el apóstrofo tipográfico (’), que se escribe \u2019 (de ahí la cifra de más).
+29-classroom-project.md | texto | Se dice que con un 5 se aprueba en España.

@@ -1,0 +1,74 @@
+# English edition · built from en/_obra by en/construye.py
+version: 1
+project:
+  id: r-acinstitut-en
+  title: Mirar y ver · R
+  subtitle: how your code thinks
+  authors:
+    - name: Antonio Chanes Espigares
+  license: CC-BY-NC-ND-4.0
+  github: https://github.com/achanesespigares/r-acinstitut
+  exclude:
+    - herramientas/**
+    - node_modules/**
+    - datos/**
+  toc:
+    - file: index.md
+    - file: chapters/00-how-to-read.md
+    - file: chapters/lab.md
+    - title: Part I · First steps with R
+      children:
+        - file: chapters/01-calculator.md
+        - file: chapters/02-vectors.md
+        - file: chapters/03-indexing-and-filters.md
+        - file: chapters/04-deciding-and-repeating.md
+        - file: chapters/05-functions.md
+    - title: Part II · Data structures
+      children:
+        - file: chapters/06-factors.md
+        - file: chapters/07-lists.md
+        - file: chapters/08-matrices.md
+        - file: chapters/09-data-frames.md
+        - file: chapters/10-strings.md
+        - file: chapters/11-dates.md
+    - title: Part III · Data analysis
+      children:
+        - file: chapters/12-reading-data.md
+        - file: chapters/13-dplyr.md
+        - file: chapters/14-tidyr.md
+        - file: chapters/15-ggplot2.md
+        - file: chapters/16-distributions.md
+        - file: chapters/17-simulation.md
+        - file: chapters/18-models.md
+    - title: Part IV · R on the inside
+      children:
+        - file: chapters/19-environments.md
+        - file: chapters/20-functional-programming.md
+        - file: chapters/21-objects.md
+        - file: chapters/22-metaprogramming.md
+        - file: chapters/23-performance.md
+    - title: Part V · Working like a professional
+      children:
+        - file: chapters/24-errors-and-testing.md
+        - file: chapters/25-quarto-reports.md
+        - file: chapters/26-packages.md
+        - file: chapters/27-shiny.md
+    - title: Projects
+      children:
+        - file: chapters/28-penguin-project.md
+        - file: chapters/29-classroom-project.md
+site:
+  template: book-theme
+  nav:
+    - title: Español
+      url: https://r.antonychanes.com
+    - title: antonychanes.com
+      url: https://antonychanes.com
+  options:
+    internal_domains: antonychanes.com
+    logo: estilo/acinstitut-linea.svg
+    logo_dark: estilo/acinstitut-linea-blanco.svg
+    logo_text: R
+    favicon: estilo/favicon.ico
+    style: estilo/ac-institut.css
+    folders: true

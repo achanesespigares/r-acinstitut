@@ -1,0 +1,33 @@
+---
+title: "Males and females"
+lang: en
+format: html
+params:
+  species: "Adelie"
+---
+
+```{r}
+#| include: false
+library(ggplot2)
+source("R/sex_difference.R")
+penguins <- read.csv("data/penguins.csv")
+d <- sex_difference(penguins, params$species)
+p_text <- if (d$p < 0.001) "less than 0.001" else round(d$p, 3)
+```
+
+## `{r} params$species` penguins
+
+The males weigh `{r} round(d$males)` g on average and the females, `{r} round(d$females)` g: a difference of `{r} round(d$difference)` g. The t-test gives a p-value `{r} p_text`.
+
+```{r}
+#| label: fig-mass
+#| fig-cap: "Body mass of males and females"
+#| echo: false
+#| warning: false
+with_sex <- subset(penguins, species == params$species & !is.na(sex))
+ggplot(with_sex, aes(sex, body_mass_g, fill = sex)) +
+  geom_boxplot(show.legend = FALSE) +
+  labs(x = NULL, y = "Mass (g)")
+```
+
+As you can see in @fig-mass, the males are heavier than the females.
